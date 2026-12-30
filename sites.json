@@ -2,7 +2,7 @@
   "origin": "https://alimul-avro.github.io",
   "owner": "alimul-avro",
   "author": "Alimul Avro",
-  "portfolio": "https://alimulavro.netlify.app/",
+  "portfolio": "https://alimul-avro.github.io/",
   "google_site_verification": "N7VmVLHfwZoTqvNGZ6bnftA8G7-6awojKQahcxHjrnQ",
   "sites": [
     {
@@ -21,6 +21,13 @@
         "Choose your department and year, or add courses yourself.",
         "Enter each course's credits and pick its grade.",
         "Calculate to see the GPA for that year and your overall CGPA."
+      ],
+      "short": "Work out a year's GPA and your overall CGPA.",
+      "replace": [
+        [
+          "https://www.facebook.com/alimul.avro",
+          "https://www.facebook.com/alimulavro"
+        ]
       ]
     },
     {
@@ -40,7 +47,8 @@
         "Click a card to flip it, and use the arrows to move through the deck.",
         "Export the deck to keep a copy."
       ],
-      "layout": "body{flex-direction:column}body>.container{margin-top:auto}"
+      "layout": "body{flex-direction:column}body>.container{margin-top:auto}",
+      "short": "Make, study and share question cards."
     },
     {
       "repo": "Pomodoro-Timer",
@@ -59,7 +67,8 @@
         "Take the break when the timer switches over.",
         "Pause or reset whenever you need to."
       ],
-      "layout": "body{flex-direction:column}body>.container{margin-top:auto}"
+      "layout": "body{flex-direction:column}body>.container{margin-top:auto}",
+      "short": "Work in 25-minute sessions with breaks."
     },
     {
       "repo": "Periodic-Table-Explorer",
@@ -77,7 +86,8 @@
         "Choose a category to filter the table.",
         "Select an element to see its details.",
         "Switch the language at the top of the page."
-      ]
+      ],
+      "short": "All 118 elements, filtered by category."
     },
     {
       "repo": "Physics-sim-Lab",
@@ -141,7 +151,8 @@
       "about": [
         "PhysicsLab is a set of interactive simulations for physics students, covering projectile motion, simple harmonic motion, wave interference, lenses and electric circuits.",
         "Three short guides explain Newton's laws, wave interference and electric circuits."
-      ]
+      ],
+      "short": "Motion, waves, lenses and circuits to play with."
     },
     {
       "repo": "simple-pendulum-sim",
@@ -155,7 +166,8 @@
         "Drag the pendulum to a starting angle and watch it swing. You can change gravity, mass, length and damping, and plot the motion on a graph as it runs.",
         "The page also derives the equation of motion and explains how the Runge-Kutta method solves it."
       ],
-      "credit": "Simulation engine: <a href=\"https://github.com/myphysicslab/myphysicslab\">myPhysicsLab</a> by Erik Neumann. Equations: <a href=\"https://www.mathjax.org/\">MathJax</a>. Both are used under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>."
+      "credit": "Simulation engine: <a href=\"https://github.com/myphysicslab/myphysicslab\">myPhysicsLab</a> by Erik Neumann. Equations: <a href=\"https://www.mathjax.org/\">MathJax</a>. Both are used under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>.",
+      "short": "Drag a pendulum and watch the graphs."
     },
     {
       "repo": "Electromagnetic-Wave-Simulation",
@@ -168,7 +180,8 @@
       "description": "See the electric and magnetic fields of an electromagnetic wave in 3D. Change frequency, wavelength and amplitude as it moves.",
       "about": [
         "A 3D view of an electromagnetic wave, with the electric and magnetic fields at right angles to each other and to the direction of travel. Change the frequency, wavelength and amplitude while it runs, or rotate the view."
-      ]
+      ],
+      "short": "See the electric and magnetic fields in 3D."
     },
     {
       "repo": "Sci-Calculator",
@@ -183,7 +196,8 @@
         "A scientific calculator for everyday study, with powers, square roots, logarithms and factorials.",
         "Sine, cosine and tangent use degrees, so you can type angles the way they appear in most school problems."
       ],
-      "layout": "body{height:auto;min-height:100vh;padding:24px 16px;box-sizing:border-box}"
+      "layout": "body{height:auto;min-height:100vh;padding:24px 16px;box-sizing:border-box}",
+      "short": "Powers, roots, logs and trigonometry."
     },
     {
       "repo": "Unit-Converter",
@@ -201,7 +215,8 @@
         "Pick a category.",
         "Choose the units to convert from and to.",
         "Enter a number and press Convert."
-      ]
+      ],
+      "short": "Length, weight, temperature and time."
     },
     {
       "repo": "prompt-splitter",
@@ -219,7 +234,8 @@
         "Paste your text or code.",
         "Set the maximum size of each part.",
         "Copy the parts one by one, or download them all."
-      ]
+      ],
+      "short": "Cut long text into parts for AI chats."
     },
     {
       "repo": "avro-code-html-online-editor",
@@ -232,7 +248,8 @@
       "about": [
         "Write HTML in the editor and press Run, or Ctrl+Enter, to see the page below it. CSS and JavaScript inside the page work too.",
         "When you are done, copy the code or download it as an HTML file."
-      ]
+      ],
+      "short": "Write HTML and preview it straight away."
     },
     {
       "repo": "To-Do-List-App",
@@ -251,7 +268,28 @@
           "<title id=\"appTitle\">",
           "<meta id=\"appTitle\"><title>"
         ]
-      ]
+      ],
+      "short": "A task list that stays in your browser."
     }
+  ],
+  "old_portfolio": "https://alimulavro.netlify.app",
+  "featured_repos": [
+    "ARVION",
+    "EDORA",
+    "FarmFelo",
+    "PASSNEST",
+    "Spendly",
+    "Readora",
+    "AutoPad",
+    "ByteOn",
+    "ByteOn-RS",
+    "ByteOn-WinRust",
+    "WinRust-FTP",
+    "printrix",
+    "CS50",
+    "C-programming",
+    "alimulavro",
+    "alimul-avro",
+    "alimul-avro.github.io"
   ]
 }

@@ -34,6 +34,8 @@ jobs:
             git clone --quiet --depth 1 "https://github.com/$(jq -r .owner sites.json)/$repo" "$RUNNER_TEMP/sources/$repo"
           done
       - run: python3 build.py "$RUNNER_TEMP/sources"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

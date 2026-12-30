@@ -3,7 +3,7 @@
 Usage: python3 build.py SOURCES_FOLDER
 SOURCES_FOLDER holds a clone of each repository, in a folder with the repository's name.
 """
-import html, json, re, shutil, subprocess, sys
+import datetime, hashlib, html, json, os, re, shutil, subprocess, sys, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -63,8 +63,8 @@ def about(site):
         out.append(f"<p>{site['credit']}</p>")
     more = [s for s in CFG["sites"] if s["group"] == site["group"] and s is not site]
     links = ", ".join(f'<a href="/{s["slug"]}/">{esc(s["name"])}</a>' for s in more)
-    out.append(f'<h2>More free tools</h2><p>{links}, or <a href="/">see them all</a>.</p>')
-    out.append(f'<p>Made by {esc(AUTHOR)}. <a href="https://github.com/{CFG["owner"]}/{site["repo"]}">View the source code</a>.</p></section>')
+    out.append(f'<h2>More free tools</h2><p>{links}, or <a href="/#tools">see them all</a>.</p>')
+    out.append(f'<p>Made by <a href="/">{esc(AUTHOR)}</a>. <a href="https://github.com/{CFG["owner"]}/{site["repo"]}">View the source code</a>.</p></section>')
     return "".join(out)
 
 
@@ -76,6 +76,12 @@ def build_site(site):
     shutil.copytree(base, dest, ignore=lambda _, names: [n for n in names if n in SKIP])
     for name in site.get("exclude", []):
         (dest / name).unlink(missing_ok=True)
+    for script in dest.rglob("*.js"):  # point old portfolio links here; some scripts are UTF-16
+        raw = script.read_bytes()
+        for enc in ("utf-8", "utf-16-le"):
+            raw = raw.replace(CFG["old_portfolio"].encode(enc), ORIGIN.encode(enc))
+            raw = raw.replace(CFG["old_portfolio"].split("//")[1].encode(enc), ORIGIN.split("//")[1].encode(enc))
+        script.write_bytes(raw)
     pages = {"index.html": [site["title"], site["description"]], **site.get("pages", {})}
     for page in sorted(dest.rglob("*.html")):
         rel = page.relative_to(dest).as_posix()
@@ -84,7 +90,7 @@ def build_site(site):
         title, desc = pages[rel]
         home = rel == "index.html"
         url = f"{ORIGIN}/{site['slug']}/" + ("" if home else rel)
-        text = page.read_text(encoding="utf-8")
+        text = page.read_text(encoding="utf-8").replace(CFG["old_portfolio"], ORIGIN)
         if home:
             for old, new in site.get("replace", []):
                 text = text.replace(old, new)
@@ -107,42 +113,67 @@ def build_site(site):
         sys.exit(f"{site['repo']} no longer has {missing}")
 
 
-HOME_CSS = """:root{color-scheme:light dark;--bg:#f7f8fa;--fg:#16202e;--dim:#4d5a6b;--card:#fff;--line:#d9dee6;--link:#0b5cad}
-@media(prefers-color-scheme:dark){:root{--bg:#10151c;--fg:#e8edf3;--dim:#a5b1bf;--card:#18202a;--line:#2c3744;--link:#7db9f5}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main,footer{max-width:1040px;margin:0 auto;padding:0 20px}h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:64px 0 14px;letter-spacing:-.02em}
-.lead{color:var(--dim);max-width:62ch;margin:0 0 40px}h2{font-size:22px;margin:40px 0 14px}
-.grid{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-.grid li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}.grid li:hover{border-color:var(--link)}
-h3{font-size:18px;margin:0 0 6px}h3 a{color:var(--link);text-decoration:none}h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
-h3 a:focus-visible{outline:none}h3 a:focus-visible::after{outline:3px solid var(--link)}.grid p{margin:0;color:var(--dim);font-size:16px}
-footer{margin-top:56px;padding-top:20px;padding-bottom:40px;color:var(--dim)}footer a{color:var(--link)}"""
-ICON = '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>">'
+def new_repos():
+    """Public repositories that the home page does not list yet, newest first."""
+    known = {r.lower() for r in CFG["featured_repos"]} | {s["repo"].lower() for s in CFG["sites"]}
+    request = urllib.request.Request(f"https://api.github.com/users/{CFG['owner']}/repos?per_page=100&sort=created")
+    if os.environ.get("GITHUB_TOKEN"):
+        request.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
+    try:
+        with urllib.request.urlopen(request, timeout=20) as answer:
+            repos = json.load(answer)
+    except (OSError, ValueError) as error:
+        print("Could not ask GitHub for new repositories:", error)
+        return []
+    return [r for r in repos if r["name"].lower() not in known and r.get("description") and not (r["fork"] or r["archived"] or r["private"])]
 
 
-def shell(head, body):
-    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            f"{head}{ICON}\n<style>{HOME_CSS}</style>\n</head>\n<body>\n{body}\n</body>\n</html>\n")
+def rows(items):
+    return "<ul>" + "".join(f'<li><a href="{esc(u)}">{esc(n)}</a><span>{esc(d)}</span></li>' for u, n, d in items) + "</ul>"
 
 
 def build_home():
-    title = f"Free Online Tools and Science Simulations by {AUTHOR}"
-    desc = "Free tools for students that run in your browser: CGPA calculator, periodic table, physics simulations, unit converter and more."
+    src = ROOT / "home"
+    title = f"{AUTHOR} | App and Web Developer in Kushtia, Bangladesh"
+    desc = "Portfolio of Alimul Avro: offline-first Windows and Android apps, native Windows tools, PRINTRIX and 12 free web tools."
     groups = list(dict.fromkeys(s["group"] for s in CFG["sites"]))
-    body = [f'<main><h1>Free tools and simulations</h1><p class="lead">Calculators, study tools and science simulations that run in your browser. They are free, and you do not need an account. Many work in both English and Bangla.</p>']
-    for g in groups:
-        body.append(f'<h2>{esc(g)}</h2><ul class="grid">')
-        body += [f'<li><h3><a href="/{s["slug"]}/">{esc(s["name"])}</a></h3><p>{esc(s["description"])}</p></li>' for s in CFG["sites"] if s["group"] == g]
-        body.append("</ul>")
-    body.append(f'</main><footer>Made by {esc(AUTHOR)}. <a href="{CFG["portfolio"]}">Portfolio</a> · <a href="https://github.com/{CFG["owner"]}">GitHub</a></footer>')
-    data = {"@context": "https://schema.org", "@type": "WebSite", "name": f"{AUTHOR}'s tools", "url": ORIGIN + "/", "description": desc,
-            "author": {"@type": "Person", "name": AUTHOR, "url": f"https://github.com/{CFG['owner']}"}}
-    verify = CFG.get("google_site_verification")
-    head = head_tags(title, desc, ORIGIN + "/", data) + (f'<meta name="google-site-verification" content="{esc(verify)}">\n' if verify else "")
-    (OUT / "index.html").write_text(shell(head, "\n".join(body)), encoding="utf-8")
-    urls.insert(0, (ORIGIN + "/", max(d for _, d in urls)))
-    (OUT / "404.html").write_text(shell('<title>Page not found</title>\n<meta name="robots" content="noindex">\n',
-        '<main><h1>Page not found</h1><p class="lead">That address does not exist. <a href="/">See all the tools</a>.</p></main>'), encoding="utf-8")
+    tools = '<div class="groups">' + "".join(
+        f"<div><h3>{esc(g)}</h3>" + rows((f"/{s['slug']}/", s["name"], s["short"]) for s in CFG["sites"] if s["group"] == g) + "</div>" for g in groups) + "</div>"
+    fresh = new_repos()
+    newest = ('<section class="wrap"><h2>New on GitHub</h2><div class="groups"><div>'
+              + rows((r["html_url"], r["name"], r["description"]) for r in fresh) + "</div></div></section>") if fresh else ""
+    github = f"https://github.com/{CFG['owner']}"
+    person = {"@type": "Person", "@id": ORIGIN + "/#me", "name": AUTHOR, "alternateName": "Md. Alimul Islam Avro", "url": ORIGIN + "/",
+              "jobTitle": "App and web developer", "email": "mailto:avroalimul@gmail.com", "sameAs": [github, "https://www.facebook.com/alimulavro"],
+              "address": {"@type": "PostalAddress", "addressLocality": "Kushtia", "addressCountry": "BD"},
+              "knowsAbout": ["Flutter", "Dart", "Rust", "C++", "C#", "JavaScript", "React", "Offline-first apps"]}
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfilePage", "url": ORIGIN + "/", "name": title, "description": desc, "mainEntity": {"@id": ORIGIN + "/#me"}},
+        {"@type": "WebSite", "name": AUTHOR, "url": ORIGIN + "/"}, person]}
+    head = head_tags(title, desc, ORIGIN + "/", data).replace('content="summary"', 'content="summary_large_image"')
+    head += (f'<meta property="og:image" content="{ORIGIN}/home/img/share.png">\n<meta property="og:image:width" content="1200">\n'
+             '<meta property="og:image:height" content="630">\n')
+    if CFG.get("google_site_verification"):
+        head += f'<meta name="google-site-verification" content="{esc(CFG["google_site_verification"])}">\n'
+    page = (src / "index.html").read_text(encoding="utf-8")
+    for name, value in {"HEAD": head, "CSS": (src / "style.css").read_text(encoding="utf-8"), "TOOLS": tools, "NEWEST": newest,
+                        "YEAR": str(datetime.date.today().year), "JS": (src / "script.js").read_text(encoding="utf-8")}.items():
+        page = page.replace("{{" + name + "}}", value)
+    (OUT / "index.html").write_text(page, encoding="utf-8")
+    for folder in ("img", "fonts"):
+        shutil.copytree(src / folder, OUT / "home" / folder)
+    shutil.copy(src / "icon.svg", OUT / "home" / "icon.svg")
+    files = ["/"] + sorted("/" + f.relative_to(OUT).as_posix() for f in (OUT / "home").rglob("*") if f.is_file() and f.name not in ("share.png", "OFL.txt"))
+    version = hashlib.sha256(b"".join((OUT / (f[1:] or "index.html")).read_bytes() for f in files)).hexdigest()[:12]
+    worker = (src / "sw.js").read_text(encoding="utf-8").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(files))
+    (OUT / "sw.js").write_text(worker, encoding="utf-8")
+    changed = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cs"], capture_output=True, text=True).stdout.strip()
+    urls.insert(0, (ORIGIN + "/", max([d for _, d in urls] + [changed])))
+    (OUT / "404.html").write_text(
+        '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<title>Page not found</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="/home/icon.svg">\n<style>'
+        + (src / "style.css").read_text(encoding="utf-8") + '</style>\n</head>\n<body style="--field:100vh">\n<main class="hero"><h1>That page does not exist.</h1>'
+        '<div class="intro"><p>The address may have a typing mistake, or the page may have moved.</p><p class="cta"><a class="btn" href="/">Go to the home page</a></p></div></main>\n</body>\n</html>\n', encoding="utf-8")
 
 
 shutil.rmtree(OUT, ignore_errors=True)

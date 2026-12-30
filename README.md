@@ -1,9 +1,11 @@
 # alimul-avro.github.io
 
-The website at **https://alimul-avro.github.io/**: free study tools, calculators and science simulations by Alimul Avro.
+The website at **https://alimul-avro.github.io/**: the portfolio of Alimul Avro, with 12 free web tools.
 
 The code of each tool lives in its own repository. This repository gathers them into one website and adds the page titles, descriptions, sitemap and `robots.txt` that search engines read.
 
 - **Change a tool:** edit its own repository. The website picks up the change once a day, or at once if you open **Actions**, choose **Publish website** and press **Run workflow**.
+- **Change the portfolio:** edit `home/index.html`. The colours and layout are in `home/style.css`.
+- **Add a project:** new public repositories with a description appear by themselves under "New on GitHub". After you add one to `home/index.html`, put its name in `featured_repos` in `sites.json`.
 - **Add a tool, or change a title or description:** edit `sites.json`.
 - **Build it yourself:** clone the project repositories into one folder and run `python3 build.py that-folder`. The website is written to `dist/`.
