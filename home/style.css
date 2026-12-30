@@ -172,6 +172,7 @@ html:not([data-mode]) .to-dark{display:none}
 .project .links{flex-wrap:wrap}.portrait{max-width:100%}
 @media(max-width:480px){html:not([data-size="1"]) .portrait{zoom:.8}}
 #form .btn{min-width:max-content}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}#sent.bad{color:var(--hi);font-weight:600}#form .links{flex-wrap:wrap}#form button:disabled{opacity:.6;cursor:progress}
 
 /* appear on scroll */
 .js .wait{opacity:0;transform:translateY(34px)}.js .seen{transition:opacity .7s,transform .7s}
