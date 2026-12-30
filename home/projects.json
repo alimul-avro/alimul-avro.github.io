@@ -189,6 +189,34 @@
     "repo": "Readora"
   },
   {
+    "name": "Copyleaf",
+    "category": "app",
+    "image": "copyleaf",
+    "description": "A clipboard manager for Windows and Android that keeps what you copy, with a paste menu, search and encrypted sync.",
+    "tags": [
+      "Flutter",
+      "Windows",
+      "Android",
+      "Open source"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/Copyleaf/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/Copyleaf",
+        "github"
+      ]
+    ],
+    "kind": "",
+    "icon": "",
+    "tour": "copyleaf",
+    "repo": "Copyleaf"
+  },
+  {
     "name": "ByteOn",
     "category": "windows",
     "image": "byteon",

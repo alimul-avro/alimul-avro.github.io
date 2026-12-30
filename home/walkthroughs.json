@@ -812,6 +812,127 @@
   ],
   "limits": "The Windows build is not code-signed yet."
  },
+ "copyleaf": {
+  "name": "Copyleaf",
+  "tagline": "Everything you copy, ready to paste again.",
+  "kind": "App screens with sample clips",
+  "app": "UtilitiesApplication",
+  "os": "Windows, Android",
+  "problem": "You copy a second thing and the first one is gone. A link you copied on your phone isn't on your PC. Many clipboard managers want an account or run on one kind of device.",
+  "answer": "Copyleaf keeps your clipboard history on Windows and Android, finds any clip as you type, and syncs clips through storage you choose, encrypted with your own password.",
+  "steps": [
+   {
+    "image": "copyleaf-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Everything you copied",
+    "text": "Text, formatted text, pictures and files, newest first, with the device each one came from."
+   },
+   {
+    "image": "copyleaf-1",
+    "focus": [
+     100,
+     20,
+     1.9
+    ],
+    "title": "Act on a clip",
+    "text": "Paste, pin, edit, rename or move it, all from the panel beside the list."
+   },
+   {
+    "image": "copyleaf-2",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "The paste menu",
+    "text": "Press Ctrl + Shift + V over the app you're using, then type to search or press a number to paste."
+   },
+   {
+    "image": "copyleaf-3",
+    "focus": [
+     50,
+     38,
+     1.6
+    ],
+    "title": "Change text in one step",
+    "text": "Switch the case, sort lines, clean up spaces, encode, add up numbers and more."
+   },
+   {
+    "image": "copyleaf-4",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "On your phone too",
+    "text": "Tap Save to keep what you copied, or share text to Copyleaf from another app."
+   },
+   {
+    "image": "copyleaf-5",
+    "focus": [
+     70,
+     72,
+     1.7
+    ],
+    "title": "A sound when it saves",
+    "text": "Pick one of five short sounds, use your own file, or turn it off."
+   }
+  ],
+  "features": [
+   "For writers and students: keep quotes, notes and sources, and paste them in order",
+   "For developers: keep snippets, encode Base64 and links, and paste as plain text",
+   "For support and office work: saved replies in folders, ready in the paste menu",
+   "Paste menu over the app you're using, with Ctrl + Shift + V",
+   "Screenshots, a picture editor and text recognition on Windows",
+   "Clips are encrypted on the device, with no account and no tracking",
+   "End-to-end encrypted sync with a password only you know",
+   "Light and dark themes, and five copy sounds or your own"
+  ],
+  "flow": [
+   "You copy",
+   "Copyleaf saves it",
+   "Encrypted on the device",
+   "Synced if you turn it on",
+   "Paste anywhere"
+  ],
+  "facts": [
+   [
+    "2",
+    "platforms"
+   ],
+   [
+    "5",
+    "copy sounds"
+   ],
+   [
+    "0",
+    "accounts needed"
+   ],
+   [
+    "MIT",
+    "license"
+   ]
+  ],
+  "stack": [
+   "Flutter",
+   "Dart",
+   "C++",
+   "Kotlin",
+   "SQLite",
+   "XChaCha20-Poly1305"
+  ],
+  "install": [
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip and run copyleaf.exe.",
+   "On Android 7 or later, open the APK and allow the install if Android asks.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "This is the first version. Sync works through WebDAV storage. It was tested with a temporary WebDAV server, not yet with Koofr or Nextcloud. This download has no Google Drive, OneDrive or Dropbox sign-in. Android doesn't let apps read the clipboard in the background, so on a phone you tap Save. The Windows build is not code-signed yet."
+ },
  "byteon": {
   "name": "ByteOn",
   "tagline": "Your PC’s vital signs, right on the taskbar.",

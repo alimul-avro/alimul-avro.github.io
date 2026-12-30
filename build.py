@@ -300,7 +300,7 @@ def build_tours(items):
 
 
 TITLES = {"printrix": "Compare 199 3D Printers", "arvion": "Offline Shop and Inventory App", "edora": "Offline School Management App", "farmfelo": "Farm and Livestock Management App",
-          "passnest": "Offline Password Manager", "spendly": "Offline Budget and Expense App", "readora": "PDF Reader for Windows and Android", "byteon": "Taskbar Hardware Monitor for Windows",
+          "passnest": "Offline Password Manager", "spendly": "Offline Budget and Expense App", "readora": "PDF Reader for Windows and Android", "copyleaf": "Clipboard Manager for Windows and Android", "byteon": "Taskbar Hardware Monitor for Windows",
           "byteon-rs": "System Monitor in Rust for Windows", "byteon-winrust": "Hardware Monitor Mod for WinRust", "autopad": "Use Any Gamepad as an Xbox 360 Controller", "winrust-ftp": "Simple FTP Server for Windows Explorer"}
 
 
