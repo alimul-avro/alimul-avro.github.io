@@ -8,5 +8,5 @@ The code of each tool lives in its own repository. This repository gathers them 
 - **Change the portfolio:** edit `home/index.html`. The colours and layout are in `home/style.css`.
 - **Add a project:** new public repositories with a description appear by themselves under "New on GitHub". After you add one to `home/index.html`, put its name in `featured_repos` in `sites.json`.
 - **Add a tool, or change a title or description:** edit `sites.json`.
-- **Change the portfolio:** edit the files in `home/`. The projects are in `home/projects.json`. New public repositories with a description appear on it by themselves.
-- **Build it yourself:** clone the project repositories into one folder and run `python3 build.py that-folder`. The website is written to `dist/`.
+- **Change the portfolio:** edit the files in `home/`. The projects are in `home/projects.json`, the tours in `home/walkthroughs.json` and the Bangla text in `home/bn.json`. The full list of features is in `IMPROVEMENTS.md`. New public repositories with a description appear on it by themselves.
+- **Build it yourself:** clone the project repositories into one folder and run `python3 build.py that-folder`. The website is written to `dist/`. Then run `python3 check.py`; the website is only published when it passes.

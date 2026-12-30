@@ -113,23 +113,62 @@ def build_site(site):
         sys.exit(f"{site['repo']} no longer has {missing}")
 
 
-def new_repos():
-    """Public repositories that the home page does not list yet, newest first."""
-    known = {r.lower() for r in CFG["featured_repos"]} | {s["repo"].lower() for s in CFG["sites"]}
-    request = urllib.request.Request(f"https://api.github.com/users/{CFG['owner']}/repos?per_page=100&sort=created")
+HOME = ROOT / "home"
+GITHUB = f"https://github.com/{CFG['owner']}"
+EMAIL = "avroalimul@gmail.com"
+KINDS = {"app": "Windows and Android app", "windows": "Windows tool", "website": "Website"}
+
+
+def read(name):
+    return (HOME / name).read_text(encoding="utf-8")
+
+
+def ask(path):
+    """Asks GitHub for live details. The website still builds without them."""
+    request = urllib.request.Request("https://api.github.com/" + path)
     if os.environ.get("GITHUB_TOKEN"):
         request.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
     try:
         with urllib.request.urlopen(request, timeout=20) as answer:
-            repos = json.load(answer)
+            return json.load(answer)
     except (OSError, ValueError) as error:
-        print("Could not ask GitHub for new repositories:", error)
-        return []
-    return [r for r in repos if r["name"].lower() not in known and r.get("description") and not (r["fork"] or r["archived"] or r["private"])]
+        print(f"No live details for {path}: {error}")
+        return None
+
+
+def day(text):
+    date = datetime.date.fromisoformat(text[:10])
+    return f"{date.day} {date:%B %Y}"
+
+
+REPOS = {r["name"].lower(): r for r in ask(f"users/{CFG['owner']}/repos?per_page=100&sort=created") or []}
+
+
+def release(repo):
+    """The newest release, with the best file to download."""
+    found = ask(f"repos/{CFG['owner']}/{repo}/releases/latest") if repo and REPOS else None
+    if not found or not found.get("assets"):
+        return None
+    ends = ("setup.exe", "portable.zip", ".zip", ".exe", ".apk", ".rhai")
+    files = sorted((f for f in found["assets"] if f["name"].endswith(ends)),
+                   key=lambda f: next(i for i, e in enumerate(ends) if f["name"].endswith(e)))
+    return {"version": found["tag_name"], "date": day(found["published_at"]), "page": found["html_url"],
+            "files": [{"name": f["name"], "url": f["browser_download_url"], "size": f"{f['size'] / 1048576:.1f} MB" if f["size"] > 1e6 else f"{f['size'] // 1024} KB"} for f in files]}
+
+
+def new_repos():
+    """Public repositories that the home page does not list yet, newest first."""
+    known = {r.lower() for r in CFG["featured_repos"]} | {s["repo"].lower() for s in CFG["sites"]}
+    return [r for n, r in REPOS.items() if n not in known and r.get("description") and not (r["fork"] or r["archived"] or r["private"])]
 
 
 def icon(name):
     return f'<svg class="i" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+
+def link_button(label, url, symbol, name, line=False, square=False):
+    text = "" if square else " " + esc(label)
+    return f'<a class="btn{" line" if line else ""}{" sq" if square else ""}" href="{esc(url)}" aria-label="{esc(label)}: {name}">{icon(symbol)}{text}</a>'
 
 
 def card(item):
@@ -143,72 +182,173 @@ def card(item):
                    f'<img src="/home/img/{small}" width="720" height="450" alt="{name}" loading="lazy">{kind}<span class="zoom">{icon("expand")}</span></button>')
     else:
         picture = f'<div class="shot icon">{icon(item.get("icon") or "github")}</div>'
-    tags = "".join(f"<li>{esc(t)}</li>" for t in item["tags"])
-    links = "".join(f'<a class="btn{" line" if n else ""}" href="{esc(url)}" aria-label="{esc(label)}: {name}">{icon(symbol)} {esc(label)}</a>'
-                    for n, (label, url, symbol) in enumerate(item["links"]))
-    return (f'<li class="project glass" data-category="{item["category"]}">{picture}<div class="body"><h3>{name}</h3><p>{esc(item["description"])}</p>'
-            f'<ul class="tags">{tags}</ul><div class="links">{links}</div></div></li>')
+    tags = "".join(f'<li><button type="button" data-tag="{esc(t)}">{esc(t)}</button></li>' for t in item["tags"])
+    links = item["links"]
+    if item.get("tour"):
+        links = [["Take the tour", f"/projects/{item['tour']}/", "route"]] + links
+    buttons = "".join(link_button(label, url, symbol, name, line=n > 0, square=symbol == "github" and len(links) > 1 and label == "Code") for n, (label, url, symbol) in enumerate(links))
+    version = f'<p class="ver">Version {esc(item["release"]["version"].lstrip("v"))}, {item["release"]["date"]}</p>' if item.get("release") else ""
+    return (f'<li class="project glass tilt" data-category="{item["category"]}" data-updated="{item.get("updated", "")}">{picture}<div class="body"><h3 data-keep>{name}</h3>'
+            f'<p>{esc(item["description"])}</p><ul class="tags">{tags}</ul>{version}<div class="links">{buttons}</div></div></li>')
 
 
-def project_cards():
-    items = json.loads((ROOT / "home" / "projects.json").read_text(encoding="utf-8"))
+def projects():
+    items = json.loads(read("projects.json"))
     for item in items:
         item["image"] = [item["image"] + "-s.webp", item["image"] + ".webp"] if item["image"] else None
+        item["release"] = release(item["repo"])
+        item["updated"] = REPOS.get(item["repo"].lower(), {}).get("pushed_at", "")
     fresh = [{"name": r["name"], "category": "new", "description": r["description"], "tags": [r["language"] or "New"],
-              "links": [["Code", r["html_url"], "github"]]} for r in new_repos()]
+              "updated": r["pushed_at"], "links": [["Code", r["html_url"], "github"]]} for r in new_repos()]
     for s in CFG["sites"]:
         picture = f"tool-{s['slug']}.webp"
         items.append({"name": s["name"], "category": "tool", "description": s["short"], "tags": s.get("tags", [s["group"], "Free"]),
-                      "image": [picture, picture] if (ROOT / "home" / "img" / picture).exists() else None,
-                      "links": [["Open", f"/{s['slug']}/", "external"], ["Code", f"https://github.com/{CFG['owner']}/{s['repo']}", "github"]]})
-    return "\n".join(card(i) for i in fresh + items)
+                      "image": [picture, picture] if (HOME / "img" / picture).exists() else None,
+                      "updated": REPOS.get(s["repo"].lower(), {}).get("pushed_at", ""),
+                      "links": [["Open", f"/{s['slug']}/", "external"], ["Code", f"{GITHUB}/{s['repo']}", "github"]]})
+    return fresh + items
+
+
+def me():
+    return {"@type": "Person", "@id": ORIGIN + "/#me", "name": AUTHOR, "alternateName": "Md. Alimul Islam Avro", "url": ORIGIN + "/",
+            "jobTitle": "App and web developer", "email": "mailto:" + EMAIL, "sameAs": [GITHUB, "https://www.facebook.com/alimulavro"],
+            "address": {"@type": "PostalAddress", "addressLocality": "Kushtia", "addressCountry": "BD"},
+            "knowsAbout": ["Flutter", "Dart", "Rust", "C++", "C#", "JavaScript", "React", "Offline-first apps"]}
+
+
+def write_page(path, title, desc, graph, body, share="share.png", index=True):
+    url = ORIGIN + path
+    head = head_tags(title, desc, url, {"@context": "https://schema.org", "@graph": graph}).replace('content="summary"', 'content="summary_large_image"')
+    head += (f'<meta property="og:image" content="{ORIGIN}/home/img/{share}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')
+    if path == "/" and CFG.get("google_site_verification"):
+        head += f'<meta name="google-site-verification" content="{esc(CFG["google_site_verification"])}">\n'
+    page = read("top.html") + body + read("bottom.html")
+    for name, value in {"HEAD": head, "PREFS": read("prefs.js"), "ICONS": read("icons.svg"), "YEAR": str(datetime.date.today().year), "V": VERSION}.items():
+        page = page.replace("{{" + name + "}}", value)
+    target = OUT / path.strip("/")
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "index.html").write_text(page, encoding="utf-8")
+    changed = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cs"], capture_output=True, text=True).stdout.strip()
+    if index:
+        urls.append((url, changed or datetime.date.today().isoformat()))
+
+
+def title_html(first, second):
+    return f'<div class="title"><h2>{esc(first)} <span>{esc(second)}</span></h2></div>'
+
+
+def crumbs(*parts):
+    items = "".join(f'<li><a href="{u}">{esc(n)}</a></li>' if u else f'<li aria-current="page">{esc(n)}</li>' for n, u in parts)
+    data = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, **({"item": ORIGIN + u} if u else {})} for i, (n, u) in enumerate(parts)]}
+    return f'<ol class="crumbs" aria-label="Where you are">{items}</ol>', data
+
+
+def build_tours(items):
+    tours = json.loads(read("walkthroughs.json"))
+    by = {i["tour"]: i for i in items if i.get("tour")}
+    order = list(by)
+    for n, slug in enumerate(order):
+        t, item = tours[slug], by[slug]
+        name, got = esc(t["name"]), item["release"]
+        path = f"/projects/{slug}/"
+        trail, trail_data = crumbs(("Home", "/"), ("Projects", "/projects/"), (t["name"], ""))
+        main = next(l for l in item["links"]) if item["links"][0][0] != "Code" else None
+        if got and got["files"]:
+            first = got["files"][0]
+            action = link_button(f"Download {got['version']}", first["url"], "download", name)
+            others = "".join(f' <a href="{esc(f["url"])}">{esc(f["name"])}</a> ({f["size"]}).' for f in got["files"][1:3])
+            about = f'Released on {got["date"]}. {esc(first["name"])}, {first["size"]}.' + (f" Also:{others}" if others else "")
+        else:
+            action, about = (link_button(main[0], main[1], main[2], name) if main else ""), ""
+        steps, first_image = "", next((s["image"] for s in t["steps"] if "image" in s), None)
+        for s in t["steps"]:
+            data = (f'data-code="{esc(s["code"])}"' if "code" in s else f'data-image="{s["image"]}" data-x="{s["focus"][0]}" data-y="{s["focus"][1]}" data-z="{s["focus"][2]}"')
+            steps += f'<li><button type="button" {data}><b>{esc(s["title"])}</b><span>{esc(s["text"])}</span></button></li>'
+        picture = (f'<img src="/home/img/tour/{first_image}-s.webp" srcset="/home/img/tour/{first_image}-s.webp 720w, /home/img/tour/{first_image}.webp 1440w" sizes="(max-width:820px) 94vw, 790px" width="1440" height="900" alt="{name}">'
+                   if first_image else '<img src="/home/img/share.png" width="1200" height="630" alt="" hidden>')
+        flow = '<li class="to" aria-hidden="true"></li>'.join(f'<li class="glass">{esc(f)}</li>' for f in t["flow"])
+        before, after = by[order[n - 1]], by[order[(n + 1) % len(order)]]
+        body = f"""<main id="main">
+<section class="lead">{trail}
+<h1 data-keep>{name}</h1><p class="tagline">{esc(t["tagline"])}</p>
+<p class="buttons">{action}{link_button("Source code", f"{GITHUB}/{item['repo']}", "github", name, line=bool(action))}<button type="button" class="btn line share">{icon("share")} Share</button></p>
+<p class="release">{about}</p>
+<ul class="facts">{"".join(f'<li class="glass"><b{" data-n" if a.isdigit() else ""}>{esc(a)}</b><span>{esc(c)}</span></li>' for a, c in t["facts"])}</ul></section>
+<section id="tour">{title_html("Guided", "Tour")}
+<div class="tour"><div class="stage">{picture}<pre hidden tabindex="0"></pre><span class="kind">{esc(t["kind"])}</span>
+<div class="play"><button type="button" id="prev" aria-label="Previous step">{icon("prev")}</button><button type="button" id="play" aria-pressed="false" aria-label="Play the tour">{icon("play")}</button><button type="button" id="next" aria-label="Next step">{icon("next")}</button><button type="button" id="big" aria-label="Full screen">{icon("screen")}</button></div>
+<div class="prog" aria-hidden="true"><i></i></div></div>
+<ol class="steps">{steps}</ol><p id="step" class="vh" role="status"></p></div></section>
+<section>{title_html("Why I", "Built It")}<div class="two"><div class="panel glass"><h3>The problem</h3><p>{esc(t["problem"])}</p></div><div class="panel glass"><h3>What {name} does</h3><p>{esc(t["answer"])}</p></div></div></section>
+<section>{title_html("How It", "Works")}<ol class="flow">{flow}</ol></section>
+<section>{title_html("What You", "Get")}<ul class="feats">{"".join(f'<li class="glass">{icon("check")}<span>{esc(f)}</span></li>' for f in t["features"])}</ul></section>
+<section>{title_html("Built", "With")}<ul class="stack">{"".join(f'<li class="glass">{esc(x)}</li>' for x in t["stack"])}</ul></section>
+<section>{title_html("Get", "Started")}<ol class="install">{"".join(f'<li class="glass">{esc(x)}</li>' for x in t["install"])}</ol><p class="limit glass"><strong>Good to know:</strong> {esc(t["limits"])}</p></section>
+<section><div class="pager"><a class="glass" href="/projects/{before['tour']}/"><small>Previous project</small><b>{esc(before['name'])}</b></a><a class="glass" href="/projects/{after['tour']}/"><small>Next project</small><b>{esc(after['name'])}</b></a></div></section>
+</main>
+"""
+        app = {"@type": "SoftwareApplication", "name": t["name"], "description": t["answer"], "url": ORIGIN + path, "applicationCategory": t["app"], "operatingSystem": t["os"],
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": ORIGIN + "/#me"}, **({"softwareVersion": got["version"].lstrip("v")} if got else {})}
+        share = f"share-{slug}.png"
+        write_page(path, f"{t['name']}: {TITLES[slug]}", t["answer"], [app, me(), trail_data], body, share if (HOME / "img" / share).exists() else "share.png")
+    trail, trail_data = crumbs(("Home", "/"), ("Projects", ""))
+    cards = "\n".join(card(by[s]) for s in order)
+    write_page("/projects/", f"Project Tours by {AUTHOR}: Apps, Windows Tools and Websites", f"Guided tours of {len(order)} projects by {AUTHOR}, with pictures, how each one works, and how to get it.",
+               [{"@type": "CollectionPage", "name": "Project tours", "url": ORIGIN + "/projects/"}, me(), trail_data],
+               f'<main id="main"><section class="lead">{trail}<h1>Project Tours</h1><p class="tagline">Pick a project to see what it does, step by step.</p></section><section style="padding-top:30px"><ul class="projects">{cards}</ul></section></main>\n')
+    return [tours[s]["name"] for s in order]
+
+
+TITLES = {"printrix": "Compare 199 3D Printers", "arvion": "Offline Shop and Inventory App", "edora": "Offline School Management App", "farmfelo": "Farm and Livestock Management App",
+          "passnest": "Offline Password Manager", "spendly": "Offline Budget and Expense App", "readora": "PDF Reader for Windows and Android", "byteon": "Taskbar Hardware Monitor for Windows",
+          "byteon-rs": "System Monitor in Rust for Windows", "byteon-winrust": "Hardware Monitor Mod for WinRust", "autopad": "Use Any Gamepad as an Xbox 360 Controller", "winrust-ftp": "Simple FTP Server for Windows Explorer"}
 
 
 def build_home():
-    src = ROOT / "home"
+    items = projects()
     title = f"{AUTHOR} | App and Web Developer in Kushtia, Bangladesh"
     desc = "Portfolio of Alimul Avro: offline-first Windows and Android apps, native Windows tools, PRINTRIX and 12 free web tools."
-    github = f"https://github.com/{CFG['owner']}"
-    person = {"@type": "Person", "@id": ORIGIN + "/#me", "name": AUTHOR, "alternateName": "Md. Alimul Islam Avro", "url": ORIGIN + "/",
-              "jobTitle": "App and web developer", "email": "mailto:avroalimul@gmail.com", "sameAs": [github, "https://www.facebook.com/alimulavro"],
-              "address": {"@type": "PostalAddress", "addressLocality": "Kushtia", "addressCountry": "BD"},
-              "knowsAbout": ["Flutter", "Dart", "Rust", "C++", "C#", "JavaScript", "React", "Offline-first apps"]}
-    data = {"@context": "https://schema.org", "@graph": [
-        {"@type": "ProfilePage", "url": ORIGIN + "/", "name": title, "description": desc, "mainEntity": {"@id": ORIGIN + "/#me"}},
-        {"@type": "WebSite", "name": AUTHOR, "url": ORIGIN + "/"}, person]}
-    head = head_tags(title, desc, ORIGIN + "/", data).replace('content="summary"', 'content="summary_large_image"')
-    head += (f'<meta property="og:image" content="{ORIGIN}/home/img/share.png">\n<meta property="og:image:width" content="1200">\n'
-             '<meta property="og:image:height" content="630">\n')
-    if CFG.get("google_site_verification"):
-        head += f'<meta name="google-site-verification" content="{esc(CFG["google_site_verification"])}">\n'
-    page = (src / "index.html").read_text(encoding="utf-8")
-    for name, value in {"HEAD": head, "CSS": (src / "style.css").read_text(encoding="utf-8"), "PROJECTS": project_cards(),
-                        "ICONS": (src / "icons.svg").read_text(encoding="utf-8"),
-                        "YEAR": str(datetime.date.today().year), "JS": (src / "script.js").read_text(encoding="utf-8")}.items():
-        page = page.replace("{{" + name + "}}", value)
-    (OUT / "index.html").write_text(page, encoding="utf-8")
+    body = read("index.html")
+    for name, value in {"PROJECTS": "\n".join(card(i) for i in items), "COUNT": str(len(items)), "TOOLCOUNT": str(len(CFG["sites"]))}.items():
+        body = body.replace("{{" + name + "}}", value)
+    graph = [{"@type": "ProfilePage", "url": ORIGIN + "/", "name": title, "description": desc, "mainEntity": {"@id": ORIGIN + "/#me"}},
+             {"@type": "WebSite", "name": AUTHOR, "url": ORIGIN + "/"}, me()]
+    write_page("/", title, desc, graph, body)
+    build_tours(items)
+    listed = "".join(f"<li><b>{esc(i['name'])}</b> {esc(i['description'])}</li>" for i in items if i["category"] in ("website", "app", "windows") and i["name"] != "WinRust Contributions")
+    (OUT / "cv").mkdir()
+    cv = read("cv.html")
+    for name, value in {"PROJECTS": listed, "HEAD": head_tags(f"CV of {AUTHOR}, App and Web Developer", "A one-page CV you can print or save as a PDF: projects, skills, experience, education and certificates.", ORIGIN + "/cv/",
+                        {"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "url": ORIGIN + "/cv/", "mainEntity": {"@id": ORIGIN + "/#me"}}, me()]})}.items():
+        cv = cv.replace("{{" + name + "}}", value)
+    (OUT / "cv" / "index.html").write_text(cv, encoding="utf-8")
+    urls.append((ORIGIN + "/cv/", urls[-1][1]))
+    find = [[n, "Section", f"/#{n.lower()}"] for n in ("About", "Skills", "Projects", "Education", "Experience", "Certificates", "Contact")]
+    find += [[i["name"], "Project tour", f"/projects/{i['tour']}/", " ".join(i["tags"]) + " " + i["description"]] for i in items if i.get("tour")]
+    find += [[s["name"], "Web tool", f"/{s['slug']}/", s["short"]] for s in CFG["sites"]] + [["My CV", "Page", "/cv/"], ["Certificates (PDF)", "File", "/credentials.pdf"], ["GitHub", "Link", GITHUB]]
+    (OUT / "home").mkdir(exist_ok=True)
+    (OUT / "home" / "index.json").write_text(json.dumps(find, ensure_ascii=False), encoding="utf-8")
     for folder in ("img", "fonts"):
-        shutil.copytree(src / folder, OUT / "home" / folder)
-    shutil.copy(src / "icon.svg", OUT / "home" / "icon.svg")
-    shutil.copy(src / "credentials.pdf", OUT / "credentials.pdf")
-    files = ["/"] + sorted("/" + f.relative_to(OUT).as_posix() for f in (OUT / "home").rglob("*") if f.is_file() and (f.suffix in (".woff2", ".svg") or f.stem.endswith("-s")))
-    version = hashlib.sha256(b"".join((OUT / (f[1:] or "index.html")).read_bytes() for f in files)).hexdigest()[:12]
-    worker = (src / "sw.js").read_text(encoding="utf-8").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(files))
-    (OUT / "sw.js").write_text(worker, encoding="utf-8")
-    changed = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cs"], capture_output=True, text=True).stdout.strip()
-    urls.insert(0, (ORIGIN + "/", max([d for _, d in urls] + [changed])))
-    (OUT / "404.html").write_text(
-        '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        '<title>Page not found</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="/home/icon.svg">\n<style>'
-        + (src / "style.css").read_text(encoding="utf-8") + '</style>\n</head>\n<body>\n<div class="backdrop"><i></i><i></i><i></i></div>\n<main><section style="text-align:center;padding-top:28vh"><h1>That page does not exist</h1>'
-        '<p class="tagline" style="margin:14px auto 28px">The address may have a typing mistake, or the page may have moved.</p><a class="btn" href="/">Go to the home page</a></section></main>\n</body>\n</html>\n', encoding="utf-8")
+        shutil.copytree(HOME / folder, OUT / "home" / folder)
+    for name in ("icon.svg", "style.css", "script.js", "scenes.js", "bn.json"):
+        shutil.copy(HOME / name, OUT / "home" / name)
+    for name in ("credentials.pdf", "alimul-avro.vcf", "manifest.webmanifest"):
+        shutil.copy(HOME / name, OUT / name)
+    keep = ["/", "/projects/", "/cv/", "/manifest.webmanifest", "/home/icon.svg", "/home/index.json", "/home/bn.json"] + [f"/home/{f}?{VERSION}" for f in ("style.css", "script.js", "scenes.js")]
+    keep += sorted("/home/" + f.relative_to(HOME).as_posix() for f in [*(HOME / "fonts").glob("poppins*.woff2"), *(HOME / "img").glob("*-s.webp")])
+    (OUT / "sw.js").write_text(read("sw.js").replace("{{VERSION}}", VERSION).replace("{{FILES}}", json.dumps(keep)), encoding="utf-8")
+    write_page("/404/", "Page not found", "This page does not exist.", [me()], '<main id="main"><section class="lead" style="text-align:center;min-height:70vh"><h1>That page does not exist</h1><p class="tagline" style="margin:14px auto 28px">The address may have a typing mistake, or the page may have moved.</p><p><a class="btn" href="/">Go to the home page</a></p></section></main>\n', index=False)
+    page = (OUT / "404" / "index.html").read_text(encoding="utf-8")
+    (OUT / "404.html").write_text(re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', page), encoding="utf-8")
+    shutil.rmtree(OUT / "404")
 
 
+VERSION = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(HOME.rglob("*")) if f.is_file())).hexdigest()[:10]
 shutil.rmtree(OUT, ignore_errors=True)
 OUT.mkdir()
+build_home()
 for s in CFG["sites"]:
     build_site(s)
-build_home()
 rows = "".join(f"<url><loc>{esc(u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n", encoding="utf-8")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /credentials.pdf\n\nSitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")

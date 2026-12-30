@@ -1,0 +1,43 @@
+{
+ "name": "Alimul Avro",
+ "short_name": "Alimul Avro",
+ "description": "Portfolio of Alimul Avro, app and web developer.",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#1a1a2e",
+ "theme_color": "#6a22b8",
+ "icons": [
+  {
+   "src": "/home/img/app-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/home/img/app-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/home/img/app-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Project tours",
+   "url": "/projects/"
+  },
+  {
+   "name": "Web tools",
+   "url": "/?type=tool#projects"
+  },
+  {
+   "name": "CGPA Calculator",
+   "url": "/cgpa-calculator/"
+  }
+ ]
+}

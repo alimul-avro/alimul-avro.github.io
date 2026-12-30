@@ -22,7 +22,9 @@
       ]
     ],
     "kind": "",
-    "icon": ""
+    "icon": "",
+    "tour": "printrix",
+    "repo": "printrix"
   },
   {
     "name": "ARVION",
@@ -47,7 +49,9 @@
       ]
     ],
     "kind": "Design preview",
-    "icon": ""
+    "icon": "",
+    "tour": "arvion",
+    "repo": "ARVION"
   },
   {
     "name": "EDORA",
@@ -72,7 +76,9 @@
       ]
     ],
     "kind": "Design preview",
-    "icon": ""
+    "icon": "",
+    "tour": "edora",
+    "repo": "EDORA"
   },
   {
     "name": "FarmFelo",
@@ -97,7 +103,9 @@
       ]
     ],
     "kind": "Design preview",
-    "icon": ""
+    "icon": "",
+    "tour": "farmfelo",
+    "repo": "FarmFelo"
   },
   {
     "name": "PASSNEST",
@@ -122,7 +130,9 @@
       ]
     ],
     "kind": "Design preview",
-    "icon": ""
+    "icon": "",
+    "tour": "passnest",
+    "repo": "PASSNEST"
   },
   {
     "name": "Spendly",
@@ -147,7 +157,9 @@
       ]
     ],
     "kind": "Design preview",
-    "icon": ""
+    "icon": "",
+    "tour": "spendly",
+    "repo": "Spendly"
   },
   {
     "name": "Readora",
@@ -172,7 +184,9 @@
       ]
     ],
     "kind": "Design preview",
-    "icon": ""
+    "icon": "",
+    "tour": "readora",
+    "repo": "Readora"
   },
   {
     "name": "ByteOn",
@@ -197,7 +211,9 @@
       ]
     ],
     "kind": "",
-    "icon": ""
+    "icon": "",
+    "tour": "byteon",
+    "repo": "ByteOn"
   },
   {
     "name": "AutoPad",
@@ -222,7 +238,9 @@
       ]
     ],
     "kind": "",
-    "icon": ""
+    "icon": "",
+    "tour": "autopad",
+    "repo": "AutoPad"
   },
   {
     "name": "ByteOn-RS",
@@ -247,7 +265,9 @@
       ]
     ],
     "kind": "",
-    "icon": ""
+    "icon": "",
+    "tour": "byteon-rs",
+    "repo": "ByteOn-RS"
   },
   {
     "name": "ByteOn-WinRust",
@@ -271,7 +291,9 @@
       ]
     ],
     "kind": "",
-    "icon": ""
+    "icon": "",
+    "tour": "byteon-winrust",
+    "repo": "ByteOn-WinRust"
   },
   {
     "name": "WinRust-FTP",
@@ -291,7 +313,9 @@
       ]
     ],
     "kind": "",
-    "icon": "folder"
+    "icon": "folder",
+    "tour": "winrust-ftp",
+    "repo": "WinRust-FTP"
   },
   {
     "name": "WinRust Contributions",
@@ -315,6 +339,8 @@
       ]
     ],
     "kind": "",
-    "icon": "merge"
+    "icon": "merge",
+    "tour": "",
+    "repo": ""
   }
 ]

@@ -1,0 +1,1323 @@
+{
+ "printrix": {
+  "name": "PRINTRIX",
+  "tagline": "Find the right 3D printer without reading spec sheets for a week.",
+  "kind": "Screenshot",
+  "app": "UtilitiesApplication",
+  "os": "Any",
+  "problem": "Choosing a 3D printer means comparing hundreds of models, confusing terms and prices that change by country.",
+  "answer": "PRINTRIX puts 199 filament and resin printers from 30 brands in one place, explains the terms in plain English and shows prices for 16 regions.",
+  "steps": [
+   {
+    "image": "printrix-1",
+    "focus": [
+     50,
+     34,
+     1.0
+    ],
+    "title": "Start in plain English",
+    "text": "The home page explains what the site does and lets you start without an account."
+   },
+   {
+    "image": "printrix-1",
+    "focus": [
+     44,
+     42,
+     1.9
+    ],
+    "title": "Search the way you talk",
+    "text": "Type something like “quiet enclosed multicolor under $600”. Smart Match turns it into filters."
+   },
+   {
+    "image": "printrix-1",
+    "focus": [
+     0,
+     55,
+     2.0
+    ],
+    "title": "Narrow it down",
+    "text": "Choose the printer type, your goal, where it will sit and how comfortable you are with setup."
+   },
+   {
+    "image": "printrix-2",
+    "focus": [
+     60,
+     12,
+     1.7
+    ],
+    "title": "See who wins each category",
+    "text": "Compare up to four printers. The top row names the winner for speed, volume, noise, ease and running cost."
+   },
+   {
+    "image": "printrix-2",
+    "focus": [
+     62,
+     100,
+     1.6
+    ],
+    "title": "Read the pros and cons",
+    "text": "Each printer lists its strengths and its deal-breakers side by side."
+   }
+  ],
+  "features": [
+   "Compare up to four printers side by side",
+   "A short quiz that suggests a printer",
+   "Prices for 16 regions, with estimates clearly marked",
+   "Check whether an STL file fits a printer, without uploading it",
+   "Running cost calculator",
+   "A plain-English glossary of 110 terms"
+  ],
+  "flow": [
+   "You describe your need",
+   "Filters and scores",
+   "Side-by-side comparison",
+   "A shortlist you keep"
+  ],
+  "facts": [
+   [
+    "199",
+    "printers"
+   ],
+   [
+    "30",
+    "brands"
+   ],
+   [
+    "16",
+    "price regions"
+   ],
+   [
+    "110",
+    "glossary terms"
+   ]
+  ],
+  "stack": [
+   "React",
+   "TypeScript",
+   "Tailwind CSS",
+   "Vite",
+   "Express",
+   "SQLite"
+  ],
+  "install": [
+   "Open printrix.github.io in any browser. There is nothing to install."
+  ],
+  "limits": "Scores come from published specs and editorial ratings. The printers have not been tested in a lab, and prices change, so check the store before you buy."
+ },
+ "arvion": {
+  "name": "ARVION",
+  "tagline": "Run a whole shop from one app, even with no internet.",
+  "kind": "Design preview",
+  "app": "BusinessApplication",
+  "os": "Windows",
+  "problem": "Small shops often keep sales, stock and dues in separate notebooks, so nobody knows the real numbers.",
+  "answer": "ARVION keeps purchases, sales, stock, dues and profit in one local database on the shop’s own computer.",
+  "steps": [
+   {
+    "image": "arvion-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "The day at a glance",
+    "text": "The dashboard answers the first questions: sales, purchases, profit and dues."
+   },
+   {
+    "image": "arvion-1",
+    "focus": [
+     60,
+     16,
+     1.9
+    ],
+    "title": "Four numbers that matter",
+    "text": "Each card shows the total and how it changed, and dues show how much is overdue."
+   },
+   {
+    "image": "arvion-1",
+    "focus": [
+     100,
+     42,
+     2.0
+    ],
+    "title": "Know before you run out",
+    "text": "Low-stock alerts list what to reorder, and flag anything already out of stock."
+   },
+   {
+    "image": "arvion-2",
+    "focus": [
+     44,
+     60,
+     1.6
+    ],
+    "title": "Every product in one table",
+    "text": "Search by name, filter low stock and see price and status together. This is the dark theme."
+   },
+   {
+    "image": "arvion-2",
+    "focus": [
+     100,
+     66,
+     2.1
+    ],
+    "title": "Stock works like a ledger",
+    "text": "Every sale and purchase adds a movement, so you can always see why a number changed."
+   },
+   {
+    "image": "arvion-3",
+    "focus": [
+     50,
+     50,
+     1.1
+    ],
+    "title": "The same design on a phone",
+    "text": "The Android version comes from the same project."
+   }
+  ],
+  "features": [
+   "Invoices with discounts, tax, partial payments and returns",
+   "Products with SKU or barcode, units and minimum stock",
+   "Customer and supplier statements",
+   "Cash, bank and mobile banking accounts",
+   "Nine reports exported to PDF, CSV or XLSX",
+   "Backups with checksums and a safe restore"
+  ],
+  "flow": [
+   "Purchase",
+   "Stock ledger",
+   "Sale and invoice",
+   "Payment",
+   "Report"
+  ],
+  "facts": [
+   [
+    "47 / 47",
+    "tests passing"
+   ],
+   [
+    "9",
+    "reports"
+   ],
+   [
+    "2",
+    "languages"
+   ],
+   [
+    "0",
+    "internet needed"
+   ]
+  ],
+  "stack": [
+   "Flutter",
+   "Dart",
+   "SQLite"
+  ],
+  "install": [
+   "Download the portable zip from GitHub Releases.",
+   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Run arvion.exe. No installer or administrator rights are needed.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+ },
+ "edora": {
+  "name": "EDORA",
+  "tagline": "A whole school office in one offline app.",
+  "kind": "Design preview",
+  "app": "EducationalApplication",
+  "os": "Windows",
+  "problem": "Schools juggle registers, fee books and spreadsheets that never quite agree.",
+  "answer": "EDORA keeps students, attendance, exams, fees and payroll in one local school database that stays in step.",
+  "steps": [
+   {
+    "image": "edora-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "The school today",
+    "text": "Students, attendance, collections and dues are on the first screen."
+   },
+   {
+    "image": "edora-1",
+    "focus": [
+     40,
+     42,
+     1.8
+    ],
+    "title": "Watch the fees come in",
+    "text": "The collection trend compares months, so gaps show early."
+   },
+   {
+    "image": "edora-2",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Every student, one list",
+    "text": "Search by name, ID or admission number, and filter by class, section and status."
+   },
+   {
+    "image": "edora-2",
+    "focus": [
+     100,
+     0,
+     2.1
+    ],
+    "title": "Start in minutes",
+    "text": "Import students from a CSV file, or add them one by one."
+   },
+   {
+    "image": "edora-2",
+    "focus": [
+     0,
+     52,
+     2.2
+    ],
+    "title": "Everything has its place",
+    "text": "Admissions, attendance, exams, results, timetable, fees and payroll sit in one menu."
+   },
+   {
+    "image": "edora-3",
+    "focus": [
+     50,
+     50,
+     1.1
+    ],
+    "title": "The same design on a phone",
+    "text": "Collecting a payment and issuing a receipt, as designed for Android."
+   }
+  ],
+  "features": [
+   "Attendance for students and staff, with duplicate protection",
+   "Exams, marks, results and PDF report cards",
+   "Fees, discounts, partial payments and receipts",
+   "Payroll with payslips",
+   "Timetables that check for clashes",
+   "Role-based permissions and an audit log"
+  ],
+  "flow": [
+   "Admission",
+   "Attendance",
+   "Exams and results",
+   "Fees and receipts",
+   "Report card"
+  ],
+  "facts": [
+   [
+    "60 / 60",
+    "tests passing"
+   ],
+   [
+    "2",
+    "languages"
+   ],
+   [
+    "2",
+    "colour modes"
+   ],
+   [
+    "0",
+    "internet needed"
+   ]
+  ],
+  "stack": [
+   "Flutter",
+   "Dart",
+   "SQLite"
+  ],
+  "install": [
+   "Download the portable zip from GitHub Releases.",
+   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Run edora.exe. No installer or administrator rights are needed.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+ },
+ "farmfelo": {
+  "name": "FarmFelo",
+  "tagline": "Care for every animal. Clear accounts for the whole farm.",
+  "kind": "Design preview",
+  "app": "BusinessApplication",
+  "os": "Windows",
+  "problem": "Farm records are spread across paper, memory and phone photos, and most software is only in English.",
+  "answer": "FarmFelo is Bangla-first. It keeps animals, poultry batches, medicine, sales and the cashbook together, encrypted on your device.",
+  "steps": [
+   {
+    "image": "farmfelo-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "The farm at a glance",
+    "text": "Animals, birds, alerts, income and today’s tasks on one screen."
+   },
+   {
+    "image": "farmfelo-1",
+    "focus": [
+     62,
+     34,
+     1.9
+    ],
+    "title": "Health alerts first",
+    "text": "Due vaccines, low feed and medicine that will expire soon are shown before anything else."
+   },
+   {
+    "image": "farmfelo-2",
+    "focus": [
+     50,
+     42,
+     1.7
+    ],
+    "title": "Choose your language",
+    "text": "The first question is বাংলা or English, and you can change it later."
+   },
+   {
+    "image": "farmfelo-3",
+    "focus": [
+     100,
+     30,
+     1.8
+    ],
+    "title": "One profile for each animal",
+    "text": "Weight, milk, vaccines and history open beside the list."
+   },
+   {
+    "image": "farmfelo-4",
+    "focus": [
+     100,
+     40,
+     1.8
+    ],
+    "title": "Poultry by the batch",
+    "text": "Growth, deaths, feed and the profit of each batch are worked out for you."
+   },
+   {
+    "image": "farmfelo-5",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "A real vet desk",
+    "text": "Clinical notes follow the standard S-O-A-P steps. The app never makes a diagnosis itself."
+   },
+   {
+    "image": "farmfelo-6",
+    "focus": [
+     40,
+     56,
+     1.6
+    ],
+    "title": "A vet library that works offline",
+    "text": "Search disease guides in Bangla, English or scientific names."
+   },
+   {
+    "image": "farmfelo-7",
+    "focus": [
+     60,
+     50,
+     1.4
+    ],
+    "title": "Exact accounts",
+    "text": "Income, costs and profit, counted in whole poisha so totals never drift."
+   },
+   {
+    "image": "farmfelo-8",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Easy on the eyes at night",
+    "text": "The same dashboard in the dark theme."
+   }
+  ],
+  "features": [
+   "Cattle, buffalo, goats, sheep, poultry batches and pets",
+   "Milk, feed, vaccination and breeding logs",
+   "Medicine withdrawal alerts",
+   "bKash, Nagad, Rocket, bank and cash payments",
+   "Encrypted backups that move between Windows and Android",
+   "Seven roles for the people on the farm"
+  ],
+  "flow": [
+   "Animal or batch",
+   "Daily log",
+   "Vet care",
+   "Sale",
+   "Cashbook"
+  ],
+  "facts": [
+   [
+    "16 / 16",
+    "tests passing"
+   ],
+   [
+    "7",
+    "user roles"
+   ],
+   [
+    "AES-256",
+    "encryption"
+   ],
+   [
+    "2",
+    "languages"
+   ]
+  ],
+  "stack": [
+   "Flutter",
+   "Dart",
+   "SQLite",
+   "Argon2id"
+  ],
+  "install": [
+   "Download the portable zip from GitHub Releases.",
+   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Run farmfelo.exe. No installer or administrator rights are needed.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+ },
+ "passnest": {
+  "name": "PASSNEST",
+  "tagline": "Your passwords stay on your device. Nowhere else.",
+  "kind": "Design preview",
+  "app": "SecurityApplication",
+  "os": "Windows",
+  "problem": "Most password managers want an account, a subscription and a copy of your vault on their servers.",
+  "answer": "PASSNEST is one encrypted vault on your own device, with no account, no cloud and no tracking.",
+  "steps": [
+   {
+    "image": "passnest-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Your vault at a glance",
+    "text": "Passwords, notes, IDs, recovery codes, Wi-Fi and licences, all in one place."
+   },
+   {
+    "image": "passnest-1",
+    "focus": [
+     100,
+     28,
+     2.0
+    ],
+    "title": "Vault health",
+    "text": "A score points out weak, reused and old passwords."
+   },
+   {
+    "image": "passnest-2",
+    "focus": [
+     34,
+     14,
+     1.9
+    ],
+    "title": "A strong password in one click",
+    "text": "The generator shows how strong each password is, with alternatives below it."
+   },
+   {
+    "image": "passnest-2",
+    "focus": [
+     100,
+     34,
+     2.0
+    ],
+    "title": "You set the rules",
+    "text": "Choose the length and characters, and leave out ones that are easy to confuse."
+   },
+   {
+    "image": "passnest-3",
+    "focus": [
+     50,
+     50,
+     1.1
+    ],
+    "title": "The same design on a phone",
+    "text": "The vault is built for Android from the same project."
+   }
+  ],
+  "features": [
+   "Argon2id key derivation and AES-256-GCM encryption",
+   "Six kinds of records",
+   "Imports from Chrome, Edge, Firefox, Brave, Opera or CSV",
+   "Browser extension that fills in logins",
+   "Auto-lock and clipboard protection",
+   "Encrypted backups between Windows and Android"
+  ],
+  "flow": [
+   "Master passphrase",
+   "Argon2id",
+   "Vault key",
+   "AES-256-GCM vault"
+  ],
+  "facts": [
+   [
+    "175",
+    "tests passing"
+   ],
+   [
+    "11",
+    "import formats"
+   ],
+   [
+    "0",
+    "accounts needed"
+   ],
+   [
+    "AES-256",
+    "encryption"
+   ]
+  ],
+  "stack": [
+   "Flutter",
+   "Dart",
+   "Argon2id",
+   "AES-256-GCM"
+  ],
+  "install": [
+   "Download the portable zip from GitHub Releases.",
+   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Run passnest.exe. No installer or administrator rights are needed.",
+   "Write your master passphrase down somewhere safe. There is no way to reset it.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "The browser extension is checked in Edge and Brave; Chrome and Firefox are not tested yet. The security review is my own, not an independent audit. The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+ },
+ "spendly": {
+  "name": "Spendly",
+  "tagline": "Know where every taka goes.",
+  "kind": "Design preview",
+  "app": "FinanceApplication",
+  "os": "Windows",
+  "problem": "Money apps often need an account, show ads or format numbers in a way that feels foreign.",
+  "answer": "Spendly is private and offline. It shows taka the way Bangladesh writes it, in lakh and crore.",
+  "steps": [
+   {
+    "image": "spendly-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Your money today",
+    "text": "Balance, income, spending and savings on one screen."
+   },
+   {
+    "image": "spendly-1",
+    "focus": [
+     44,
+     42,
+     1.8
+    ],
+    "title": "Income against spending",
+    "text": "Six months side by side, so you can see the trend."
+   },
+   {
+    "image": "spendly-1",
+    "focus": [
+     100,
+     62,
+     2.0
+    ],
+    "title": "Budgets and goals",
+    "text": "Each bar shows how close you are to a limit or a goal."
+   },
+   {
+    "image": "spendly-2",
+    "focus": [
+     56,
+     56,
+     1.5
+    ],
+    "title": "Every transaction",
+    "text": "Filter by income, expense, transfer or refund, and by account."
+   },
+   {
+    "image": "spendly-3",
+    "focus": [
+     50,
+     50,
+     1.1
+    ],
+    "title": "The same design on a phone",
+    "text": "Balances and budgets, as designed for Android 15 and later."
+   }
+  ],
+  "features": [
+   "Accounts, wallets, budgets and savings goals",
+   "Exact amounts with no rounding errors",
+   "Taka first, plus four other currencies",
+   "PDF reports for any period",
+   "Import and export with CSV and XLSX",
+   "Optional encrypted backups"
+  ],
+  "flow": [
+   "Add income or expense",
+   "Account balance",
+   "Budget check",
+   "Monthly report"
+  ],
+  "facts": [
+   [
+    "100%",
+    "offline"
+   ],
+   [
+    "5",
+    "currencies"
+   ],
+   [
+    "2",
+    "languages"
+   ],
+   [
+    "0",
+    "ads"
+   ]
+  ],
+  "stack": [
+   "Flutter",
+   "Dart",
+   "SQLite"
+  ],
+  "install": [
+   "Download the portable zip from GitHub Releases.",
+   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Run spendly.exe. No installer or administrator rights are needed.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "Made for Windows 11. The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+ },
+ "readora": {
+  "name": "Readora",
+  "tagline": "A PDF reader that gets out of your way.",
+  "kind": "Design preview",
+  "app": "UtilitiesApplication",
+  "os": "Windows, Android",
+  "problem": "PDF readers are often heavy, full of prompts to pay, and slow with long documents.",
+  "answer": "Readora opens large PDFs quickly, floats its tools above the page and hides them while you read.",
+  "steps": [
+   {
+    "image": "readora-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Just the page",
+    "text": "The toolbar and bookmarks float over the page and stay out of the way."
+   },
+   {
+    "image": "readora-1",
+    "focus": [
+     20,
+     46,
+     2.0
+    ],
+    "title": "Bookmarks you can organise",
+    "text": "Drag, nest and rename them, with up to 50 steps of undo."
+   },
+   {
+    "image": "readora-2",
+    "focus": [
+     38,
+     10,
+     1.9
+    ],
+    "title": "Mark up as you read",
+    "text": "Rectangles, circles and lines in five quick colours, saved as standard PDF notes."
+   },
+   {
+    "image": "readora-2",
+    "focus": [
+     100,
+     0,
+     2.0
+    ],
+    "title": "Find anything",
+    "text": "Search shows how many matches there are and jumps between them."
+   },
+   {
+    "image": "readora-3",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "From tools to calm",
+    "text": "The toolbar folds into small bubbles, then disappears for clean reading."
+   },
+   {
+    "image": "readora-4",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "On your phone too",
+    "text": "Light and dark modes on Android, with the same bookmarks panel."
+   }
+  ],
+  "features": [
+   "Tabs on Windows and Android, and separate windows on Windows",
+   "Smart dark, warm, inverted and greyscale reading filters",
+   "Saves back to the PDF with a backup",
+   "A built-in file explorer",
+   "Remembers your place in every document",
+   "Checksums with every release"
+  ],
+  "flow": [
+   "Open a PDF",
+   "Read and mark up",
+   "Bookmarks saved locally",
+   "Export a copy"
+  ],
+  "facts": [
+   [
+    "2",
+    "platforms"
+   ],
+   [
+    "50",
+    "undo steps"
+   ],
+   [
+    "5",
+    "quick colours"
+   ],
+   [
+    "0",
+    "accounts needed"
+   ]
+  ],
+  "stack": [
+   "Flutter",
+   "Dart",
+   "PDFium",
+   "Riverpod",
+   "SQLite"
+  ],
+  "install": [
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip and run Readora.exe.",
+   "On Android 7 or later, open the APK and allow the install if Android asks.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "The Windows build is not code-signed yet."
+ },
+ "byteon": {
+  "name": "ByteOn",
+  "tagline": "Your PC’s vital signs, right on the taskbar.",
+  "kind": "Screenshot",
+  "app": "UtilitiesApplication",
+  "os": "Windows",
+  "problem": "Checking what slows a PC down means opening Task Manager, and some monitors install risky drivers.",
+  "answer": "ByteOn shows live readings on the taskbar using documented Windows features only, with no drivers.",
+  "steps": [
+   {
+    "image": "byteon-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Everything at once",
+    "text": "CPU, memory, GPU, network and storage, with live graphs."
+   },
+   {
+    "image": "byteon-2",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Lives on your taskbar",
+    "text": "Four looks for the taskbar monitor, for dark and light desktops."
+   },
+   {
+    "image": "byteon-3",
+    "focus": [
+     50,
+     70,
+     1.5
+    ],
+    "title": "A task manager that groups",
+    "text": "Processes are grouped by app, so you can end or pause a whole app."
+   },
+   {
+    "image": "byteon-4",
+    "focus": [
+     50,
+     40,
+     1.4
+    ],
+    "title": "See the watts",
+    "text": "Live power use from sensors your PC already has, recorded to CSV if you want."
+   },
+   {
+    "image": "byteon-5",
+    "focus": [
+     50,
+     62,
+     1.4
+    ],
+    "title": "Find what fills your drive",
+    "text": "A size tree shows the biggest folders first."
+   },
+   {
+    "image": "byteon-6",
+    "focus": [
+     50,
+     40,
+     1.3
+    ],
+    "title": "27 themes, or your own",
+    "text": "Pick a preset or build a theme with exact colours."
+   },
+   {
+    "image": "byteon-7",
+    "focus": [
+     50,
+     18,
+     1.8
+    ],
+    "title": "Tune it with a live preview",
+    "text": "Change layout, spacing and fonts, and see the taskbar update."
+   }
+  ],
+  "features": [
+   "Taskbar monitor, floating monitor and tray popover",
+   "Grouped processes, startup apps and services",
+   "Disk analyser",
+   "Power meter and benchmark recorder",
+   "Alerts, hotkeys and seven profiles",
+   "Built-in updates"
+  ],
+  "flow": [
+   "Windows sensors",
+   "Sampling engine",
+   "Direct2D drawing",
+   "Taskbar and dashboard"
+  ],
+  "facts": [
+   [
+    "118",
+    "automated checks"
+   ],
+   [
+    "27",
+    "themes"
+   ],
+   [
+    "0",
+    "kernel drivers"
+   ],
+   [
+    "14",
+    "dashboard pages"
+   ]
+  ],
+  "stack": [
+   "C++20",
+   "Direct2D",
+   "Win32"
+  ],
+  "install": [
+   "Download the installer or the portable zip from GitHub Releases.",
+   "The installer sets it up for your user only, with no administrator rights.",
+   "For the portable version, extract the zip anywhere, such as your D drive, and run ByteOn.exe.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "For Windows 10 and 11, 64-bit."
+ },
+ "byteon-rs": {
+  "name": "ByteOn-RS",
+  "tagline": "ByteOn, rebuilt from the ground up in Rust.",
+  "kind": "Screenshot",
+  "app": "UtilitiesApplication",
+  "os": "Windows",
+  "problem": "ByteOn is written in C++. This project rebuilds the same tool in Rust, page by page.",
+  "answer": "ByteOn-RS keeps the design, colours and themes of ByteOn on a new Rust engine.",
+  "steps": [
+   {
+    "image": "byteon-rs-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "A familiar overview",
+    "text": "The same layout as ByteOn, drawn by a new engine."
+   },
+   {
+    "image": "byteon-rs-2",
+    "focus": [
+     60,
+     60,
+     1.4
+    ],
+    "title": "Down to each core",
+    "text": "Total load, speed and the activity of every core."
+   },
+   {
+    "image": "byteon-rs-3",
+    "focus": [
+     60,
+     60,
+     1.4
+    ],
+    "title": "Grouped processes",
+    "text": "Search, sort, change priority, pause or end a whole app."
+   },
+   {
+    "image": "byteon-rs-4",
+    "focus": [
+     60,
+     50,
+     1.4
+    ],
+    "title": "Disk activity",
+    "text": "Read and write speed, and how full each drive is."
+   },
+   {
+    "image": "byteon-rs-5",
+    "focus": [
+     60,
+     60,
+     1.3
+    ],
+    "title": "All 27 themes",
+    "text": "Hover to preview a theme and click to apply it everywhere."
+   },
+   {
+    "image": "byteon-rs-6",
+    "focus": [
+     50,
+     40,
+     1.4
+    ],
+    "title": "An optional floating strip",
+    "text": "A small bar that stays on top, with the readings you choose."
+   }
+  ],
+  "features": [
+   "15 pages of live readings",
+   "A native taskbar monitor",
+   "Disk analyser with progress and Stop",
+   "CPU, GPU and system power",
+   "Click-through floating strip",
+   "No kernel driver and no background service"
+  ],
+  "flow": [
+   "Windows APIs",
+   "Rust sampler",
+   "egui and wgpu",
+   "Dashboard and taskbar"
+  ],
+  "facts": [
+   [
+    "15",
+    "pages"
+   ],
+   [
+    "27",
+    "themes"
+   ],
+   [
+    "0",
+    "kernel drivers"
+   ],
+   [
+    "1.0 s",
+    "refresh"
+   ]
+  ],
+  "stack": [
+   "Rust",
+   "egui",
+   "wgpu",
+   "Win32"
+  ],
+  "install": [
+   "Download the installer or the portable zip from GitHub Releases.",
+   "The installer needs no administrator rights.",
+   "For the portable version, extract the zip and run byteon-rs.exe.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "The taskbar monitor uses the main taskbar only, and ByteOn’s extra taskbar layouts are not included yet."
+ },
+ "byteon-winrust": {
+  "name": "ByteOn-WinRust",
+  "tagline": "Live hardware readings inside the WinRust shell.",
+  "kind": "Colour palettes",
+  "app": "UtilitiesApplication",
+  "os": "Windows",
+  "problem": "WinRust replaces the Windows taskbar, so a normal taskbar monitor has nowhere to live.",
+  "answer": "This mod draws ByteOn’s readings directly on WinRust’s taskbar and in its Dynamic Island.",
+  "steps": [
+   {
+    "image": "byteon-winrust-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Colours that follow the load",
+    "text": "Readings move from green to red as your PC works harder."
+   },
+   {
+    "image": "byteon-winrust-1",
+    "focus": [
+     20,
+     40,
+     1.8
+    ],
+    "title": "29 palettes",
+    "text": "From traffic lights to Tokyo Night, including one that is safe for colour-blind users."
+   },
+   {
+    "code": "ByteOn: stats           all sensors, peaks and limits\nByteOn: copy markdown   copy a report\nByteOn: presets         gamer, laptop or minimal\nByteOn: reset net       clear network totals\nByteOn: reset peaks     clear the highest values",
+    "title": "Five search commands",
+    "text": "Type these in WinRust’s search box."
+   }
+  ],
+  "features": [
+   "Eight readouts: CPU, RAM, GPU, VRAM, motherboard, system, network and battery",
+   "Temperature and watts where the PC reports them",
+   "Taskbar, small island and open island, set for each readout",
+   "Battery, heat and power alerts",
+   "Eco mode for laptops",
+   "Three ready-made presets"
+  ],
+  "flow": [
+   "WinRust sensors",
+   "Rhai mod",
+   "Drawn readouts",
+   "Taskbar and island"
+  ],
+  "facts": [
+   [
+    "8",
+    "readouts"
+   ],
+   [
+    "29",
+    "palettes"
+   ],
+   [
+    "16",
+    "tests"
+   ],
+   [
+    "Merged",
+    "in the mod store"
+   ]
+  ],
+  "stack": [
+   "Rhai",
+   "Rust"
+  ],
+  "install": [
+   "Install WinRust 0.9.1 or later.",
+   "Press Alt+Space, type mods and search for ByteOn Stats.",
+   "Choose Install, then use the gear icon to change the settings."
+  ],
+  "limits": "It needs WinRust. It does not run on the normal Windows taskbar."
+ },
+ "autopad": {
+  "name": "AutoPad",
+  "tagline": "Make any gamepad act like an Xbox 360 controller.",
+  "kind": "Screenshot",
+  "app": "UtilitiesApplication",
+  "os": "Windows",
+  "problem": "Cheap and unbranded gamepads often have no working driver, so games ignore them.",
+  "answer": "AutoPad reads almost any gamepad and presents it to games as a standard Xbox 360 controller.",
+  "steps": [
+   {
+    "image": "autopad-1",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "The live view",
+    "text": "Everything about your controller on one screen."
+   },
+   {
+    "image": "autopad-1",
+    "focus": [
+     60,
+     0,
+     1.9
+    ],
+    "title": "Is it ready?",
+    "text": "Four tiles show the controller, the virtual pad, the profile and the drivers."
+   },
+   {
+    "image": "autopad-1",
+    "focus": [
+     42,
+     48,
+     1.8
+    ],
+    "title": "Press a button, see it light up",
+    "text": "Test every button, stick and motor before you open a game."
+   },
+   {
+    "image": "autopad-1",
+    "focus": [
+     100,
+     44,
+     2.0
+    ],
+    "title": "Measure the delay",
+    "text": "Input speed, average delay and jitter, measured live."
+   },
+   {
+    "image": "autopad-1",
+    "focus": [
+     60,
+     100,
+     1.8
+    ],
+    "title": "One-click fixes",
+    "text": "Test rumble, recalibrate drifting sticks or swap two players."
+   },
+   {
+    "image": "autopad-1",
+    "focus": [
+     0,
+     36,
+     2.1
+    ],
+    "title": "Go deeper",
+    "text": "Remapping, stick curves, macros and a profile for each game."
+   }
+  ],
+  "features": [
+   "Works with generic HID and DirectInput pads",
+   "Hides the original pad, so games do not see double",
+   "Deadzones, curves and sensitivity for each stick",
+   "Turns game bass into rumble",
+   "Switches profile when a game opens",
+   "Guided driver setup"
+  ],
+  "flow": [
+   "Your gamepad",
+   "AutoPad engine",
+   "Virtual Xbox 360 pad",
+   "Your game"
+  ],
+  "facts": [
+   [
+    "276 KB",
+    "app size"
+   ],
+   [
+    "0",
+    "installers"
+   ],
+   [
+    "360",
+    "Xbox layout"
+   ],
+   [
+    "Live",
+    "delay meter"
+   ]
+  ],
+  "stack": [
+   "C#",
+   "WinForms",
+   "ViGEm",
+   "HidHide"
+  ],
+  "install": [
+   "Download AutoPad.exe or the portable zip from GitHub Releases.",
+   "Open it. If a driver is missing, the Setup and System tab opens by itself.",
+   "Let it install ViGEmBus and HidHide. Windows will ask for permission.",
+   "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
+  ],
+  "limits": "The screenshot shows an in-app version label of v5.0. The current release is v1.0.1."
+ },
+ "winrust-ftp": {
+  "name": "WinRust-FTP",
+  "tagline": "Turn any folder into an address Windows Explorer can open.",
+  "kind": "Terminal",
+  "app": "UtilitiesApplication",
+  "os": "Windows",
+  "problem": "Sharing a folder between two PCs should not need cloud storage or a long setup.",
+  "answer": "Start one small program on a folder, type its address in Explorer on the other PC, and copy files as usual.",
+  "steps": [
+   {
+    "code": "winftp.exe --root D:\\Share --port 3721",
+    "title": "Share a folder",
+    "text": "One command. Nothing else to install."
+   },
+   {
+    "code": "WinFTP 0.1.0 - FTP server for Windows Explorer\n  Root   : D:\\Share\n  Listen : 0.0.0.0:3721\n  Login  : anonymous (any user name and password)\n  Open in Windows Explorer:\n    ftp://192.168.10.150:3721/\n    ftp://127.0.0.1:3721/",
+    "title": "It tells you the address",
+    "text": "Type the address in Explorer on the other PC."
+   },
+   {
+    "code": "winftp.exe --root D:\\Share --port 3721 --user alice --pass secret",
+    "title": "Add a password",
+    "text": "Use a name and password whenever other people share your network."
+   },
+   {
+    "code": "winftp.exe --root D:\\Share --read-only",
+    "title": "Or share to read only",
+    "text": "People can copy files from you but cannot change or delete them."
+   }
+  ],
+  "features": [
+   "Copy, paste, rename and delete in Explorer",
+   "Several people at the same time",
+   "Resumes a stopped transfer",
+   "Blocks access outside the shared folder",
+   "Read-only mode",
+   "No outside libraries"
+  ],
+  "flow": [
+   "Explorer on PC 2",
+   "Your network",
+   "WinFTP on PC 1",
+   "Shared folder"
+  ],
+  "facts": [
+   [
+    "55 / 55",
+    "live checks passed"
+   ],
+   [
+    "5 / 5",
+    "unit tests"
+   ],
+   [
+    "0",
+    "libraries"
+   ],
+   [
+    "3721",
+    "default port"
+   ]
+  ],
+  "stack": [
+   "Rust",
+   "FTP"
+  ],
+  "install": [
+   "There is no ready download yet, so you need Rust to build it.",
+   "Run cargo build --release in the project folder.",
+   "Start target\\release\\winftp.exe on the folder you want to share."
+  ],
+  "limits": "FTP is not encrypted. Use it on a home or office network, never on the open internet, and set a password."
+ }
+}

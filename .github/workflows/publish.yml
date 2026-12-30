@@ -36,6 +36,7 @@ jobs:
       - run: python3 build.py "$RUNNER_TEMP/sources"
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - run: python3 check.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

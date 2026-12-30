@@ -1,0 +1,602 @@
+[
+ {
+  "group": "Themes and modes",
+  "title": "Dark mode, tuned for your original purple look",
+  "file": "home/style.css",
+  "proof": "[data-theme=violet][data-mode=dark]"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Light mode for bright rooms",
+  "file": "home/style.css",
+  "proof": "[data-theme=violet][data-mode=light]"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Auto mode that follows the visitor’s device",
+  "file": "home/script.js",
+  "proof": "m==='auto'"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "A sun and moon button in the menu bar",
+  "file": "index.html",
+  "proof": "id=\"b-mode\""
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Theme: Constellation, with drifting stars that link up",
+  "file": "home/scenes.js",
+  "proof": "violet:function"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Theme: Cyber Grid, a neon floor and a setting sun",
+  "file": "home/scenes.js",
+  "proof": "cyber:function"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Theme: Aurora, slow waves of light",
+  "file": "home/scenes.js",
+  "proof": "aurora:function"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Theme: Embers, glowing sparks that rise",
+  "file": "home/scenes.js",
+  "proof": "sunset:function"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Theme: Code Rain, with Bangla letters and numbers",
+  "file": "home/scenes.js",
+  "proof": "matrix:function"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Theme: Deep Ocean, waves and bubbles",
+  "file": "home/scenes.js",
+  "proof": "ocean:function"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "New themes spread out from the button you press",
+  "file": "home/script.js",
+  "proof": "startViewTransition"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Choices are remembered for the next visit",
+  "file": "home/script.js",
+  "proof": "keep('avro-ui'"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "No flash of the wrong colours while loading",
+  "file": "index.html",
+  "proof": "localStorage.getItem('avro-ui')"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "The phone’s browser bar matches the theme",
+  "file": "home/script.js",
+  "proof": "meta[name=theme-color]"
+ },
+ {
+  "group": "Themes and modes",
+  "title": "Every colour pair passes the 4.5 to 1 readability standard",
+  "file": "check.py",
+  "proof": "contrast"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "Skill logos orbit your photo",
+  "file": "index.html",
+  "proof": "class=\"orbit\""
+ },
+ {
+  "group": "Futuristic look",
+  "title": "A scanning light passes over your photo",
+  "file": "home/style.css",
+  "proof": "@keyframes scan"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "A glitch effect on your name when the page opens",
+  "file": "home/style.css",
+  "proof": "@keyframes glitch"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "Section titles decode letter by letter",
+  "file": "home/script.js",
+  "proof": "function decode"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "Corner brackets, like a display panel, on cards",
+  "file": "home/style.css",
+  "proof": ".project::before"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "Cards tilt in 3D under the mouse",
+  "file": "home/script.js",
+  "proof": "'--ry'"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "A light follows the mouse across cards",
+  "file": "home/style.css",
+  "proof": "radial-gradient(260px circle"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "A live status panel with the time in Kushtia",
+  "file": "index.html",
+  "proof": "id=\"clock\""
+ },
+ {
+  "group": "Futuristic look",
+  "title": "Numbers count up when they appear",
+  "file": "home/script.js",
+  "proof": "function count"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "A moving strip of your technologies",
+  "file": "index.html",
+  "proof": "class=\"ticker\""
+ },
+ {
+  "group": "Futuristic look",
+  "title": "A reading progress bar at the top",
+  "file": "home/style.css",
+  "proof": "var(--read,0)"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "Section dots on the side of large screens",
+  "file": "index.html",
+  "proof": "class=\"rail\""
+ },
+ {
+  "group": "Futuristic look",
+  "title": "Timelines light up as you scroll",
+  "file": "home/script.js",
+  "proof": "'--fill'"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "Buttons ripple when pressed",
+  "file": "home/script.js",
+  "proof": "ripple"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "Pictures shimmer while they load",
+  "file": "home/style.css",
+  "proof": "@keyframes shine"
+ },
+ {
+  "group": "Futuristic look",
+  "title": "The background reacts to the mouse in most themes",
+  "file": "home/scenes.js",
+  "proof": "mouse.x"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for PRINTRIX",
+  "file": "projects/printrix/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for ARVION",
+  "file": "projects/arvion/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for EDORA",
+  "file": "projects/edora/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for FarmFelo",
+  "file": "projects/farmfelo/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for PASSNEST",
+  "file": "projects/passnest/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for Spendly",
+  "file": "projects/spendly/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for Readora",
+  "file": "projects/readora/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for ByteOn",
+  "file": "projects/byteon/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for ByteOn-RS",
+  "file": "projects/byteon-rs/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for ByteOn-WinRust",
+  "file": "projects/byteon-winrust/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for AutoPad",
+  "file": "projects/autopad/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A full page for WinRust-FTP",
+  "file": "projects/winrust-ftp/index.html",
+  "proof": "<h1"
+ },
+ {
+  "group": "Project tours",
+  "title": "A camera that moves and zooms to the part being explained",
+  "file": "home/script.js",
+  "proof": "transformOrigin"
+ },
+ {
+  "group": "Project tours",
+  "title": "Tours play by themselves, with pause",
+  "file": "projects/arvion/index.html",
+  "proof": "id=\"play\""
+ },
+ {
+  "group": "Project tours",
+  "title": "Arrow keys, swipes and full screen in tours",
+  "file": "home/script.js",
+  "proof": "requestFullscreen"
+ },
+ {
+  "group": "Project tours",
+  "title": "Links that open a tour at one step",
+  "file": "home/script.js",
+  "proof": "#step-"
+ },
+ {
+  "group": "Project tours",
+  "title": "The problem each project solves, and how",
+  "file": "projects/arvion/index.html",
+  "proof": "The problem"
+ },
+ {
+  "group": "Project tours",
+  "title": "An animated diagram of how each project works",
+  "file": "projects/arvion/index.html",
+  "proof": "class=\"flow\""
+ },
+ {
+  "group": "Project tours",
+  "title": "A feature list for each project",
+  "file": "projects/arvion/index.html",
+  "proof": "class=\"feats\""
+ },
+ {
+  "group": "Project tours",
+  "title": "Key numbers, such as tests passed",
+  "file": "projects/arvion/index.html",
+  "proof": "class=\"facts\""
+ },
+ {
+  "group": "Project tours",
+  "title": "Step-by-step install instructions",
+  "file": "projects/arvion/index.html",
+  "proof": "class=\"install\""
+ },
+ {
+  "group": "Project tours",
+  "title": "Honest limits, so nobody is surprised",
+  "file": "projects/arvion/index.html",
+  "proof": "class=\"limit"
+ },
+ {
+  "group": "Project tours",
+  "title": "Buttons to the previous and next project",
+  "file": "projects/arvion/index.html",
+  "proof": "class=\"pager\""
+ },
+ {
+  "group": "Project tours",
+  "title": "One page that lists every tour",
+  "file": "projects/index.html",
+  "proof": "Project Tours"
+ },
+ {
+  "group": "Finding things",
+  "title": "Search across all projects",
+  "file": "index.html",
+  "proof": "id=\"q\""
+ },
+ {
+  "group": "Finding things",
+  "title": "Sort by featured, recently updated or name",
+  "file": "index.html",
+  "proof": "id=\"sort\""
+ },
+ {
+  "group": "Finding things",
+  "title": "Press a tag, such as Rust, to see related projects",
+  "file": "index.html",
+  "proof": "data-tag=\"Rust\""
+ },
+ {
+  "group": "Finding things",
+  "title": "Grid and list layouts",
+  "file": "index.html",
+  "proof": "data-view=\"list\""
+ },
+ {
+  "group": "Finding things",
+  "title": "A results count and a clear button",
+  "file": "index.html",
+  "proof": "class=\"count\""
+ },
+ {
+  "group": "Finding things",
+  "title": "A helpful message when nothing matches",
+  "file": "index.html",
+  "proof": "class=\"none\""
+ },
+ {
+  "group": "Finding things",
+  "title": "The address remembers your filters, so you can share them",
+  "file": "home/script.js",
+  "proof": "history.replaceState"
+ },
+ {
+  "group": "Finding things",
+  "title": "Search the whole site with Ctrl+K",
+  "file": "home/index.json",
+  "proof": "Project tour"
+ },
+ {
+  "group": "Finding things",
+  "title": "Keyboard shortcuts for everything",
+  "file": "index.html",
+  "proof": "id=\"help\""
+ },
+ {
+  "group": "Finding things",
+  "title": "Latest version and date on each app, updated daily",
+  "file": "build.py",
+  "proof": "def release(repo)"
+ },
+ {
+  "group": "Finding things",
+  "title": "Direct download of the right file, with its size",
+  "file": "build.py",
+  "proof": "setup.exe"
+ },
+ {
+  "group": "Finding things",
+  "title": "New GitHub projects appear by themselves",
+  "file": "build.py",
+  "proof": "def new_repos"
+ },
+ {
+  "group": "Contact and career",
+  "title": "A one-page CV to print or save as a PDF",
+  "file": "cv/index.html",
+  "proof": "print()"
+ },
+ {
+  "group": "Contact and career",
+  "title": "A contact card that saves you to a phone",
+  "file": "alimul-avro.vcf",
+  "proof": "BEGIN:VCARD"
+ },
+ {
+  "group": "Contact and career",
+  "title": "Copy buttons for your email and phone",
+  "file": "index.html",
+  "proof": "data-copy="
+ },
+ {
+  "group": "Contact and career",
+  "title": "Topic buttons in the message form",
+  "file": "index.html",
+  "proof": "data-topic="
+ },
+ {
+  "group": "Contact and career",
+  "title": "A Gmail button for people without an email app",
+  "file": "index.html",
+  "proof": "value=\"gmail\""
+ },
+ {
+  "group": "Contact and career",
+  "title": "Half-written messages are saved",
+  "file": "home/script.js",
+  "proof": "avro-draft"
+ },
+ {
+  "group": "Contact and career",
+  "title": "A letter counter for messages",
+  "file": "index.html",
+  "proof": "maxlength=\"1500\""
+ },
+ {
+  "group": "Contact and career",
+  "title": "A share button on every page",
+  "file": "projects/arvion/index.html",
+  "proof": "share"
+ },
+ {
+  "group": "Comfort and access",
+  "title": "The home page in Bangla",
+  "file": "home/bn.json",
+  "proof": "প্রজেক্ট"
+ },
+ {
+  "group": "Comfort and access",
+  "title": "Clear Bangla lettering",
+  "file": "home/style.css",
+  "proof": "Siliguri"
+ },
+ {
+  "group": "Comfort and access",
+  "title": "Three text sizes",
+  "file": "home/style.css",
+  "proof": "data-size=\"3\""
+ },
+ {
+  "group": "Comfort and access",
+  "title": "A higher contrast option",
+  "file": "index.html",
+  "proof": "id=\"contrast\""
+ },
+ {
+  "group": "Comfort and access",
+  "title": "Animation can be full, calm or off",
+  "file": "index.html",
+  "proof": "motion:calm"
+ },
+ {
+  "group": "Comfort and access",
+  "title": "Respects the device’s reduced motion setting",
+  "file": "index.html",
+  "proof": "prefers-reduced-motion"
+ },
+ {
+  "group": "Comfort and access",
+  "title": "Everything works with the keyboard alone",
+  "file": "home/style.css",
+  "proof": ":focus-visible"
+ },
+ {
+  "group": "Comfort and access",
+  "title": "Screen readers hear results and tour steps",
+  "file": "projects/arvion/index.html",
+  "proof": "role=\"status\""
+ },
+ {
+  "group": "Comfort and access",
+  "title": "Pages print cleanly",
+  "file": "home/style.css",
+  "proof": "@media print"
+ },
+ {
+  "group": "Speed and offline",
+  "title": "Installs on a phone or PC like an app",
+  "file": "manifest.webmanifest",
+  "proof": "standalone"
+ },
+ {
+  "group": "Speed and offline",
+  "title": "Tours and the CV open offline after a visit",
+  "file": "sw.js",
+  "proof": "/projects/"
+ },
+ {
+  "group": "Speed and offline",
+  "title": "A note when the visitor is offline",
+  "file": "index.html",
+  "proof": "class=\"offline\""
+ },
+ {
+  "group": "Speed and offline",
+  "title": "Slow devices get a lighter background",
+  "file": "home/scenes.js",
+  "proof": "slow>70"
+ },
+ {
+  "group": "Speed and offline",
+  "title": "Animation stops when the tab is hidden",
+  "file": "home/scenes.js",
+  "proof": "document.hidden"
+ },
+ {
+  "group": "Speed and offline",
+  "title": "Uses less when data saver is on",
+  "file": "home/scenes.js",
+  "proof": "saveData"
+ },
+ {
+  "group": "Speed and offline",
+  "title": "Smaller pictures for phones",
+  "file": "projects/arvion/index.html",
+  "proof": "srcset="
+ },
+ {
+  "group": "Speed and offline",
+  "title": "Updates reach visitors straight away",
+  "file": "index.html",
+  "proof": "/home/script.js?"
+ },
+ {
+  "group": "Google and quality",
+  "title": "14 more pages for Google to find",
+  "file": "sitemap.xml",
+  "proof": "/projects/passnest/"
+ },
+ {
+  "group": "Google and quality",
+  "title": "App details that search engines understand",
+  "file": "projects/arvion/index.html",
+  "proof": "SoftwareApplication"
+ },
+ {
+  "group": "Google and quality",
+  "title": "Its own picture when a tour is shared",
+  "file": "projects/arvion/index.html",
+  "proof": "share-arvion.png"
+ },
+ {
+  "group": "Google and quality",
+  "title": "Breadcrumb links on tours",
+  "file": "projects/arvion/index.html",
+  "proof": "BreadcrumbList"
+ },
+ {
+  "group": "Google and quality",
+  "title": "Every link, picture and title is checked before publishing",
+  "file": "check.py",
+  "proof": "def links"
+ },
+ {
+  "group": "Google and quality",
+  "title": "Broken updates are never published",
+  "file": ".github/workflows/publish.yml",
+  "proof": "check.py"
+ },
+ {
+  "group": "Google and quality",
+  "title": "Your web tools link back to the new design",
+  "file": "cgpa-calculator/index.html",
+  "proof": "/#tools"
+ },
+ {
+  "group": "Google and quality",
+  "title": "This list is checked by the computer too",
+  "file": "check.py",
+  "proof": "improvements"
+ }
+]
