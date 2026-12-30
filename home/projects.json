@@ -1,0 +1,320 @@
+[
+  {
+    "name": "PRINTRIX",
+    "category": "website",
+    "image": "printrix",
+    "description": "Find the right 3D printer. Compare 199 printers by specs, price and size, with prices for 16 regions and buying guides.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "SQLite"
+    ],
+    "links": [
+      [
+        "Live Site",
+        "https://printrix.github.io/",
+        "external"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/printrix",
+        "github"
+      ]
+    ],
+    "kind": "",
+    "icon": ""
+  },
+  {
+    "name": "ARVION",
+    "category": "app",
+    "image": "arvion",
+    "description": "Runs a whole shop from one app: invoices, purchases, stock, customers, expenses and nine reports. Works offline.",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "SQLite"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/ARVION/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/ARVION",
+        "github"
+      ]
+    ],
+    "kind": "Design preview",
+    "icon": ""
+  },
+  {
+    "name": "EDORA",
+    "category": "app",
+    "image": "edora",
+    "description": "School management for students, attendance, exams, report cards, fees and payroll. Works offline.",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "SQLite"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/EDORA/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/EDORA",
+        "github"
+      ]
+    ],
+    "kind": "Design preview",
+    "icon": ""
+  },
+  {
+    "name": "FarmFelo",
+    "category": "app",
+    "image": "farmfelo",
+    "description": "Farm, livestock and poultry records with vaccines, a vet desk and a cashbook, encrypted on the device.",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "SQLite"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/FarmFelo/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/FarmFelo",
+        "github"
+      ]
+    ],
+    "kind": "Design preview",
+    "icon": ""
+  },
+  {
+    "name": "PASSNEST",
+    "category": "app",
+    "image": "passnest",
+    "description": "A password vault that stays on your own device, with no account and no cloud. A browser extension fills in logins.",
+    "tags": [
+      "Flutter",
+      "AES-256",
+      "Argon2id"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/PASSNEST/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/PASSNEST",
+        "github"
+      ]
+    ],
+    "kind": "Design preview",
+    "icon": ""
+  },
+  {
+    "name": "Spendly",
+    "category": "app",
+    "image": "spendly",
+    "description": "Personal finance with accounts, budgets, savings goals and PDF reports. Taka first, and fully offline.",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "SQLite"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/Spendly/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/Spendly",
+        "github"
+      ]
+    ],
+    "kind": "Design preview",
+    "icon": ""
+  },
+  {
+    "name": "Readora",
+    "category": "app",
+    "image": "readora",
+    "description": "A private PDF reader for Windows and Android, with bookmarks, highlights and floating drawing tools.",
+    "tags": [
+      "Flutter",
+      "Windows",
+      "Android"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/Readora/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/Readora",
+        "github"
+      ]
+    ],
+    "kind": "Design preview",
+    "icon": ""
+  },
+  {
+    "name": "ByteOn",
+    "category": "windows",
+    "image": "byteon",
+    "description": "Live CPU, memory, GPU, network and power readings on the Windows taskbar, plus a grouped task manager.",
+    "tags": [
+      "C++20",
+      "Direct2D",
+      "Win32"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/ByteOn/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/ByteOn",
+        "github"
+      ]
+    ],
+    "kind": "",
+    "icon": ""
+  },
+  {
+    "name": "AutoPad",
+    "category": "windows",
+    "image": "autopad",
+    "description": "Makes any gamepad act like an Xbox 360 controller, with remapping, stick tuning, vibration and game profiles.",
+    "tags": [
+      "C#",
+      "ViGEm",
+      "WinForms"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/AutoPad/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/AutoPad",
+        "github"
+      ]
+    ],
+    "kind": "",
+    "icon": ""
+  },
+  {
+    "name": "ByteOn-RS",
+    "category": "windows",
+    "image": "byteon-rs",
+    "description": "The ByteOn system monitor rebuilt in Rust, with a power meter, a process manager and a floating strip.",
+    "tags": [
+      "Rust",
+      "egui",
+      "wgpu"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/ByteOn-RS/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/ByteOn-RS",
+        "github"
+      ]
+    ],
+    "kind": "",
+    "icon": ""
+  },
+  {
+    "name": "ByteOn-WinRust",
+    "category": "windows",
+    "image": "byteon-winrust",
+    "description": "Eight live hardware readouts for the WinRust taskbar and Dynamic Island, in 29 colour palettes.",
+    "tags": [
+      "Rhai",
+      "Rust"
+    ],
+    "links": [
+      [
+        "Download",
+        "https://github.com/alimul-avro/ByteOn-WinRust/releases/latest",
+        "download"
+      ],
+      [
+        "Code",
+        "https://github.com/alimul-avro/ByteOn-WinRust",
+        "github"
+      ]
+    ],
+    "kind": "",
+    "icon": ""
+  },
+  {
+    "name": "WinRust-FTP",
+    "category": "windows",
+    "image": "",
+    "description": "Opens any folder as an address in Windows Explorer, so you can copy, paste and rename files between computers.",
+    "tags": [
+      "Rust",
+      "FTP",
+      "No dependencies"
+    ],
+    "links": [
+      [
+        "Code",
+        "https://github.com/alimul-avro/WinRust-FTP",
+        "github"
+      ]
+    ],
+    "kind": "",
+    "icon": "folder"
+  },
+  {
+    "name": "WinRust Contributions",
+    "category": "windows",
+    "image": "",
+    "description": "Two of my changes were accepted into WinRust, an open-source Windows shell: the ByteOn Stats mod, and mods in the Dynamic Island.",
+    "tags": [
+      "Rust",
+      "Open source"
+    ],
+    "links": [
+      [
+        "Mod",
+        "https://github.com/HuhDept/WinRust/pull/4361",
+        "github"
+      ],
+      [
+        "Feature",
+        "https://github.com/HuhDept/WinRust/pull/4362",
+        "github"
+      ]
+    ],
+    "kind": "",
+    "icon": "merge"
+  }
+]

@@ -128,20 +128,46 @@ def new_repos():
     return [r for r in repos if r["name"].lower() not in known and r.get("description") and not (r["fork"] or r["archived"] or r["private"])]
 
 
-def rows(items):
-    return "<ul>" + "".join(f'<li><a href="{esc(u)}">{esc(n)}</a><span>{esc(d)}</span></li>' for u, n, d in items) + "</ul>"
+def icon(name):
+    return f'<svg class="i" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+
+def card(item):
+    """One project card. An item without a picture gets a large icon."""
+    name = esc(item["name"])
+    kind = f'<span class="kind">{esc(item["kind"])}</span>' if item.get("kind") else ""
+    if item.get("image"):
+        small, full = item["image"]
+        caption = esc(item["name"] + (f" ({item['kind'].lower()})" if item.get("kind") else ""))
+        picture = (f'<button type="button" class="shot" data-full="/home/img/{full}" data-caption="{caption}" aria-label="Enlarge the picture of {name}">'
+                   f'<img src="/home/img/{small}" width="720" height="450" alt="{name}" loading="lazy">{kind}<span class="zoom">{icon("expand")}</span></button>')
+    else:
+        picture = f'<div class="shot icon">{icon(item.get("icon") or "github")}</div>'
+    tags = "".join(f"<li>{esc(t)}</li>" for t in item["tags"])
+    links = "".join(f'<a class="btn{" line" if n else ""}" href="{esc(url)}" aria-label="{esc(label)}: {name}">{icon(symbol)} {esc(label)}</a>'
+                    for n, (label, url, symbol) in enumerate(item["links"]))
+    return (f'<li class="project glass" data-category="{item["category"]}">{picture}<div class="body"><h3>{name}</h3><p>{esc(item["description"])}</p>'
+            f'<ul class="tags">{tags}</ul><div class="links">{links}</div></div></li>')
+
+
+def project_cards():
+    items = json.loads((ROOT / "home" / "projects.json").read_text(encoding="utf-8"))
+    for item in items:
+        item["image"] = [item["image"] + "-s.webp", item["image"] + ".webp"] if item["image"] else None
+    fresh = [{"name": r["name"], "category": "new", "description": r["description"], "tags": [r["language"] or "New"],
+              "links": [["Code", r["html_url"], "github"]]} for r in new_repos()]
+    for s in CFG["sites"]:
+        picture = f"tool-{s['slug']}.webp"
+        items.append({"name": s["name"], "category": "tool", "description": s["short"], "tags": s.get("tags", [s["group"], "Free"]),
+                      "image": [picture, picture] if (ROOT / "home" / "img" / picture).exists() else None,
+                      "links": [["Open", f"/{s['slug']}/", "external"], ["Code", f"https://github.com/{CFG['owner']}/{s['repo']}", "github"]]})
+    return "\n".join(card(i) for i in fresh + items)
 
 
 def build_home():
     src = ROOT / "home"
     title = f"{AUTHOR} | App and Web Developer in Kushtia, Bangladesh"
     desc = "Portfolio of Alimul Avro: offline-first Windows and Android apps, native Windows tools, PRINTRIX and 12 free web tools."
-    groups = list(dict.fromkeys(s["group"] for s in CFG["sites"]))
-    tools = '<div class="groups">' + "".join(
-        f"<div><h3>{esc(g)}</h3>" + rows((f"/{s['slug']}/", s["name"], s["short"]) for s in CFG["sites"] if s["group"] == g) + "</div>" for g in groups) + "</div>"
-    fresh = new_repos()
-    newest = ('<section class="wrap"><h2>New on GitHub</h2><div class="groups"><div>'
-              + rows((r["html_url"], r["name"], r["description"]) for r in fresh) + "</div></div></section>") if fresh else ""
     github = f"https://github.com/{CFG['owner']}"
     person = {"@type": "Person", "@id": ORIGIN + "/#me", "name": AUTHOR, "alternateName": "Md. Alimul Islam Avro", "url": ORIGIN + "/",
               "jobTitle": "App and web developer", "email": "mailto:avroalimul@gmail.com", "sameAs": [github, "https://www.facebook.com/alimulavro"],
@@ -156,7 +182,8 @@ def build_home():
     if CFG.get("google_site_verification"):
         head += f'<meta name="google-site-verification" content="{esc(CFG["google_site_verification"])}">\n'
     page = (src / "index.html").read_text(encoding="utf-8")
-    for name, value in {"HEAD": head, "CSS": (src / "style.css").read_text(encoding="utf-8"), "TOOLS": tools, "NEWEST": newest,
+    for name, value in {"HEAD": head, "CSS": (src / "style.css").read_text(encoding="utf-8"), "PROJECTS": project_cards(),
+                        "ICONS": (src / "icons.svg").read_text(encoding="utf-8"),
                         "YEAR": str(datetime.date.today().year), "JS": (src / "script.js").read_text(encoding="utf-8")}.items():
         page = page.replace("{{" + name + "}}", value)
     (OUT / "index.html").write_text(page, encoding="utf-8")
@@ -164,7 +191,7 @@ def build_home():
         shutil.copytree(src / folder, OUT / "home" / folder)
     shutil.copy(src / "icon.svg", OUT / "home" / "icon.svg")
     shutil.copy(src / "credentials.pdf", OUT / "credentials.pdf")
-    files = ["/"] + sorted("/" + f.relative_to(OUT).as_posix() for f in (OUT / "home").rglob("*") if f.is_file() and f.name not in ("share.png", "OFL.txt"))
+    files = ["/"] + sorted("/" + f.relative_to(OUT).as_posix() for f in (OUT / "home").rglob("*") if f.is_file() and (f.suffix in (".woff2", ".svg") or f.stem.endswith("-s")))
     version = hashlib.sha256(b"".join((OUT / (f[1:] or "index.html")).read_bytes() for f in files)).hexdigest()[:12]
     worker = (src / "sw.js").read_text(encoding="utf-8").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(files))
     (OUT / "sw.js").write_text(worker, encoding="utf-8")
@@ -173,8 +200,8 @@ def build_home():
     (OUT / "404.html").write_text(
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<title>Page not found</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="/home/icon.svg">\n<style>'
-        + (src / "style.css").read_text(encoding="utf-8") + '</style>\n</head>\n<body style="--field:100vh">\n<main class="hero"><h1>That page does not exist.</h1>'
-        '<div class="intro"><p>The address may have a typing mistake, or the page may have moved.</p><p class="cta"><a class="btn" href="/">Go to the home page</a></p></div></main>\n</body>\n</html>\n', encoding="utf-8")
+        + (src / "style.css").read_text(encoding="utf-8") + '</style>\n</head>\n<body>\n<div class="backdrop"><i></i><i></i><i></i></div>\n<main><section style="text-align:center;padding-top:28vh"><h1>That page does not exist</h1>'
+        '<p class="tagline" style="margin:14px auto 28px">The address may have a typing mistake, or the page may have moved.</p><a class="btn" href="/">Go to the home page</a></section></main>\n</body>\n</html>\n', encoding="utf-8")
 
 
 shutil.rmtree(OUT, ignore_errors=True)

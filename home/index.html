@@ -3,169 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{HEAD}}<meta name="theme-color" content="#ffb000">
+{{HEAD}}<meta name="theme-color" content="#5a1a9c">
 <link rel="icon" href="/home/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/home/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://blogger.googleusercontent.com">
+<script>document.documentElement.classList.add('js')</script>
 <style>{{CSS}}</style>
 </head>
 <body>
+{{ICONS}}
+<div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><canvas id="particles"></canvas></div>
 <a class="skip" href="#main">Skip to content</a>
-<header>
-<a class="name" href="/">Alimul Avro</a>
-<nav aria-label="Main"><a href="#projects">Projects</a><a href="#tools">Web tools</a><a href="#about">About</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a><a href="https://github.com/alimul-avro">GitHub</a></nav>
+<header class="nav">
+<a class="logo" href="#home">Alimul<span>Avro</span></a>
+<button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+<nav id="menu" aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main">
-<section class="hero">
-<h1>Alimul Avro builds apps that keep working when the internet doesn’t.</h1>
-<div class="intro"><p>I’m a developer in Kushtia, Bangladesh. I make apps for Windows and Android, small native Windows tools and free websites, many of them in both English and <span lang="bn">বাংলা</span>.</p>
-<p class="cta"><a class="btn" href="#projects">See my projects</a><a class="btn line" href="mailto:avroalimul@gmail.com">Email me</a></p></div>
-</section>
-<section class="desk" aria-label="A look at my projects">
-<div class="window">
-<div role="tabpanel" id="win-arvion" aria-labelledby="tab-arvion">
-<div class="bar"><p><strong>ARVION</strong> <span>Sales, stock and accounts for a small business</span></p><a href="https://github.com/alimul-avro/ARVION/releases/latest">Download<span class="vh"> ARVION</span></a></div>
-<img src="/home/img/arvion.webp" srcset="/home/img/arvion-s.webp 720w, /home/img/arvion.webp 1360w" sizes="(max-width:1120px) 94vw, 1060px" width="1360" height="850" alt="ARVION: sales, stock and accounts for a small business" fetchpriority="high">
-<p class="kind">Design preview</p></div>
-<div role="tabpanel" id="win-edora" aria-labelledby="tab-edora" hidden>
-<div class="bar"><p><strong>EDORA</strong> <span>School management, from admissions to report cards</span></p><a href="https://github.com/alimul-avro/EDORA/releases/latest">Download<span class="vh"> EDORA</span></a></div>
-<img data-src="/home/img/edora.webp" data-srcset="/home/img/edora-s.webp 720w, /home/img/edora.webp 1360w" sizes="(max-width:1120px) 94vw, 1060px" width="1360" height="850" alt="EDORA: school management, from admissions to report cards">
-<p class="kind">Design preview</p></div>
-<div role="tabpanel" id="win-farmfelo" aria-labelledby="tab-farmfelo" hidden>
-<div class="bar"><p><strong>FarmFelo</strong> <span>Farm, livestock and poultry records</span></p><a href="https://github.com/alimul-avro/FarmFelo/releases/latest">Download<span class="vh"> FarmFelo</span></a></div>
-<img data-src="/home/img/farmfelo.webp" data-srcset="/home/img/farmfelo-s.webp 720w, /home/img/farmfelo.webp 1360w" sizes="(max-width:1120px) 94vw, 1060px" width="1360" height="850" alt="FarmFelo: farm, livestock and poultry records">
-<p class="kind">Design preview</p></div>
-<div role="tabpanel" id="win-passnest" aria-labelledby="tab-passnest" hidden>
-<div class="bar"><p><strong>PASSNEST</strong> <span>An encrypted password vault with no cloud</span></p><a href="https://github.com/alimul-avro/PASSNEST/releases/latest">Download<span class="vh"> PASSNEST</span></a></div>
-<img data-src="/home/img/passnest.webp" data-srcset="/home/img/passnest-s.webp 720w, /home/img/passnest.webp 1360w" sizes="(max-width:1120px) 94vw, 1060px" width="1360" height="850" alt="PASSNEST: an encrypted password vault with no cloud">
-<p class="kind">Design preview</p></div>
-<div role="tabpanel" id="win-spendly" aria-labelledby="tab-spendly" hidden>
-<div class="bar"><p><strong>Spendly</strong> <span>Personal finance and budgets</span></p><a href="https://github.com/alimul-avro/Spendly/releases/latest">Download<span class="vh"> Spendly</span></a></div>
-<img data-src="/home/img/spendly.webp" data-srcset="/home/img/spendly-s.webp 720w, /home/img/spendly.webp 1360w" sizes="(max-width:1120px) 94vw, 1060px" width="1360" height="850" alt="Spendly: personal finance and budgets">
-<p class="kind">Design preview</p></div>
-<div role="tabpanel" id="win-readora" aria-labelledby="tab-readora" hidden>
-<div class="bar"><p><strong>Readora</strong> <span>A private PDF reader</span></p><a href="https://github.com/alimul-avro/Readora/releases/latest">Download<span class="vh"> Readora</span></a></div>
-<img data-src="/home/img/readora.webp" data-srcset="/home/img/readora-s.webp 720w, /home/img/readora.webp 1360w" sizes="(max-width:1120px) 94vw, 1060px" width="1360" height="759" alt="Readora: a private PDF reader">
-<p class="kind">Design preview</p></div>
-<div role="tabpanel" id="win-byteon" aria-labelledby="tab-byteon" hidden>
-<div class="bar"><p><strong>ByteOn</strong> <span>Hardware monitor for the Windows taskbar</span></p><a href="https://github.com/alimul-avro/ByteOn/releases/latest">Download<span class="vh"> ByteOn</span></a></div>
-<img data-src="/home/img/byteon.webp" data-srcset="/home/img/byteon-s.webp 720w, /home/img/byteon.webp 940w" sizes="(max-width:1120px) 94vw, 1060px" width="940" height="588" alt="ByteOn: hardware monitor for the Windows taskbar">
-<p class="kind">Screenshot</p></div>
-<div role="tabpanel" id="win-autopad" aria-labelledby="tab-autopad" hidden>
-<div class="bar"><p><strong>AutoPad</strong> <span>Makes any gamepad act like an Xbox 360 controller</span></p><a href="https://github.com/alimul-avro/AutoPad/releases/latest">Download<span class="vh"> AutoPad</span></a></div>
-<img data-src="/home/img/autopad.webp" data-srcset="/home/img/autopad-s.webp 720w, /home/img/autopad.webp 1120w" sizes="(max-width:1120px) 94vw, 1060px" width="1120" height="700" alt="AutoPad: makes any gamepad act like an Xbox 360 controller">
-<p class="kind">Screenshot</p></div>
-<div role="tabpanel" id="win-printrix" aria-labelledby="tab-printrix" hidden>
-<div class="bar"><p><strong>PRINTRIX</strong> <span>Compare 199 3D printers</span></p><a href="https://printrix.github.io/">Open website<span class="vh"> PRINTRIX</span></a></div>
-<img data-src="/home/img/printrix.webp" data-srcset="/home/img/printrix-s.webp 720w, /home/img/printrix.webp 1360w" sizes="(max-width:1120px) 94vw, 1060px" width="1360" height="850" alt="PRINTRIX: compare 199 3D printers">
-<p class="kind">Screenshot</p></div>
-</div>
-<div class="taskbar" role="tablist" aria-label="Choose a project">
-<a role="tab" id="tab-arvion" href="#arvion" aria-controls="win-arvion" aria-selected="true"><img src="/home/img/icon-arvion.webp" width="44" height="44" alt=""><span>ARVION</span></a>
-<a role="tab" id="tab-edora" href="#edora" aria-controls="win-edora" aria-selected="false" tabindex="-1"><img src="/home/img/icon-edora.webp" width="44" height="44" alt=""><span>EDORA</span></a>
-<a role="tab" id="tab-farmfelo" href="#farmfelo" aria-controls="win-farmfelo" aria-selected="false" tabindex="-1"><img src="/home/img/icon-farmfelo.webp" width="44" height="44" alt=""><span>FarmFelo</span></a>
-<a role="tab" id="tab-passnest" href="#passnest" aria-controls="win-passnest" aria-selected="false" tabindex="-1"><img src="/home/img/icon-passnest.webp" width="44" height="44" alt=""><span>PASSNEST</span></a>
-<a role="tab" id="tab-spendly" href="#spendly" aria-controls="win-spendly" aria-selected="false" tabindex="-1"><img src="/home/img/icon-spendly.webp" width="44" height="44" alt=""><span>Spendly</span></a>
-<a role="tab" id="tab-readora" href="#readora" aria-controls="win-readora" aria-selected="false" tabindex="-1"><img src="/home/img/icon-readora.webp" width="44" height="44" alt=""><span>Readora</span></a>
-<a role="tab" id="tab-byteon" href="#byteon" aria-controls="win-byteon" aria-selected="false" tabindex="-1"><img src="/home/img/icon-byteon.webp" width="44" height="44" alt=""><span>ByteOn</span></a>
-<a role="tab" id="tab-autopad" href="#autopad" aria-controls="win-autopad" aria-selected="false" tabindex="-1"><img src="/home/img/icon-autopad.webp" width="44" height="44" alt=""><span>AutoPad</span></a>
-<a role="tab" id="tab-printrix" href="#printrix" aria-controls="win-printrix" aria-selected="false" tabindex="-1"><img src="/home/img/icon-printrix.webp" width="44" height="44" alt=""><span>PRINTRIX</span></a>
+<section id="home" class="hero">
+<div class="portrait"><div class="halo"></div><img src="https://blogger.googleusercontent.com/img/a/AVvXsEihj3-NS_7x7OKeZRaYtYFPXA3iV3YEV75sbb_2hFntczH-qR82OwBZt-Fjdh065RFqXgLCWq9ku1EjwCI1OiMDsOkLWx9qFZN-U3ypXGBZnRAFpIMij7ISIip6dA9E_pOl_cQqLz1TAKA6NPwkpBlJSBuwCuUCvtfQR91iXaOmNynNba6mY-Djj2zddSI" width="370" height="450" alt="Alimul Avro" fetchpriority="high" referrerpolicy="no-referrer"></div>
+<div class="intro">
+<h1>Md. Alimul Islam Avro</h1>
+<p class="role"><span id="role">Creative Web Developer</span></p>
+<p class="tagline">I build websites, Windows and Android apps, and fast Windows tools, from Kushtia, Bangladesh.</p>
+<p class="buttons"><a class="btn" href="#contact">Hire Me</a><a class="btn line" href="#projects">View Portfolio</a></p>
+<p class="social"><a href="https://github.com/alimul-avro" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a><a href="https://www.facebook.com/alimulavro" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="mailto:avroalimul@gmail.com" aria-label="Email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></a></p>
 </div>
 </section>
 
-<section id="projects" class="wrap">
-<h2>Apps for Windows and Android</h2>
-<p class="lead">Each one stores its data on your own device and needs no online account. The Windows versions are ready to download. Readora also has an Android download, and the others can be built for Android from their source code.</p>
-<div class="apps">
-<article id="arvion"><img src="/home/img/icon-arvion.webp" width="52" height="52" alt="" loading="lazy"><div><h3>ARVION</h3><p class="what">Runs a whole shop from one app.</p><p>Invoices, purchases, stock, customers, expenses and nine reports. Money is stored as exact whole numbers, so totals never drift.</p><p class="links"><a href="https://github.com/alimul-avro/ARVION/releases/latest">Download for Windows<span class="vh"> ARVION</span></a><a href="https://github.com/alimul-avro/ARVION">Source code<span class="vh"> of ARVION</span></a></p></div></article>
-<article id="edora"><img src="/home/img/icon-edora.webp" width="52" height="52" alt="" loading="lazy"><div><h3>EDORA</h3><p class="what">Replaces a school’s registers and spreadsheets.</p><p>Students, attendance, exams, report cards, fees and payroll, with a separate role for each kind of staff.</p><p class="links"><a href="https://github.com/alimul-avro/EDORA/releases/latest">Download for Windows<span class="vh"> EDORA</span></a><a href="https://github.com/alimul-avro/EDORA">Source code<span class="vh"> of EDORA</span></a></p></div></article>
-<article id="farmfelo"><img src="/home/img/icon-farmfelo.webp" width="52" height="52" alt="" loading="lazy"><div><h3>FarmFelo</h3><p class="what">Keeps track of every animal and every taka.</p><p>Livestock, poultry batches, vaccines, a vet desk and the farm’s cashbook, all encrypted on the device.</p><p class="links"><a href="https://github.com/alimul-avro/FarmFelo/releases/latest">Download for Windows<span class="vh"> FarmFelo</span></a><a href="https://github.com/alimul-avro/FarmFelo">Source code<span class="vh"> of FarmFelo</span></a></p></div></article>
-<article id="passnest"><img src="/home/img/icon-passnest.webp" width="52" height="52" alt="" loading="lazy"><div><h3>PASSNEST</h3><p class="what">Keeps your passwords on your own device.</p><p>No account and no cloud. The vault uses Argon2id and AES-256-GCM, and a browser extension fills in logins.</p><p class="links"><a href="https://github.com/alimul-avro/PASSNEST/releases/latest">Download for Windows<span class="vh"> PASSNEST</span></a><a href="https://github.com/alimul-avro/PASSNEST">Source code<span class="vh"> of PASSNEST</span></a></p></div></article>
-<article id="spendly"><img src="/home/img/icon-spendly.webp" width="52" height="52" alt="" loading="lazy"><div><h3>Spendly</h3><p class="what">Shows where your money goes.</p><p>Accounts, budgets, savings goals and PDF reports, with taka shown the way Bangladesh writes it: <span class="nb">1,25,450</span>.</p><p class="links"><a href="https://github.com/alimul-avro/Spendly/releases/latest">Download for Windows<span class="vh"> Spendly</span></a><a href="https://github.com/alimul-avro/Spendly">Source code<span class="vh"> of Spendly</span></a></p></div></article>
-<article id="readora"><img src="/home/img/icon-readora.webp" width="52" height="52" alt="" loading="lazy"><div><h3>Readora</h3><p class="what">Reads PDFs without getting in the way.</p><p>Bookmarks, highlights and drawing tools that float over the page and hide while you read.</p><p class="links"><a href="https://github.com/alimul-avro/Readora/releases/latest">Download for Windows or Android<span class="vh"> Readora</span></a><a href="https://github.com/alimul-avro/Readora">Source code<span class="vh"> of Readora</span></a></p></div></article>
+<section id="about">
+<div class="title"><h2>About <span>Me</span></h2></div>
+<div class="about">
+<div class="photo" id="photo"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEihj3-NS_7x7OKeZRaYtYFPXA3iV3YEV75sbb_2hFntczH-qR82OwBZt-Fjdh065RFqXgLCWq9ku1EjwCI1OiMDsOkLWx9qFZN-U3ypXGBZnRAFpIMij7ISIip6dA9E_pOl_cQqLz1TAKA6NPwkpBlJSBuwCuUCvtfQR91iXaOmNynNba6mY-Djj2zddSI" width="370" height="450" alt="Portrait of Alimul Avro" loading="lazy" referrerpolicy="no-referrer"></div>
+<div class="glass panel">
+<h3>Creative Web Developer &amp; Designer</h3>
+<p>Hello! I’m Alimul Avro, a passionate web developer and designer with 3+ years of experience creating beautiful, functional websites. I started in frontend development, with a focus on modern, interactive user experiences.</p>
+<p>Now I also build offline apps for Windows and Android, and native Windows tools. I’m constantly learning new technologies, and I care about how things look and how fast they run.</p>
+<ul class="info"><li><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg></div><div><h4>Name</h4><p>Md. Alimul Islam Avro</p></div></li><li><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></div><div><h4>Email</h4><p><a href="mailto:avroalimul@gmail.com">avroalimul@gmail.com</a></p></div></li><li><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></div><div><h4>Location</h4><p>Kushtia Sadar, Kushtia</p></div></li><li><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-work"/></svg></div><div><h4>Freelance</h4><p>Available</p></div></li></ul>
+</div>
 </div>
 </section>
 
-<section class="site"><div class="wrap">
-<div><h2>PRINTRIX</h2>
-<p class="what">Helps you choose a 3D printer in plain English.</p>
-<p>Compare 199 filament and resin printers by specs, price and size, with prices for 16 regions, pros and cons, and buying guides.</p>
-<p class="cta"><a class="btn" href="https://printrix.github.io/">Open PRINTRIX</a><a class="btn line" href="https://github.com/alimul-avro/printrix">Source code</a></p></div>
-<a class="shot" href="https://printrix.github.io/" tabindex="-1" aria-hidden="true"><img src="/home/img/printrix.webp" srcset="/home/img/printrix-s.webp 720w, /home/img/printrix.webp 1360w" sizes="(max-width:820px) 92vw, 640px" width="1360" height="850" alt="" loading="lazy"></a>
-</div></section>
+<section id="skills">
+<div class="title"><h2>My <span>Skills</span></h2></div>
+<h3 class="group">Web Development</h3><ul class="skills"><li class="skill glass" style="--v:95"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-html5"/></svg></div><h4>HTML5</h4><p>95%</p></li><li class="skill glass" style="--v:90"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-css3"/></svg></div><h4>CSS3</h4><p>90%</p></li><li class="skill glass" style="--v:85"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-javascript"/></svg></div><h4>JavaScript</h4><p>85%</p></li><li class="skill glass" style="--v:80"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-php"/></svg></div><h4>PHP</h4><p>80%</p></li></ul>
+<h3 class="group">Frontend Technologies</h3><ul class="skills"><li class="skill glass" style="--v:88"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-react"/></svg></div><h4>React</h4><p>88%</p></li><li class="skill glass" style="--v:75"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-vuedotjs"/></svg></div><h4>Vue.js</h4><p>75%</p></li><li class="skill glass" style="--v:92"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-bootstrap"/></svg></div><h4>Bootstrap</h4><p>92%</p></li><li class="skill glass" style="--v:85"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-tailwindcss"/></svg></div><h4>Tailwind CSS</h4><p>85%</p></li></ul>
+<h3 class="group">Apps &amp; Systems</h3><ul class="skills six"><li class="skill glass"><div class="ring plain"><svg class="i" aria-hidden="true"><use href="#i-flutter"/></svg></div><h4>Flutter</h4><p>ARVION, EDORA, Spendly</p></li><li class="skill glass"><div class="ring plain"><svg class="i" aria-hidden="true"><use href="#i-dart"/></svg></div><h4>Dart</h4><p>PASSNEST, Readora</p></li><li class="skill glass"><div class="ring plain"><svg class="i" aria-hidden="true"><use href="#i-sqlite"/></svg></div><h4>SQLite</h4><p>Offline app data</p></li><li class="skill glass"><div class="ring plain"><svg class="i" aria-hidden="true"><use href="#i-rust"/></svg></div><h4>Rust</h4><p>ByteOn-RS, WinRust-FTP</p></li><li class="skill glass"><div class="ring plain"><svg class="i" aria-hidden="true"><use href="#i-cplusplus"/></svg></div><h4>C++</h4><p>ByteOn</p></li><li class="skill glass"><div class="ring plain"><svg class="i" aria-hidden="true"><use href="#i-csharp"/></svg></div><h4>C#</h4><p>AutoPad</p></li></ul>
+<h3 class="group">Tools &amp; Others</h3><ul class="skills"><li class="skill glass" style="--v:90"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-git"/></svg></div><h4>Git</h4><p>90%</p></li><li class="skill glass" style="--v:82"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-adobeillustrator"/></svg></div><h4>Illustrator</h4><p>82%</p></li><li class="skill glass" style="--v:78"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-adobephotoshop"/></svg></div><h4>Photoshop</h4><p>78%</p></li><li class="skill glass" style="--v:95"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="fill" cx="50" cy="50" r="45" pathLength="100"/></svg><svg class="i" aria-hidden="true"><use href="#i-visualstudiocode"/></svg></div><h4>VS Code</h4><p>95%</p></li></ul>
+</section>
 
-<section class="dark"><div class="wrap">
-<h2>Native Windows tools</h2>
-<p class="lead">Small programs written in C++, Rust and C#, so they start fast and stay light.</p>
-<figure><img src="/home/img/taskbar.webp" width="940" height="285" alt="Four ByteOn taskbar styles showing CPU, RAM, GPU, network and power readings" loading="lazy"><figcaption>ByteOn’s taskbar monitor in four styles.</figcaption></figure>
-<div class="apps">
-<article id="byteon"><img src="/home/img/icon-byteon.webp" width="52" height="52" alt="" loading="lazy"><div><h3>ByteOn</h3><p class="what">Puts live hardware readings on the taskbar.</p><p>CPU, memory, GPU, network and power use, plus a grouped task manager. Written in C++20 with Direct2D, and no kernel drivers.</p><p class="links"><a href="https://github.com/alimul-avro/ByteOn/releases/latest">Download for Windows<span class="vh"> ByteOn</span></a><a href="https://github.com/alimul-avro/ByteOn">Source code<span class="vh"> of ByteOn</span></a></p></div></article>
-<article id="byteon-rs"><img src="/home/img/icon-byteon.webp" width="52" height="52" alt="" loading="lazy"><div><h3>ByteOn-RS</h3><p class="what">The same monitor, rebuilt in Rust.</p><p>A full dashboard with a power meter, a process manager and an optional floating strip.</p><p class="links"><a href="https://github.com/alimul-avro/ByteOn-RS/releases/latest">Download for Windows<span class="vh"> ByteOn-RS</span></a><a href="https://github.com/alimul-avro/ByteOn-RS">Source code<span class="vh"> of ByteOn-RS</span></a></p></div></article>
-<article id="byteon-winrust"><img src="/home/img/icon-byteon.webp" width="52" height="52" alt="" loading="lazy"><div><h3>ByteOn-WinRust</h3><p class="what">ByteOn as a mod for the WinRust shell.</p><p>Eight hardware readouts for its taskbar and Dynamic Island, in 29 colour palettes.</p><p class="links"><a href="https://github.com/alimul-avro/ByteOn-WinRust/releases/latest">Download the mod<span class="vh"> ByteOn-WinRust</span></a><a href="https://github.com/alimul-avro/ByteOn-WinRust">Source code<span class="vh"> of ByteOn-WinRust</span></a></p></div></article>
-<article id="autopad"><img src="/home/img/icon-autopad.webp" width="52" height="52" alt="" loading="lazy"><div><h3>AutoPad</h3><p class="what">Makes any gamepad act like an Xbox 360 controller.</p><p>For cheap and unbranded controllers that games ignore. Remapping, stick tuning, vibration and a profile for each game.</p><p class="links"><a href="https://github.com/alimul-avro/AutoPad/releases/latest">Download for Windows<span class="vh"> AutoPad</span></a><a href="https://github.com/alimul-avro/AutoPad">Source code<span class="vh"> of AutoPad</span></a></p></div></article>
-<article id="winrust-ftp"><div><h3>WinRust-FTP</h3><p class="what">Opens any folder as an address in Windows Explorer.</p><p>A tiny FTP server in Rust with no outside libraries. Copy, paste and rename files between computers.</p><p class="links"><a href="https://github.com/alimul-avro/WinRust-FTP">Source code<span class="vh"> of WinRust-FTP</span></a></p></div></article>
-<article id="winrust"><div><h3>Contributions to WinRust</h3><p class="what">Two changes accepted into an open-source Windows shell.</p><p>I added the <a href="https://github.com/HuhDept/WinRust/pull/4361">ByteOn Stats mod</a> to its mod store, and <a href="https://github.com/HuhDept/WinRust/pull/4362">support for showing mods in the Dynamic Island</a>.</p></div></article>
+<section id="projects">
+<span id="tools"></span>
+<div class="title"><h2>My <span>Projects</span></h2></div>
+<div class="filters" role="group" aria-label="Filter projects">
+<button type="button" data-filter="all" aria-pressed="true">All Projects</button><button type="button" data-filter="app" aria-pressed="false">Apps</button><button type="button" data-filter="windows" aria-pressed="false">Windows Tools</button><button type="button" data-filter="website" aria-pressed="false">Websites</button><button type="button" data-filter="tool" aria-pressed="false">Web Tools</button>
 </div>
-</div></section>
-
-<section id="tools" class="wrap">
-<h2>Free web tools</h2>
-<p class="lead">These run in your browser. Open one and start using it.</p>
-{{TOOLS}}
-</section>
-{{NEWEST}}
-<section id="about" class="wrap about">
-<img src="https://blogger.googleusercontent.com/img/a/AVvXsEihj3-NS_7x7OKeZRaYtYFPXA3iV3YEV75sbb_2hFntczH-qR82OwBZt-Fjdh065RFqXgLCWq9ku1EjwCI1OiMDsOkLWx9qFZN-U3ypXGBZnRAFpIMij7ISIip6dA9E_pOl_cQqLz1TAKA6NPwkpBlJSBuwCuUCvtfQR91iXaOmNynNba6mY-Djj2zddSI" width="370" height="450" alt="Portrait of Alimul Avro" loading="lazy" referrerpolicy="no-referrer">
-<div><h2>About me</h2>
-<p>I’m Md. Alimul Islam Avro, a web developer and designer with more than three years of experience. I started with frontend work and modern, interactive websites. Now I also build desktop and mobile apps.</p>
-<p>I care about how a thing looks and how fast it runs, and I’m always learning new tools. Outside of code, I teach and volunteer in Kushtia.</p>
-<p><strong>I’m available for freelance work.</strong></p>
-<p class="cta"><a class="btn" href="https://github.com/alimul-avro">GitHub</a><a class="btn line" href="https://www.facebook.com/alimulavro">Facebook</a></p></div>
+<ul class="projects">
+{{PROJECTS}}
+</ul>
+<p class="more"><button type="button" class="btn line" id="more" hidden>Show All Projects</button></p>
 </section>
 
-<section class="wrap skills">
-<h2>Skills</h2>
-<dl>
-<div><dt>Apps and systems</dt><dd>Flutter, Dart, SQLite, Rust, C++, C#</dd></div>
-<div><dt>Web development</dt><dd>HTML5, CSS3, JavaScript, TypeScript, PHP</dd></div>
-<div><dt>Frontend</dt><dd>Bootstrap, React, Tailwind CSS, Vue.js</dd></div>
-<div><dt>Design and tools</dt><dd>VS Code, Git, Illustrator, Photoshop</dd></div>
-</dl>
+<section id="education">
+<div class="title"><h2>My <span>Education</span></h2></div>
+<ol class="timeline"><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></div><div><h3>BSc</h3><p class="sub">Kushtia Govt College</p><p class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>2021</span><span><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>1st Class</span></p></div></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></div><div><h3>HSC, Science</h3><p class="sub">Chuadanga Govt College</p><p class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>2020</span><span><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>GPA 5.00</span></p></div></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></div><div><h3>SSC, Science</h3><p class="sub">V.J. Govt High School, Chuadanga</p><p class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>2018</span><span><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>GPA 5.00</span></p></div></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></div><div><h3>JSC</h3><p class="sub">V.J. Govt High School, Chuadanga</p><p class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>2015</span><span><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>GPA 5.00</span></p></div></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></div><div><h3>PSC</h3><p class="sub">Daffodil Kindergarten &amp; Pre-Cadet School</p><p class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>2012</span><span><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>GPA 5.00</span></p></div></li></ol>
 </section>
 
-<section class="wrap cols">
-<div><h2>Experience</h2>
-<article><h3>Co-founder and teacher, Humanities Pulse</h3><p class="when">Kushtia, 2022 to present</p><p>Co-founded this educational initiative. I teach humanities subjects and develop the curriculum and learning materials.</p></article>
-<article><h3>Teacher, Unimission Kushtia</h3><p class="when">Kushtia, 2023 to present</p><p>I teach various subjects, mentor students and take part in educational programs.</p></article>
-<h2>Volunteering</h2>
-<article><h3>College Red Crescent Unit</h3><p class="when">Kushtia Govt College, 2021 to present</p><p>Humanitarian work, health awareness programs and organizing blood donation camps.</p></article>
-<article><h3>Prothom Alo Bondhusova</h3><p class="when">Kushtia, 2021 to present</p><p>Social welfare and community development programs, and help for underprivileged students.</p></article></div>
-<div><h2>Education</h2>
-<article><h3>BSc</h3><p class="when">Kushtia Govt College, 2021</p><p>1st Class</p></article>
-<article><h3>HSC, Science</h3><p class="when">Chuadanga Govt College, 2020</p><p>GPA 5.00</p></article>
-<article><h3>SSC, Science</h3><p class="when">V.J. Govt High School, Chuadanga, 2018</p><p>GPA 5.00</p></article>
-<article><h3>JSC</h3><p class="when">V.J. Govt High School, Chuadanga, 2015</p><p>GPA 5.00</p></article>
-<article><h3>PSC</h3><p class="when">Daffodil Kindergarten &amp; Pre-Cadet School, 2012</p><p>GPA 5.00</p></article></div>
+<section id="experience">
+<div class="title"><h2>My <span>Experience</span></h2></div>
+<ol class="timeline"><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-work"/></svg></div><div><h3>Co-Founder &amp; Teacher</h3><p class="sub">Humanities Pulse</p><p class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>2022 to present</span><span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Kushtia</span></p><ul><li>Co-founded this educational initiative</li><li>Teaching humanities subjects to students</li><li>Developing curriculum and learning materials</li></ul></div></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-teach"/></svg></div><div><h3>Teacher</h3><p class="sub">Unimission Kushtia</p><p class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>2023 to present</span><span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Kushtia</span></p><ul><li>Teaching various subjects to students</li><li>Participating in educational programs</li><li>Mentoring and guiding students</li></ul></div></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></div><div><h3>Volunteer</h3><p class="sub">College Red Crescent Unit</p><p class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>2021 to present</span><span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Kushtia Govt College</span></p><ul><li>Serving in humanitarian activities</li><li>Participating in health awareness programs</li><li>Organizing blood donation camps</li></ul></div></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-hands"/></svg></div><div><h3>Volunteer</h3><p class="sub">Prothom Alo Bondhusova</p><p class="meta"><span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>2021 to present</span><span><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Kushtia</span></p><ul><li>Volunteering for social welfare programs</li><li>Participating in community development</li><li>Helping underprivileged students</li></ul></div></li></ol>
 </section>
 
-<section id="certificates" class="certs"><div class="wrap">
-<h2>Certificates and scholarships</h2>
-<div class="pair">
-<article><h3>Graphic Design</h3><p class="what">200 hours of professional outsourcing training, 2020</p><p>Learning and Earning Development Project, Information and Communication Technology Division, Bangladesh. Trained by Babylon Resources Ltd.</p></article>
-<article><h3>Digital Marketing</h3><p class="what">60 hours of training, November 2024</p><p>Department of ICT, Islamic University, Kushtia, under the EDGE project of Bangladesh Computer Council.</p></article>
-<article><h3>Talentpool scholarship</h3><p>Government scholarship awarded on the results of the 2012 Primary School Certificate examination.</p></article>
-<article><h3>Bangladesh Kindergarten Association scholarship</h3><p>Awarded twice, in class three and class four.</p></article>
-</div>
-<p class="cta"><a class="btn" href="/credentials.pdf">View my certificates (PDF, 3.4 MB)</a></p>
+<section id="certificates">
+<div class="title"><h2>My <span>Certificates</span></h2></div>
+<ul class="certs"><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-certificate"/></svg></div><h3>Graphic Design</h3><p class="sub">200 hours, 2020</p><p>Learning and Earning Development Project, ICT Division, Bangladesh. Trained by Babylon Resources Ltd.</p></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-certificate"/></svg></div><h3>Digital Marketing</h3><p class="sub">60 hours, November 2024</p><p>Department of ICT, Islamic University, Kushtia, under the EDGE project of Bangladesh Computer Council.</p></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg></div><h3>Talentpool Scholarship</h3><p class="sub">Primary School Certificate, 2012</p><p>Government scholarship awarded on the results of the examination.</p></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg></div><h3>Kindergarten Association Scholarship</h3><p class="sub">Class three and class four</p><p>Awarded twice by the Bangladesh Kindergarten Association.</p></li></ul>
+<p class="more"><a class="btn" href="/credentials.pdf">View Certificates (PDF, 3.4 MB)</a></p>
 <p class="note">Private details are blacked out. I can show the originals on request.</p>
-</div></section>
+</section>
+
+<section id="contact">
+<div class="title"><h2>Get In <span>Touch</span></h2></div>
+<div class="contact">
+<form id="form" class="glass panel">
+<label for="name">Your Name</label><input id="name" name="name" autocomplete="name" required>
+<label for="email">Your Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="message">Your Message</label><textarea id="message" name="message" rows="5" required></textarea>
+<button class="btn" type="submit">Send Message <svg class="i" aria-hidden="true"><use href="#i-send"/></svg></button>
+<p class="note" id="sent" role="status">This opens your email app with the message ready to send.</p>
+</form>
+<ul class="ways"><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></div><div><h3>Email</h3><p>avroalimul@gmail.com</p><a href="mailto:avroalimul@gmail.com">Send Email</a></div></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></div><div><h3>Phone</h3><p>+880 1521 722921</p><a href="tel:+8801521722921">Call Now</a></div></li><li class="glass"><div class="badge"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></div><div><h3>Location</h3><p>Kushtia, Bangladesh</p><a href="https://maps.google.com/?q=Kushtia">View Map</a></div></li></ul>
+</div>
+</section>
 </main>
-<footer id="contact"><div class="wrap">
-<h2>Have a project in mind?</h2>
-<p><a class="mail" href="mailto:avroalimul@gmail.com">avroalimul@gmail.com</a></p>
-<ul><li><a href="tel:+8801521722921">+880 1521 722921</a></li><li><a href="https://github.com/alimul-avro">GitHub</a></li><li><a href="https://www.facebook.com/alimulavro">Facebook</a></li><li><a href="https://maps.google.com/?q=Kushtia">Kushtia Sadar, Kushtia, Bangladesh</a></li></ul>
-<p class="small">This page works offline too. After your first visit, it opens without an internet connection.</p>
-<p class="small">© {{YEAR}} Md. Alimul Islam Avro. Set in <a href="/home/fonts/OFL.txt">Anek</a>. <a href="https://github.com/alimul-avro/CS50">CS50 theme for VS Code</a> and <a href="https://github.com/alimul-avro/C-programming">C setup guide for Windows</a> are on GitHub.</p>
-</div></footer>
+<footer>
+<div class="foot">
+<div><a class="logo" href="#home">Alimul<span>Avro</span></a><p>Web and app developer from Kushtia, Bangladesh. Available for freelance work.</p><p class="social"><a href="https://github.com/alimul-avro" aria-label="GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a><a href="https://www.facebook.com/alimulavro" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg></a><a href="mailto:avroalimul@gmail.com" aria-label="Email"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></a></p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h3>More on GitHub</h3><ul><li><a href="https://github.com/alimul-avro?tab=repositories">All repositories</a></li><li><a href="https://github.com/alimul-avro/CS50">CS50 theme for VS Code</a></li><li><a href="https://github.com/alimul-avro/C-programming">C setup guide for Windows</a></li></ul></div>
+</div>
+<p class="copy">© {{YEAR}} Md. Alimul Islam Avro. All Rights Reserved.</p>
+</footer>
+<a class="top" href="#home" aria-label="Back to top"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></a>
+<dialog id="viewer" aria-label="Project picture"><button type="button" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button><img alt=""><p></p></dialog>
 <script>{{JS}}</script>
 </body>
 </html>
