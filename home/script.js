@@ -92,13 +92,15 @@ var form=$('#form'),el_=form.elements,D='avro-draft',topic='';
 var old=read(D);if(old)['name','email','message'].forEach(function(k){el_[k].value=old[k]||''});
 function typed(){$('#left').textContent=el_.message.value.length+' / '+el_.message.maxLength;keep(D,{name:el_.name.value,email:el_.email.value,message:el_.message.value})}typed();form.addEventListener('input',typed);
 $$('.topics button').forEach(function(b){b.addEventListener('click',function(){topic=topic===b.dataset.topic?'':b.dataset.topic;$$('.topics button').forEach(function(o){o.setAttribute('aria-pressed',o.dataset.topic===topic)})})});
-/* sends the message to my Gmail through formsubmit.co, with WhatsApp and Gmail as other ways */
+/* SEND is the web address of mail/Code.gs, which emails the message to me. While it is empty, the visitor's email app opens instead. */
+var SEND='';
 function told(t,bad){var o=$('#sent');o.textContent=say(t);o.classList.toggle('bad',!!bad)}
 form.addEventListener('submit',function(e){e.preventDefault();var way=e.submitter?e.submitter.value:'',go=$('button[value=send]',form),n=el_.name.value.trim(),m=el_.email.value.trim(),s=(topic||'Portfolio message')+' from '+n,b=el_.message.value.trim()+'\n\nFrom: '+n+' <'+m+'>';
 if(way==='gmail'||way==='whatsapp'){window.open(way==='gmail'?'https://mail.google.com/mail/?view=cm&to=avroalimul@gmail.com&su='+encodeURIComponent(s)+'&body='+encodeURIComponent(b):'https://wa.me/8801521722921?text='+encodeURIComponent(s+'\n\n'+b),'_blank','noopener');return told('Press send in the window that opened. Your draft stays saved here.')}
 if(go.disabled)return;if(!n||!el_.message.value.trim())return told('Please write your name and a message.',1);
+if(!SEND){location.href='mailto:avroalimul@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);return told('Your email should open now, ready to send. Your draft stays saved here.')}
 go.disabled=true;told('Sending...');var stop=new AbortController(),late=setTimeout(function(){stop.abort()},25000);
-fetch('https://formsubmit.co/ajax/avroalimul@gmail.com',{method:'POST',signal:stop.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:m,topic:topic||'Not chosen',message:el_.message.value.trim(),_subject:s,_template:'table',_captcha:'false',_honey:el_._honey.value})}).then(function(r){return r.json()}).then(function(r){if(String(r.success)!=='true')throw new Error(r.message);
+fetch(SEND,{method:'POST',signal:stop.signal,body:JSON.stringify({name:n,email:m,topic:topic,message:el_.message.value.trim(),trap:el_.trap.value})}).then(function(r){return r.json()}).then(function(r){if(String(r.success)!=='true')throw new Error(r.message);
 form.reset();typed();try{localStorage.removeItem(D)}catch(x){}topic='';$$('.topics button').forEach(function(o){o.setAttribute('aria-pressed',false)});told('Message sent. Thank you! I will reply by email.')}).catch(function(){told('The message was not sent. Please use WhatsApp or Gmail instead. Your text is still here.',1)}).then(function(){clearTimeout(late);go.disabled=false})});
 $('#wipe').addEventListener('click',function(){form.reset();typed();try{localStorage.removeItem(D)}catch(e){}toast('Draft cleared.')});
 }
