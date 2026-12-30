@@ -1,0 +1,41 @@
+# Builds the website from the project repositories in sites.json and publishes it.
+# It runs once a day to pick up new code. To publish at once, open Actions and choose "Run workflow".
+name: Publish website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 3 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Get the projects
+        run: |
+          mkdir "$RUNNER_TEMP/sources"
+          for repo in $(jq -r '.sites[].repo' sites.json); do
+            git clone --quiet --depth 1 "https://github.com/$(jq -r .owner sites.json)/$repo" "$RUNNER_TEMP/sources/$repo"
+          done
+      - run: python3 build.py "$RUNNER_TEMP/sources"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,257 @@
+{
+  "origin": "https://alimul-avro.github.io",
+  "owner": "alimul-avro",
+  "author": "Alimul Avro",
+  "portfolio": "https://alimulavro.netlify.app/",
+  "google_site_verification": "",
+  "sites": [
+    {
+      "repo": "CGPA-Calculator",
+      "slug": "cgpa-calculator",
+      "name": "CGPA Calculator",
+      "group": "Study tools",
+      "category": "EducationalApplication",
+      "title": "CGPA Calculator: Year-Wise GPA and Overall CGPA (4.00 Scale)",
+      "description": "Free CGPA calculator on the 4.00 scale. Enter course credits and grades to get your GPA and overall CGPA, in English or Bangla.",
+      "about": [
+        "This CGPA calculator works out a GPA from your course credits and letter grades, then combines your years into an overall CGPA. It uses a 4.00 scale, where A+ means 80% and above and F means below 40%.",
+        "You can start from a department and year or enter your own courses. Results are saved in your own browser, and the page works in English and Bangla."
+      ],
+      "steps": [
+        "Choose your department and year, or add courses yourself.",
+        "Enter each course's credits and pick its grade.",
+        "Calculate to see the GPA for that year and your overall CGPA."
+      ]
+    },
+    {
+      "repo": "Flashcards-App",
+      "slug": "flashcards",
+      "name": "Flashcards",
+      "group": "Study tools",
+      "category": "EducationalApplication",
+      "title": "Flashcards Maker: Create and Study Cards Online, Free",
+      "description": "Make your own flashcards and study them in the browser. Save, import and export decks, in English or Bangla. No account needed.",
+      "about": [
+        "Make question-and-answer cards and flip through them to test yourself. Your cards are saved in your own browser, so there is no account to create.",
+        "Export a deck as a file to back it up or share it, and import it again on another device."
+      ],
+      "steps": [
+        "Type a question and an answer, then add the card.",
+        "Click a card to flip it, and use the arrows to move through the deck.",
+        "Export the deck to keep a copy."
+      ],
+      "layout": "body{flex-direction:column}body>.container{margin-top:auto}"
+    },
+    {
+      "repo": "Pomodoro-Timer",
+      "slug": "pomodoro-timer",
+      "name": "Pomodoro Timer",
+      "group": "Study tools",
+      "category": "UtilitiesApplication",
+      "title": "Pomodoro Timer: 25-Minute Focus Timer Online, Free",
+      "description": "A simple Pomodoro timer with 25-minute work sessions, 5-minute breaks and a 15-minute long break. Free, in English or Bangla.",
+      "about": [
+        "The Pomodoro method splits work into short, focused sessions with breaks between them. This timer uses 25-minute work sessions, 5-minute breaks and a 15-minute long break.",
+        "A bell marks the end of each session, and the counter shows which session you are on."
+      ],
+      "steps": [
+        "Press Start and work until the bell.",
+        "Take the break when the timer switches over.",
+        "Pause or reset whenever you need to."
+      ],
+      "layout": "body{flex-direction:column}body>.container{margin-top:auto}"
+    },
+    {
+      "repo": "Periodic-Table-Explorer",
+      "slug": "periodic-table",
+      "name": "Periodic Table Explorer",
+      "group": "Science",
+      "category": "EducationalApplication",
+      "title": "Interactive Periodic Table of 118 Elements (English and Bangla)",
+      "description": "Explore all 118 elements in an interactive periodic table. Filter by category and see atomic number and mass, in English or Bangla.",
+      "about": [
+        "An interactive periodic table covering all 118 chemical elements, with the atomic number, atomic mass and category of each one.",
+        "Filter the table to show only one group, such as alkali metals, transition metals, halogens or noble gases. The labels are available in English and Bangla."
+      ],
+      "steps": [
+        "Choose a category to filter the table.",
+        "Select an element to see its details.",
+        "Switch the language at the top of the page."
+      ]
+    },
+    {
+      "repo": "Physics-sim-Lab",
+      "slug": "physics-lab",
+      "name": "PhysicsLab",
+      "group": "Science",
+      "category": "EducationalApplication",
+      "title": "PhysicsLab: Free Interactive Physics Simulations",
+      "description": "Free physics simulations for students: projectile motion, simple harmonic motion, wave interference, lenses and electric circuits.",
+      "exclude": [
+        "simulations/double-pendulum.html"
+      ],
+      "replace": [
+        [
+          "<a href=\"simulations/double-pendulum.html\" class=\"btn btn-primary\">Launch Simulation</a>",
+          "<span class=\"btn btn-secondary disabled\" aria-disabled=\"true\">Coming soon</span>"
+        ],
+        [
+          "https://github.com/alimulavro\"",
+          "https://github.com/alimul-avro\""
+        ],
+        [
+          ">github.com/alimulavro<",
+          ">github.com/alimul-avro<"
+        ]
+      ],
+      "pages": {
+        "simulations/projectile-motion.html": [
+          "Projectile Motion Simulator: Angle, Velocity and Range",
+          "Launch a projectile and see how angle and initial velocity change its path, height and range. Free interactive physics simulation."
+        ],
+        "simulations/simple-harmonic-motion.html": [
+          "Simple Harmonic Motion Simulator (SHM)",
+          "See simple harmonic motion in action and change the settings to explore how an oscillating system moves. Free physics simulation."
+        ],
+        "simulations/wave-interference.html": [
+          "Wave Interference Simulator: Constructive and Destructive",
+          "Adjust two waves and watch constructive and destructive interference happen. Free interactive physics simulation."
+        ],
+        "simulations/lens-simulator.html": [
+          "Lens Simulator: Ray Diagrams and Image Formation",
+          "See how a lens bends light and forms an image. Change the settings and watch the ray diagram update. Free optics simulation."
+        ],
+        "simulations/circuit-builder.html": [
+          "Circuit Builder: Electric Circuit Simulator",
+          "Build simple electric circuits in your browser and see how the components work together. Free physics simulation."
+        ],
+        "concepts/newtons-laws.html": [
+          "Newton's Laws of Motion Explained",
+          "Newton's three laws of motion explained: inertia, force and acceleration, and action and reaction. A short guide for students."
+        ],
+        "concepts/wave-interference.html": [
+          "Wave Interference Explained: Constructive, Destructive, Standing Waves",
+          "A short guide to wave interference, covering constructive interference, destructive interference and standing waves."
+        ],
+        "concepts/electric-circuits.html": [
+          "Electric Circuits Explained: Ohm's Law, Series and Parallel",
+          "Learn the basics of electric circuits: Ohm's law, series circuits and parallel circuits. A short guide for students."
+        ]
+      },
+      "about": [
+        "PhysicsLab is a set of interactive simulations for physics students, covering projectile motion, simple harmonic motion, wave interference, lenses and electric circuits.",
+        "Three short guides explain Newton's laws, wave interference and electric circuits."
+      ]
+    },
+    {
+      "repo": "simple-pendulum-sim",
+      "slug": "pendulum-simulator",
+      "name": "Pendulum Simulator",
+      "group": "Science",
+      "category": "EducationalApplication",
+      "title": "Simple Pendulum Simulator with Graphs and Equations",
+      "description": "Drag a pendulum and change gravity, mass, length and damping. See live graphs and the equation of motion derived step by step.",
+      "about": [
+        "Drag the pendulum to a starting angle and watch it swing. You can change gravity, mass, length and damping, and plot the motion on a graph as it runs.",
+        "The page also derives the equation of motion and explains how the Runge-Kutta method solves it."
+      ],
+      "credit": "Simulation engine: <a href=\"https://github.com/myphysicslab/myphysicslab\">myPhysicsLab</a> by Erik Neumann. Equations: <a href=\"https://www.mathjax.org/\">MathJax</a>. Both are used under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>."
+    },
+    {
+      "repo": "Electromagnetic-Wave-Simulation",
+      "slug": "electromagnetic-wave",
+      "name": "3D Electromagnetic Wave",
+      "group": "Science",
+      "category": "EducationalApplication",
+      "fullscreen": true,
+      "title": "3D Electromagnetic Wave Simulation: Electric and Magnetic Fields",
+      "description": "See the electric and magnetic fields of an electromagnetic wave in 3D. Change frequency, wavelength and amplitude as it moves.",
+      "about": [
+        "A 3D view of an electromagnetic wave, with the electric and magnetic fields at right angles to each other and to the direction of travel. Change the frequency, wavelength and amplitude while it runs, or rotate the view."
+      ]
+    },
+    {
+      "repo": "Sci-Calculator",
+      "folder": "Sci Calculator",
+      "slug": "scientific-calculator",
+      "name": "Scientific Calculator",
+      "group": "Calculators",
+      "category": "UtilitiesApplication",
+      "title": "Scientific Calculator Online: Trig in Degrees, Powers, Roots",
+      "description": "Free online scientific calculator with powers, square roots, logarithms, factorials and trigonometry in degrees. English or Bangla.",
+      "about": [
+        "A scientific calculator for everyday study, with powers, square roots, logarithms and factorials.",
+        "Sine, cosine and tangent use degrees, so you can type angles the way they appear in most school problems."
+      ],
+      "layout": "body{height:auto;min-height:100vh;padding:24px 16px;box-sizing:border-box}"
+    },
+    {
+      "repo": "Unit-Converter",
+      "slug": "unit-converter",
+      "name": "Unit Converter",
+      "group": "Calculators",
+      "category": "UtilitiesApplication",
+      "title": "Unit Converter: Length, Weight, Temperature and Time",
+      "description": "Convert metres to feet, kilograms to pounds, Celsius to Fahrenheit and more. Free unit converter in English and Bangla.",
+      "about": [
+        "Convert between common units of length, weight, temperature and time.",
+        "Length covers metres, kilometres, feet and miles. Weight covers kilograms, grams, pounds and ounces. Temperature covers Celsius, Fahrenheit and Kelvin. Time covers seconds, minutes and hours."
+      ],
+      "steps": [
+        "Pick a category.",
+        "Choose the units to convert from and to.",
+        "Enter a number and press Convert."
+      ]
+    },
+    {
+      "repo": "prompt-splitter",
+      "slug": "prompt-splitter",
+      "name": "Prompt Splitter",
+      "group": "Writing and code",
+      "category": "DeveloperApplication",
+      "title": "Prompt Splitter: Split Long Text or Code for AI Chats",
+      "description": "Split long text or code into numbered parts that fit an AI chat's message limit. Runs in your browser, so your text stays with you.",
+      "about": [
+        "Long prompts can be too big for one chat message. This tool splits text or code into numbered parts at the size you choose, ready to paste one at a time.",
+        "The splitting happens in your browser, so your text is not uploaded."
+      ],
+      "steps": [
+        "Paste your text or code.",
+        "Set the maximum size of each part.",
+        "Copy the parts one by one, or download them all."
+      ]
+    },
+    {
+      "repo": "avro-code-html-online-editor",
+      "slug": "html-editor",
+      "name": "HTML Editor",
+      "group": "Writing and code",
+      "category": "DeveloperApplication",
+      "title": "Online HTML Editor with Live Preview, Free",
+      "description": "Write HTML, CSS and JavaScript and preview the page in your browser. Copy your code or download it as a file. Free, no sign-up.",
+      "about": [
+        "Write HTML in the editor and press Run, or Ctrl+Enter, to see the page below it. CSS and JavaScript inside the page work too.",
+        "When you are done, copy the code or download it as an HTML file."
+      ]
+    },
+    {
+      "repo": "To-Do-List-App",
+      "slug": "to-do-list",
+      "name": "To-Do List",
+      "group": "Study tools",
+      "category": "UtilitiesApplication",
+      "title": "To-Do List: Simple Online Task List, No Account Needed",
+      "description": "A simple online to-do list that saves your tasks in your own browser. Import and export lists, in English or Bangla. No sign-up.",
+      "about": [
+        "Add tasks, tick them off and delete the ones you no longer need. Your list is saved in your own browser, so there is nothing to sign up for.",
+        "Export the list as a file to back it up or move it to another device."
+      ],
+      "replace": [
+        [
+          "<title id=\"appTitle\">",
+          "<meta id=\"appTitle\"><title>"
+        ]
+      ]
+    }
+  ]
+}
