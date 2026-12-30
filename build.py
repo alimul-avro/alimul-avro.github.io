@@ -163,6 +163,7 @@ def build_home():
     for folder in ("img", "fonts"):
         shutil.copytree(src / folder, OUT / "home" / folder)
     shutil.copy(src / "icon.svg", OUT / "home" / "icon.svg")
+    shutil.copy(src / "credentials.pdf", OUT / "credentials.pdf")
     files = ["/"] + sorted("/" + f.relative_to(OUT).as_posix() for f in (OUT / "home").rglob("*") if f.is_file() and f.name not in ("share.png", "OFL.txt"))
     version = hashlib.sha256(b"".join((OUT / (f[1:] or "index.html")).read_bytes() for f in files)).hexdigest()[:12]
     worker = (src / "sw.js").read_text(encoding="utf-8").replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(files))
@@ -183,5 +184,5 @@ for s in CFG["sites"]:
 build_home()
 rows = "".join(f"<url><loc>{esc(u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n", encoding="utf-8")
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /credentials.pdf\n\nSitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
 print(f"Built {len(urls)} pages")

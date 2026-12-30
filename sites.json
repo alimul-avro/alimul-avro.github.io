@@ -97,23 +97,6 @@
       "category": "EducationalApplication",
       "title": "PhysicsLab: Free Interactive Physics Simulations",
       "description": "Free physics simulations for students: projectile motion, simple harmonic motion, wave interference, lenses and electric circuits.",
-      "exclude": [
-        "simulations/double-pendulum.html"
-      ],
-      "replace": [
-        [
-          "<a href=\"simulations/double-pendulum.html\" class=\"btn btn-primary\">Launch Simulation</a>",
-          "<span class=\"btn btn-secondary disabled\" aria-disabled=\"true\">Coming soon</span>"
-        ],
-        [
-          "https://github.com/alimulavro\"",
-          "https://github.com/alimul-avro\""
-        ],
-        [
-          ">github.com/alimulavro<",
-          ">github.com/alimul-avro<"
-        ]
-      ],
       "pages": {
         "simulations/projectile-motion.html": [
           "Projectile Motion Simulator: Angle, Velocity and Range",
@@ -146,10 +129,14 @@
         "concepts/electric-circuits.html": [
           "Electric Circuits Explained: Ohm's Law, Series and Parallel",
           "Learn the basics of electric circuits: Ohm's law, series circuits and parallel circuits. A short guide for students."
+        ],
+        "simulations/double-pendulum.html": [
+          "Double Pendulum Simulator: See Chaos in Motion",
+          "Set the angles, lengths and masses of a double pendulum and watch its chaotic motion. Compare two that start 0.1 degrees apart."
         ]
       },
       "about": [
-        "PhysicsLab is a set of interactive simulations for physics students, covering projectile motion, simple harmonic motion, wave interference, lenses and electric circuits.",
+        "PhysicsLab is a set of interactive simulations for physics students, covering projectile motion, simple harmonic motion, the double pendulum, wave interference, lenses and electric circuits.",
         "Three short guides explain Newton's laws, wave interference and electric circuits."
       ],
       "short": "Motion, waves, lenses and circuits to play with."
@@ -269,7 +256,8 @@
           "<meta id=\"appTitle\"><title>"
         ]
       ],
-      "short": "A task list that stays in your browser."
+      "short": "A task list that stays in your browser.",
+      "layout": "body{box-sizing:border-box}.input-section input[type=\"text\"]{flex:1 1 0;width:0;min-width:0}.site-about{margin-top:20px}"
     }
   ],
   "old_portfolio": "https://alimulavro.netlify.app",

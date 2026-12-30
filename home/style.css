@@ -50,7 +50,7 @@ figure{margin-top:36px}figure img{border-radius:8px;width:100%;max-width:940px}f
 dl{margin-top:28px}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;padding:14px 0 12px;border-top:1px solid var(--line)}dt{font-weight:700}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;padding-bottom:clamp(64px,8vw,104px)}
 .cols article{margin-top:24px}.cols article+h2{margin-top:56px}.when{color:var(--dim)}
-.certs{background:var(--mist);padding:clamp(56px,7vw,88px) 0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin:36px 0 40px}
+.certs{background:var(--mist);padding:clamp(56px,7vw,88px) 0}.note{margin-top:14px;color:var(--dim)}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin:36px 0 40px}
 footer{background:var(--gold);padding:clamp(56px,7vw,88px) 0 40px}footer a{color:var(--ink)}
 .mail{font-size:clamp(25px,5.4vw,60px);font-weight:800;font-stretch:110%;letter-spacing:-.02em;line-height:1.2;text-decoration-thickness:3px}
 footer ul{display:flex;flex-wrap:wrap;gap:6px 32px;margin:18px 0 44px;font-size:20px;font-weight:500}.small{font-size:16px;max-width:52em;margin-top:6px}
