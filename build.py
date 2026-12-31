@@ -36,7 +36,7 @@ def private(text):
     text = re.sub(r'<section id="contact".*?</section>', "", text, flags=re.S).replace('href="#contact"', 'href="/#contact"')
     text = re.sub(r'<a\b[^>]*href="(?:mailto:[^"]*|https://www\.facebook\.com/alimul[^"]*)"[^>]*>.*?</a>\s*', "", text, flags=re.S)
     text = re.sub(r"[^\n]*facebook\.com/alimul[^\n]*\n", "", text)
-    return re.sub(r"Md\. Alimul Islam Avro", AUTHOR, re.sub(r"alimulavro@gmail\.com|avroalimul@gmail\.com", "", text))
+    return re.sub(r"Md\. Alimul \w+ Avro", AUTHOR, re.sub(r"[\w.]+@gmail\.com", "", text))
 
 
 def head_tags(title, desc, url, data):
