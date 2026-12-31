@@ -29,12 +29,12 @@ Every item is live at https://alimul-avro.github.io/. `check.py` looks for the p
 20. Corner brackets, like a display panel, on cards
 21. Cards tilt in 3D under the mouse
 22. A light follows the mouse across cards
-23. A live status panel with the time in Kushtia
+23. A live status panel with the time in Bangladesh
 24. Numbers count up when they appear
 25. A moving strip of your technologies
 26. A reading progress bar at the top
 27. Section dots on the side of large screens
-28. Timelines light up as you scroll
+28. A section that shows what you build, with examples
 29. Buttons ripple when pressed
 30. Pictures shimmer while they load
 31. The background reacts to the mouse in most themes
@@ -84,8 +84,8 @@ Every item is live at https://alimul-avro.github.io/. `check.py` looks for the p
 ## Contact and career
 
 68. A one-page CV to print or save as a PDF
-69. A contact card that saves you to a phone
-70. Copy buttons for your email and phone
+69. No phone number, email address or documents on the pages, checked every time
+70. A privacy note beside the message form
 71. Topic buttons in the message form
 72. A Gmail button for people without an email app
 73. Half-written messages are saved

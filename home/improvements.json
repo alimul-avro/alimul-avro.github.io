@@ -133,7 +133,7 @@
  },
  {
   "group": "Futuristic look",
-  "title": "A live status panel with the time in Kushtia",
+  "title": "A live status panel with the time in Bangladesh",
   "file": "index.html",
   "proof": "id=\"clock\""
  },
@@ -163,9 +163,9 @@
  },
  {
   "group": "Futuristic look",
-  "title": "Timelines light up as you scroll",
-  "file": "home/script.js",
-  "proof": "'--fill'"
+  "title": "A section that shows what you build, with examples",
+  "file": "index.html",
+  "proof": "id=\"work\""
  },
  {
   "group": "Futuristic look",
@@ -409,15 +409,15 @@
  },
  {
   "group": "Contact and career",
-  "title": "A contact card that saves you to a phone",
-  "file": "alimul-avro.vcf",
-  "proof": "BEGIN:VCARD"
+  "title": "No phone number, email address or documents on the pages, checked every time",
+  "file": "check.py",
+  "proof": "def privacy"
  },
  {
   "group": "Contact and career",
-  "title": "Copy buttons for your email and phone",
+  "title": "A privacy note beside the message form",
   "file": "index.html",
-  "proof": "data-copy="
+  "proof": "Your privacy"
  },
  {
   "group": "Contact and career",

@@ -1,6 +1,6 @@
 // Google Apps Script for the contact form on https://alimul-avro.github.io/
 // It emails each message to me. It can only send mail; it cannot read my inbox.
-const TO = 'avroalimul@gmail.com';
+const TO = PropertiesService.getScriptProperties().getProperty('TO'); // set in Project Settings, so my address is not public
 const PER_HOUR = 20; // protects the daily Gmail limit from spam
 
 function doPost(e) {

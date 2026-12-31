@@ -22,13 +22,7 @@
         "Enter each course's credits and pick its grade.",
         "Calculate to see the GPA for that year and your overall CGPA."
       ],
-      "short": "Work out a year's GPA and your overall CGPA.",
-      "replace": [
-        [
-          "https://www.facebook.com/alimul.avro",
-          "https://www.facebook.com/alimulavro"
-        ]
-      ]
+      "short": "Work out a year's GPA and your overall CGPA."
     },
     {
       "repo": "Flashcards-App",

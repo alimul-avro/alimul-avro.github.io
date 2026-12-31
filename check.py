@@ -112,6 +112,17 @@ def improvements():
     return len(items)
 
 
+def privacy():
+    """My phone number, email address, profiles and documents must not be on the website."""
+    found = re.compile(r"mailto:[^\s\"'?$]*@|tel:\+?\d|wa\.me/|facebook\.com/alimul|\+?880[\s-]?1\d{3}|Md\. Alimul", re.I)
+    for file in OUT.rglob("*"):
+        name = file.relative_to(OUT).as_posix()
+        if file.suffix in (".pdf", ".vcf", ".docx"): fail(f"{name}: a document that may hold private details")
+        if file.suffix in (".html", ".js", ".json", ".txt", ".xml", ".webmanifest"):
+            for hit in set(found.findall(file.read_text(encoding="utf-8", errors="ignore"))): fail(f"{name}: private detail {hit}")
+
+
+privacy()
 print(f"{links()} pages, lowest contrast {contrast():.1f} to 1, {bangla()} Bangla texts, {improvements()} improvements")
 if problems:
     print("\n".join(problems))

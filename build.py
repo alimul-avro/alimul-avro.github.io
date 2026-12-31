@@ -28,6 +28,17 @@ def ld(data):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 
 
+CONTACT = re.compile(r"[\w.]+@gmail\.com|facebook\.com/alimul|Md\. Alimul")
+
+
+def private(text):
+    """Takes my personal contact details out of a web tool."""
+    text = re.sub(r'<section id="contact".*?</section>', "", text, flags=re.S).replace('href="#contact"', 'href="/#contact"')
+    text = re.sub(r'<a\b[^>]*href="(?:mailto:[^"]*|https://www\.facebook\.com/alimul[^"]*)"[^>]*>.*?</a>\s*', "", text, flags=re.S)
+    text = re.sub(r"[^\n]*facebook\.com/alimul[^\n]*\n", "", text)
+    return re.sub(r"Md\. Alimul Islam Avro", AUTHOR, re.sub(r"alimulavro@gmail\.com|avroalimul@gmail\.com", "", text))
+
+
 def head_tags(title, desc, url, data):
     tags = [f"<title>{esc(title)}</title>",
             f'<meta name="description" content="{esc(desc)}">',
@@ -82,6 +93,8 @@ def build_site(site):
             raw = raw.replace(CFG["old_portfolio"].encode(enc), ORIGIN.encode(enc))
             raw = raw.replace(CFG["old_portfolio"].split("//")[1].encode(enc), ORIGIN.split("//")[1].encode(enc))
         script.write_bytes(raw)
+        if CONTACT.search(raw.decode("utf-8", "ignore")):
+            script.write_text(private(raw.decode("utf-8")), encoding="utf-8")
     pages = {"index.html": [site["title"], site["description"]], **site.get("pages", {})}
     for page in sorted(dest.rglob("*.html")):
         rel = page.relative_to(dest).as_posix()
@@ -94,6 +107,7 @@ def build_site(site):
         if home:
             for old, new in site.get("replace", []):
                 text = text.replace(old, new)
+        text = private(text)
         author = {"@type": "Person", "name": AUTHOR, "url": f"https://github.com/{CFG['owner']}"}
         data = ({"@context": "https://schema.org", "@type": "WebApplication", "name": site["name"], "url": url,
                  "description": desc, "applicationCategory": site["category"], "operatingSystem": "Any",
@@ -115,7 +129,6 @@ def build_site(site):
 
 HOME = ROOT / "home"
 GITHUB = f"https://github.com/{CFG['owner']}"
-EMAIL = "avroalimul@gmail.com"
 KINDS = {"app": "Windows and Android app", "windows": "Windows tool", "website": "Website"}
 
 
@@ -210,9 +223,8 @@ def projects():
 
 
 def me():
-    return {"@type": "Person", "@id": ORIGIN + "/#me", "name": AUTHOR, "alternateName": "Md. Alimul Islam Avro", "url": ORIGIN + "/",
-            "jobTitle": "App and web developer", "email": "mailto:" + EMAIL, "sameAs": [GITHUB, "https://www.facebook.com/alimulavro"],
-            "address": {"@type": "PostalAddress", "addressLocality": "Kushtia", "addressCountry": "BD"},
+    return {"@type": "Person", "@id": ORIGIN + "/#me", "name": AUTHOR, "url": ORIGIN + "/",
+            "jobTitle": "App and web developer", "sameAs": [GITHUB],
             "knowsAbout": ["Flutter", "Dart", "Rust", "C++", "C#", "JavaScript", "React", "Offline-first apps"]}
 
 
@@ -306,7 +318,7 @@ TITLES = {"printrix": "Compare 199 3D Printers", "arvion": "Offline Shop and Inv
 
 def build_home():
     items = projects()
-    title = f"{AUTHOR} | App and Web Developer in Kushtia, Bangladesh"
+    title = f"{AUTHOR} | App and Web Developer"
     desc = "Portfolio of Alimul Avro: offline-first Windows and Android apps, native Windows tools, PRINTRIX and 12 free web tools."
     body = read("index.html")
     for name, value in {"PROJECTS": "\n".join(card(i) for i in items), "COUNT": str(len(items)), "TOOLCOUNT": str(len(CFG["sites"]))}.items():
@@ -318,21 +330,21 @@ def build_home():
     listed = "".join(f"<li><b>{esc(i['name'])}</b> {esc(i['description'])}</li>" for i in items if i["category"] in ("website", "app", "windows") and i["name"] != "WinRust Contributions")
     (OUT / "cv").mkdir()
     cv = read("cv.html")
-    for name, value in {"PROJECTS": listed, "HEAD": head_tags(f"CV of {AUTHOR}, App and Web Developer", "A one-page CV you can print or save as a PDF: projects, skills, experience, education and certificates.", ORIGIN + "/cv/",
+    for name, value in {"PROJECTS": listed, "HEAD": head_tags(f"CV of {AUTHOR}, App and Web Developer", "A one-page CV you can print or save as a PDF: projects, skills and training.", ORIGIN + "/cv/",
                         {"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "url": ORIGIN + "/cv/", "mainEntity": {"@id": ORIGIN + "/#me"}}, me()]})}.items():
         cv = cv.replace("{{" + name + "}}", value)
     (OUT / "cv" / "index.html").write_text(cv, encoding="utf-8")
     urls.append((ORIGIN + "/cv/", urls[-1][1]))
     find = [[n, "Section", f"/#{n.lower()}"] for n in ("About", "Skills", "Projects", "Education", "Experience", "Certificates", "Contact")]
     find += [[i["name"], "Project tour", f"/projects/{i['tour']}/", " ".join(i["tags"]) + " " + i["description"]] for i in items if i.get("tour")]
-    find += [[s["name"], "Web tool", f"/{s['slug']}/", s["short"]] for s in CFG["sites"]] + [["My CV", "Page", "/cv/"], ["Certificates (PDF)", "File", "/credentials.pdf"], ["GitHub", "Link", GITHUB]]
+    find += [[s["name"], "Web tool", f"/{s['slug']}/", s["short"]] for s in CFG["sites"]] + [["My CV", "Page", "/cv/"], ["GitHub", "Link", GITHUB]]
     (OUT / "home").mkdir(exist_ok=True)
     (OUT / "home" / "index.json").write_text(json.dumps(find, ensure_ascii=False), encoding="utf-8")
     for folder in ("img", "fonts"):
         shutil.copytree(HOME / folder, OUT / "home" / folder)
     for name in ("icon.svg", "style.css", "script.js", "scenes.js", "bn.json"):
         shutil.copy(HOME / name, OUT / "home" / name)
-    for name in ("credentials.pdf", "alimul-avro.vcf", "manifest.webmanifest"):
+    for name in ("manifest.webmanifest",):
         shutil.copy(HOME / name, OUT / name)
     keep = ["/", "/projects/", "/cv/", "/manifest.webmanifest", "/home/icon.svg", "/home/index.json", "/home/bn.json"] + [f"/home/{f}?{VERSION}" for f in ("style.css", "script.js", "scenes.js")]
     keep += sorted("/home/" + f.relative_to(HOME).as_posix() for f in [*(HOME / "fonts").glob("poppins*.woff2"), *(HOME / "img").glob("*-s.webp")])
@@ -351,5 +363,5 @@ for s in CFG["sites"]:
     build_site(s)
 rows = "".join(f"<url><loc>{esc(u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n", encoding="utf-8")
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /credentials.pdf\n\nSitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n", encoding="utf-8")
 print(f"Built {len(urls)} pages")
