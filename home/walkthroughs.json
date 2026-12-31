@@ -829,17 +829,7 @@
      1.0
     ],
     "title": "Everything you copied",
-    "text": "Text, formatted text, pictures and files, newest first, with the device each one came from."
-   },
-   {
-    "image": "copyleaf-1",
-    "focus": [
-     100,
-     20,
-     1.9
-    ],
-    "title": "Act on a clip",
-    "text": "Paste, pin, edit, rename or move it, all from the panel beside the list."
+    "text": "Text, formatted text, pictures and files, newest first, with the device each one came from. Pin what you need often."
    },
    {
     "image": "copyleaf-2",
@@ -854,12 +844,12 @@
    {
     "image": "copyleaf-3",
     "focus": [
-     50,
-     38,
-     1.6
+     15,
+     20,
+     1.5
     ],
-    "title": "Change text in one step",
-    "text": "Switch the case, sort lines, clean up spaces, encode, add up numbers and more."
+    "title": "Find any clip",
+    "text": "Search everything as you type, or only what came from a PC or a phone."
    },
    {
     "image": "copyleaf-4",
@@ -868,39 +858,189 @@
      50,
      1.0
     ],
-    "title": "On your phone too",
-    "text": "Tap Save to keep what you copied, share text to Copyleaf, or get the clips from your PC as soon as you copy them."
+    "title": "Folders and lists",
+    "text": "Keep saved replies in folders, and put clips in a list to paste them one after another. A folder can have a password."
    },
    {
     "image": "copyleaf-5",
     "focus": [
      50,
-     50,
-     1.0
+     45,
+     1.5
     ],
-    "title": "Devices find each other",
-    "text": "Open Copyleaf on the same Wi-Fi, check that both show the same number, and allow it. They stay connected until you disconnect."
+    "title": "Change text in one step",
+    "text": "Switch the case, clean up, sort lines, convert, add up numbers, translate, read aloud and more."
    },
    {
     "image": "copyleaf-6",
     "focus": [
      0,
-     45,
+     60,
      1.7
     ],
-    "title": "Capture the screen",
-    "text": "Take a screenshot, record a video, or copy the text from an area, the active window or the full screen."
+    "title": "One menu to capture",
+    "text": "Screenshots, video and text from the screen, each with a shortcut you can change."
+   },
+   {
+    "image": "copyleaf-7",
+    "focus": [
+     20,
+     30,
+     1.4
+    ],
+    "title": "Screenshots",
+    "text": "Mark an area, press Alt + S for the active window, or take the full screen. Copy it, save it, or draw on it."
+   },
+   {
+    "image": "copyleaf-8",
+    "focus": [
+     50,
+     60,
+     1.0
+    ],
+    "title": "Screen recorder",
+    "text": "Record an area, a window or the full screen to a video. Pause and stop from a small bar that isn't in the video."
+   },
+   {
+    "image": "copyleaf-9",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Copy text you can't select",
+    "text": "Press Alt + Shift + T and drag over text in a picture, a video or a window. It works offline, without limits."
+   },
+   {
+    "image": "copyleaf-10",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Mark up a picture",
+    "text": "Crop, draw, add arrows, boxes and text, or hide a part."
+   },
+   {
+    "image": "copyleaf-11",
+    "focus": [
+     100,
+     20,
+     1.9
+    ],
+    "title": "Save any clip as a file",
+    "text": "A picture becomes PNG or JPG, text becomes TXT or HTML, and recordings go where you want them."
+   },
+   {
+    "image": "copyleaf-12",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "In step over your Wi-Fi",
+    "text": "Copy on one device and paste on another, encrypted and without a cloud. Any number of PCs and phones stay connected."
+   },
+   {
+    "image": "copyleaf-13",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Connect once",
+    "text": "Devices find each other. Allow it if both show the same number, or scan a QR code."
+   },
+   {
+    "image": "copyleaf-14",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "On your phone too",
+    "text": "Tap Save to keep what you copied, or share text and pictures to Copyleaf from another app."
+   },
+   {
+    "image": "copyleaf-15",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "More on the phone",
+    "text": "See a nearby PC, take the text out of a picture, and choose what Copyleaf saves for you."
+   },
+   {
+    "image": "copyleaf-16",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Set it up once",
+    "text": "Choose your shortcuts, folders and what happens to a screenshot. Every setting has a tip in plain words."
+   },
+   {
+    "image": "copyleaf-17",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "See what was copied",
+    "text": "A small bubble shows each copy and goes away by itself. You can turn it off."
+   },
+   {
+    "image": "copyleaf-18",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "A sound when it saves",
+    "text": "Pick one of five short sounds, use your own file, or turn it off."
+   },
+   {
+    "image": "copyleaf-19",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Always up to date",
+    "text": "New versions install by themselves, and only when they are signed by this project."
+   },
+   {
+    "image": "copyleaf-20",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Light and dark",
+    "text": "Copyleaf follows your system, or stays the way you like it."
    }
   ],
   "features": [
-   "For writers and students: keep quotes, notes and sources, and paste them in order",
-   "For developers: keep snippets, encode Base64 and links, and paste as plain text",
-   "For support and office work: saved replies in folders, ready in the paste menu",
-   "For anyone with several devices: real-time sync over your own network, with no cloud",
-   "Screenshots and screen recordings of an area, a window or the full screen on Windows",
-   "Copy text from anywhere on the Windows screen, offline and without limits",
-   "Set it up once: shortcuts, folders and bubbles, each with a short tip",
-   "Updates by itself, with no account and no tracking"
+   "Clipboard history for text, formatted text, pictures and files",
+   "Paste menu over the app you're using, with Ctrl + Shift + V",
+   "Search as you type, pinned clips, folders, ordered lists and folder passwords",
+   "Text actions: change case, clean up, sort, convert, calculate, count and more",
+   "Translate, search the web and read aloud from any text clip",
+   "Text editor, and a picture editor with crop, pen, arrows, boxes and text",
+   "Screenshots of an area, the active window or the full screen on Windows",
+   "Screen recorder to MP4 for an area, a window or the full screen on Windows",
+   "Text extractor for anything on the Windows screen, offline and without limits",
+   "Text from pictures on Android, read on the phone",
+   "Save as a file: pictures, text, recordings and copied files",
+   "Real-time sync between any number of PCs and phones on your own network",
+   "Encrypted cloud sync through WebDAV storage or a folder, if you want it",
+   "Bubbles and copy sounds, each with its own switch",
+   "Shortcuts and folders set once, with a plain tip beside every setting",
+   "Clips encrypted on the device, with no account and no tracking",
+   "Light and dark themes, and updates by itself",
+   "Good for writers, students, developers, support teams and anyone with several devices"
   ],
   "flow": [
    "You copy",
@@ -911,12 +1051,12 @@
   ],
   "facts": [
    [
-    "2",
-    "platforms"
-   ],
-   [
     "0",
     "cloud needed"
+   ],
+   [
+    "2",
+    "platforms"
    ],
    [
     "0",
@@ -941,7 +1081,7 @@
    "On Android 7 or later, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "On a phone you tap Save, because Android doesn't let apps read the clipboard in the background. Screen recordings have no sound. The text extractor reads the languages that Windows has text recognition for. Version 0.1.0 can't update itself, so install 0.2.0 by hand once. Cloud sync was tested with a temporary WebDAV server, not yet with Koofr or Nextcloud. The Windows build is not code-signed yet."
+  "limits": "On a phone you tap Save, because Android doesn't let apps read the clipboard in the background. Settings has two new choices that save screenshots and copies for you. They are off at first and, like automatic updates on Android, not yet tested on a real phone. Screen recordings have no sound. The text extractor reads the languages that Windows has text recognition for. Version 0.1.0 can't update itself, so install 0.2.0 by hand once. Cloud sync was tested with a temporary WebDAV server, not yet with Koofr or Nextcloud. The Windows build is not code-signed yet."
  },
  "byteon": {
   "name": "ByteOn",
