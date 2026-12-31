@@ -192,7 +192,7 @@
     "name": "Copyleaf",
     "category": "app",
     "image": "copyleaf",
-    "description": "A clipboard manager for Windows and Android that keeps what you copy, with a paste menu, search and encrypted sync.",
+    "description": "A clipboard manager for Windows and Android that keeps what you copy, with a paste menu, screen capture and real-time sync over your own Wi-Fi.",
     "tags": [
       "Flutter",
       "Windows",
