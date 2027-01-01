@@ -180,7 +180,8 @@
    "Customer and supplier statements",
    "Cash, bank and mobile banking accounts",
    "Nine reports exported to PDF, CSV or XLSX",
-   "Backups with checksums and a safe restore"
+   "Backups with checksums and a safe restore",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Purchase",
@@ -191,7 +192,7 @@
   ],
   "facts": [
    [
-    "47 / 47",
+    "57 / 57",
     "tests passing"
    ],
    [
@@ -213,12 +214,13 @@
    "SQLite"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
-   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip to a folder you like, for example on your D drive.",
    "Run arvion.exe. No installer or administrator rights are needed.",
+   "On Android, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "Versions before 1.1.0 need one last update by hand. The Windows build is not code-signed yet."
  },
  "edora": {
   "name": "EDORA",
@@ -296,7 +298,8 @@
    "Fees, discounts, partial payments and receipts",
    "Payroll with payslips",
    "Timetables that check for clashes",
-   "Role-based permissions and an audit log"
+   "Role-based permissions and an audit log",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Admission",
@@ -307,7 +310,7 @@
   ],
   "facts": [
    [
-    "60 / 60",
+    "71 / 71",
     "tests passing"
    ],
    [
@@ -329,12 +332,13 @@
    "SQLite"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
-   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip to a folder you like, for example on your D drive.",
    "Run edora.exe. No installer or administrator rights are needed.",
+   "On Android, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "Versions before 1.1.0 need one last update by hand. The Windows build is not code-signed yet."
  },
  "farmfelo": {
   "name": "FarmFelo",
@@ -442,7 +446,8 @@
    "Medicine withdrawal alerts",
    "bKash, Nagad, Rocket, bank and cash payments",
    "Encrypted backups that move between Windows and Android",
-   "Seven roles for the people on the farm"
+   "Seven roles for the people on the farm",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Animal or batch",
@@ -453,7 +458,7 @@
   ],
   "facts": [
    [
-    "16 / 16",
+    "27 / 27",
     "tests passing"
    ],
    [
@@ -476,12 +481,13 @@
    "Argon2id"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
-   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip to a folder you like, for example on your D drive.",
    "Run farmfelo.exe. No installer or administrator rights are needed.",
+   "On Android, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "Versions before 1.1.0 need one last update by hand. The Windows build is not code-signed yet."
  },
  "passnest": {
   "name": "PASSNEST",
@@ -549,7 +555,8 @@
    "Imports from Chrome, Edge, Firefox, Brave, Opera or CSV",
    "Browser extension that fills in logins",
    "Auto-lock and clipboard protection",
-   "Encrypted backups between Windows and Android"
+   "Encrypted backups between Windows and Android",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Master passphrase",
@@ -582,13 +589,14 @@
    "AES-256-GCM"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
-   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip to a folder you like, for example on your D drive.",
    "Run passnest.exe. No installer or administrator rights are needed.",
+   "On Android, open the APK and allow the install if Android asks.",
    "Write your master passphrase down somewhere safe. There is no way to reset it.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The browser extension is checked in Edge and Brave; Chrome and Firefox are not tested yet. The security review is my own, not an independent audit. The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "The browser extension is checked in Edge and Brave; Chrome and Firefox are not tested yet. The security review is my own, not an independent audit. Versions before 1.1.0 need one last update by hand. The Windows build is not code-signed yet."
  },
  "spendly": {
   "name": "Spendly",
@@ -656,7 +664,8 @@
    "Taka first, plus four other currencies",
    "PDF reports for any period",
    "Import and export with CSV and XLSX",
-   "Optional encrypted backups"
+   "Optional encrypted backups",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Add income or expense",
@@ -666,8 +675,8 @@
   ],
   "facts": [
    [
-    "100%",
-    "offline"
+    "0",
+    "data sent"
    ],
    [
     "5",
@@ -688,12 +697,13 @@
    "SQLite"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
-   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip to a folder you like, for example on your D drive.",
    "Run spendly.exe. No installer or administrator rights are needed.",
+   "On Android 15 or later, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "Made for Windows 11. The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "Made for Windows 11 and Android 15 or later. Versions before 1.1.0 need one last update by hand. The Windows build is not code-signed yet."
  },
  "readora": {
   "name": "Readora",
@@ -771,7 +781,8 @@
    "Saves back to the PDF with a backup",
    "A built-in file explorer",
    "Remembers your place in every document",
-   "Checksums with every release"
+   "Checksums with every release",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Open a PDF",
@@ -1169,7 +1180,7 @@
    "Disk analyser",
    "Power meter and benchmark recorder",
    "Alerts, hotkeys and seven profiles",
-   "Built-in updates"
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Windows sensors",
@@ -1179,7 +1190,7 @@
   ],
   "facts": [
    [
-    "118",
+    "119",
     "automated checks"
    ],
    [
@@ -1478,7 +1489,8 @@
    "Deadzones, curves and sensitivity for each stick",
    "Turns game bass into rumble",
    "Switches profile when a game opens",
-   "Guided driver setup"
+   "Guided driver setup",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Your gamepad",
@@ -1516,7 +1528,7 @@
    "Let it install ViGEmBus and HidHide. Windows will ask for permission.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The screenshot shows an in-app version label of v5.0. The current release is v1.0.1."
+  "limits": "The screenshot shows an in-app version label of v5.0. The current release is v1.1.0."
  },
  "winrust-ftp": {
   "name": "WinRust-FTP",
