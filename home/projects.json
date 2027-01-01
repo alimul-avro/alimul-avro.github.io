@@ -138,7 +138,7 @@
     "name": "Spendly",
     "category": "app",
     "image": "spendly",
-    "description": "Personal finance with accounts, budgets, savings goals and PDF reports. Taka first, and fully offline.",
+    "description": "Personal finance with accounts, budgets, savings goals and PDF reports. Taka first, and works offline.",
     "tags": [
       "Flutter",
       "Dart",
