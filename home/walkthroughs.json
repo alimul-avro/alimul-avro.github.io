@@ -869,7 +869,7 @@
      1.5
     ],
     "title": "Change text in one step",
-    "text": "Switch the case, clean up, sort lines, convert, add up numbers, translate, read aloud and more."
+    "text": "Switch the case, clean up, sort lines, convert, add up numbers, read aloud and more."
    },
    {
     "image": "copyleaf-6",
@@ -879,7 +879,7 @@
      1.7
     ],
     "title": "One menu to capture",
-    "text": "Screenshots, video and text from the screen, each with a shortcut you can change."
+    "text": "Screenshots, video, text and translation from the screen, each with a shortcut you can change."
    },
    {
     "image": "copyleaf-7",
@@ -910,6 +910,26 @@
     ],
     "title": "Copy text you can't select",
     "text": "Press Alt + Shift + T and drag over text in a picture, a video or a window. It works offline, without limits."
+   },
+   {
+    "image": "copyleaf-21",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Translate what is on your screen",
+    "text": "Press Alt + Shift + L and drag over text in a video, a game or a picture. The translation appears in its place and follows when the text changes."
+   },
+   {
+    "image": "copyleaf-22",
+    "focus": [
+     50,
+     50,
+     1.0
+    ],
+    "title": "Translate from anywhere",
+    "text": "Select text in any app and press Alt + Shift + D. With nothing selected, it translates what you copied last, also a screenshot."
    },
    {
     "image": "copyleaf-10",
@@ -1027,11 +1047,13 @@
    "Paste menu over the app you're using, with Ctrl + Shift + V",
    "Search as you type, pinned clips, folders, ordered lists and folder passwords",
    "Text actions: change case, clean up, sort, convert, calculate, count and more",
-   "Translate, search the web and read aloud from any text clip",
+   "Search the web and read aloud from any text clip",
    "Text editor, and a picture editor with crop, pen, arrows, boxes and text",
    "Screenshots of an area, the active window or the full screen on Windows",
    "Screen recorder to MP4 for an area, a window or the full screen on Windows",
    "Text extractor for anything on the Windows screen, offline and without limits",
+   "Live translation over any part of the Windows screen, in 58 languages",
+   "Translation of selected text, clips and screenshots on Windows, offline after the first download",
    "Text from pictures on Android, read on the phone",
    "Save as a file: pictures, text, recordings and copied files",
    "Real-time sync between any number of PCs and phones on your own network",
@@ -1081,7 +1103,7 @@
    "On Android 7 or later, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "On a phone you tap Save, because Android doesn't let apps read the clipboard in the background. Settings has two new choices that save screenshots and copies for you. They are off at first and, like automatic updates on Android, not yet tested on a real phone. Screen recordings have no sound. The text extractor reads the languages that Windows has text recognition for. Version 0.1.0 can't update itself, so install 0.2.0 by hand once. Cloud sync was tested with a temporary WebDAV server, not yet with Koofr or Nextcloud. The Windows build is not code-signed yet."
+  "limits": "On a phone you tap Save, because Android doesn't let apps read the clipboard in the background. Settings has two new choices that save screenshots and copies for you. They are off at first and, like automatic updates on Android, not yet tested on a real phone. Screen recordings have no sound. Translation is in the Windows app only, and a computer's translation can be wrong, so check what matters. The text extractor comes with Bangla and English, and you can add other languages in Settings. Version 0.1.0 can't update itself, so install the newest version by hand once. Cloud sync was tested with a temporary WebDAV server, not yet with Koofr or Nextcloud. The Windows build is not code-signed yet."
  },
  "byteon": {
   "name": "ByteOn",
