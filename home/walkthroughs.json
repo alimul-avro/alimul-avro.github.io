@@ -497,9 +497,9 @@
   "tagline": "Your passwords stay on your device. Nowhere else.",
   "kind": "Design preview",
   "app": "SecurityApplication",
-  "os": "Windows",
+  "os": "Windows, Android",
   "problem": "Most password managers want an account, a subscription and a copy of your vault on their servers.",
-  "answer": "PASSNEST is one encrypted vault on your own device, with no account, no cloud and no tracking.",
+  "answer": "PASSNEST keeps your passwords in encrypted files on your own devices and syncs them directly over your own network.",
   "steps": [
    {
     "image": "passnest-1",
@@ -553,12 +553,15 @@
    }
   ],
   "features": [
-   "Argon2id key derivation and AES-256-GCM encryption",
-   "Six kinds of records",
-   "Imports from Chrome, Edge, Firefox, Brave, Opera or CSV",
-   "Browser extension that fills in logins",
-   "Auto-lock and clipboard protection",
-   "Encrypted backups between Windows and Android"
+   "Opens and saves KeePass .kdbx databases, and has its own .passnest file",
+   "Imports CSV, KeePass XML, Bitwarden, 1Password, Proton Pass and Enpass",
+   "Items grouped by website, filtered by group and searched inside it",
+   "Encrypted sync between PC and phone, without a cloud",
+   "Unlock the PC with your phone",
+   "One-time codes and passkeys",
+   "Browser extension and Android Autofill with search",
+   "Password health, and longer waits after wrong passphrases",
+   "Signed updates that you control"
   ],
   "flow": [
    "Master passphrase",
@@ -568,12 +571,12 @@
   ],
   "facts": [
    [
-    "175",
+    "262",
     "tests passing"
    ],
    [
-    "11",
-    "import formats"
+    "2",
+    "database formats"
    ],
    [
     "0",
@@ -587,17 +590,19 @@
   "stack": [
    "Flutter",
    "Dart",
-   "Argon2id",
-   "AES-256-GCM"
+   "Argon2",
+   "AES-256",
+   "KDBX"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
    "Extract the whole zip to a folder you like, for example on your D drive.",
    "Run passnest.exe. No installer or administrator rights are needed.",
+   "On Android, open the APK and allow the install if Android asks.",
    "Write your master passphrase down somewhere safe. There is no way to reset it.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The browser extension is checked in Edge and Brave; Chrome and Firefox are not tested yet. The security review is my own, not an independent audit. The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "The extension is checked in Edge, not in Firefox. Sync was tried on a real phone; phone unlock, Android passkeys and Autofill were not checked there by me. The pictures are design previews. The security review is my own, not an independent audit."
  },
  "spendly": {
   "name": "Spendly",
