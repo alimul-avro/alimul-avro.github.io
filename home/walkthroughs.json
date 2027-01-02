@@ -347,7 +347,7 @@
   "tagline": "Care for every animal. Clear accounts for the whole farm.",
   "kind": "Design preview",
   "app": "BusinessApplication",
-  "os": "Windows",
+  "os": "Windows, Android",
   "problem": "Farm records are spread across paper, memory and phone photos, and most software is only in English.",
   "answer": "FarmFelo is Bangla-first. It keeps animals, poultry batches, medicine, sales and the cashbook together, encrypted on your device.",
   "steps": [
@@ -448,7 +448,9 @@
    "Medicine withdrawal alerts",
    "bKash, Nagad, Rocket, bank and cash payments",
    "Encrypted backups that move between Windows and Android",
-   "Seven roles for the people on the farm"
+   "Seven roles for the people on the farm",
+   "Encrypted sync between your own PCs and phones over your Wi-Fi, if you turn it on",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Animal or batch",
@@ -459,7 +461,7 @@
   ],
   "facts": [
    [
-    "16 / 16",
+    "34 / 34",
     "tests passing"
    ],
    [
@@ -482,12 +484,13 @@
    "Argon2id"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
-   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip to a folder you like, for example on your D drive.",
    "Run farmfelo.exe. No installer or administrator rights are needed.",
+   "On Android, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "Versions before 1.2.0 need one last update by hand. The Windows build is not code-signed yet."
  },
  "passnest": {
   "name": "PASSNEST",
@@ -1443,7 +1446,7 @@
    "Disk analyser",
    "Power meter and benchmark recorder",
    "Alerts, hotkeys and seven profiles",
-   "Built-in updates"
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Windows sensors",
@@ -1453,7 +1456,7 @@
   ],
   "facts": [
    [
-    "118",
+    "119",
     "automated checks"
    ],
    [
