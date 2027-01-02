@@ -92,7 +92,7 @@ def contrast():
         for back in ("btn1", "btn2", "bar1", "bar2"):
             ratio = 1.05 / (brightness(v[back]) + .05); lowest = min(lowest, ratio)
             if ratio < 4.5: fail(f"{name} {mode}: white on {back} is hard to read ({ratio:.1f})")
-    if count != 12: fail(f"expected 12 colour sets, found {count}")
+    if count != 24: fail(f"expected 24 colour sets, found {count}")
     return lowest
 
 
