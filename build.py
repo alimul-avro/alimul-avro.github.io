@@ -311,7 +311,7 @@ def preview(item):
     pc = f'<img src="{esc(asset(item, item["pc"]))}" width="1100" height="688" alt="{name} on a PC" loading="lazy">' if item.get("pc") else f'<code>{esc(item.get("code", ""))}</code>'
     phone = f'<span class="phone"><img src="{esc(asset(item, item["phone"]))}" width="400" height="866" alt="{name} on a phone" loading="lazy"></span>' if item.get("phone") else ""
     return (f'<a class="shot brand{"" if phone else " wide"}" style="--one:{one};--two:{two}" href="/projects/{item["tour"]}/" tabindex="-1" aria-hidden="true">'
-            f'<span class="who">{logo(item) or icon(item.get("icon") or "github")}<b data-keep>{name}</b><small>{esc(item.get("tagline", ""))}</small></span><span class="on">{icons}</span>'
+            f'<span class="who">{logo(item) or icon(item.get("icon") or "github")}<b data-keep>{name}</b><small>{esc(item.get("tagline", ""))}</small></span><span class="runs">{icons}</span>'
             f'<span class="pc"><i></i>{pc}</span>{phone}</a>')
 
 
