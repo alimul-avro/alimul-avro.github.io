@@ -285,6 +285,16 @@ def asset(item, path):
     return path if path.startswith(("/", "https://")) else f"https://raw.githubusercontent.com/{CFG['owner']}/{item['repo']}/HEAD/{path}"
 
 
+HEADS = {}
+
+
+def head(repo):
+    """The newest commit, because files read by branch name can be five minutes old."""
+    if repo not in HEADS:
+        HEADS[repo] = (ask(f"repos/{CFG['owner']}/{repo}/commits/HEAD") or {}).get("sha", "HEAD")
+    return HEADS[repo]
+
+
 def own(repo, name):
     """A file from the project's .github/website folder, where it describes itself. None when it has none.
     PROJECTS can name a folder with copies of the projects, to try a change before it is on GitHub."""
@@ -294,7 +304,7 @@ def own(repo, name):
         return json.loads(file.read_text(encoding="utf-8")) if file.exists() else None
     for left in (2, 1, 0):
         try:
-            with urllib.request.urlopen(f"https://raw.githubusercontent.com/{CFG['owner']}/{repo}/HEAD/.github/website/{name}", timeout=20) as answer:
+            with urllib.request.urlopen(f"https://raw.githubusercontent.com/{CFG['owner']}/{repo}/{head(repo)}/.github/website/{name}", timeout=20) as answer:
                 return json.load(answer)
         except urllib.error.HTTPError as error:
             if error.code == 404:

@@ -1,5 +1,6 @@
 # Builds the website from the project repositories in sites.json and publishes it.
-# Every 15 minutes it looks for new releases, projects and code, and publishes only if something changed.
+# A project that changes asks for this by making and deleting a "rebuild-" tag here (rebuild.yml in alimul-avro/alimul-avro).
+# On a timer it also looks for new releases, projects and code, and publishes only if something changed.
 # To publish at once, open Actions and choose "Run workflow".
 name: Publish website
 
@@ -7,6 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  delete:
   schedule:
     - cron: "8,23,38,53 * * * *"
 
@@ -20,6 +22,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name != 'delete' || startsWith(github.event.ref, 'rebuild-')
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.look.outputs.changed }}
@@ -60,3 +63,11 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  profile:
+    needs: publish
+    uses: alimul-avro/alimul-avro/.github/workflows/rebuild.yml@main
+    with:
+      repo: alimul-avro
+    secrets:
+      KEY: ${{ secrets.REBUILD_KEY }}
