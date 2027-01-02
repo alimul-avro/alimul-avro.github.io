@@ -114,16 +114,12 @@
     "name": "PASSNEST",
     "category": "app",
     "image": "passnest",
-<<<<<<< Updated upstream
     "logo": "docs/branding/passnest-logo.png",
-    "description": "A password vault that stays on your own device, with no account and no cloud. A browser extension fills in logins.",
-=======
     "description": "A password manager for Windows and Android that opens KeePass databases and syncs between your own devices. No account, no cloud.",
->>>>>>> Stashed changes
     "tags": [
-     "Flutter",
-     "KDBX",
-     "AES-256"
+      "Flutter",
+      "KDBX",
+      "AES-256"
     ],
     "links": [
       [
