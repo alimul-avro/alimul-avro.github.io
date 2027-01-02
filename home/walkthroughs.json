@@ -13,7 +13,7 @@
     "focus": [
      50,
      34,
-     1.0
+     1
     ],
     "title": "Start in plain English",
     "text": "The home page explains what the site does and lets you start without an account."
@@ -33,7 +33,7 @@
     "focus": [
      0,
      55,
-     2.0
+     2
     ],
     "title": "Narrow it down",
     "text": "Choose the printer type, your goal, where it will sit and how comfortable you are with setup."
@@ -118,7 +118,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "The day at a glance",
     "text": "The dashboard answers the first questions: sales, purchases, profit and dues."
@@ -138,7 +138,7 @@
     "focus": [
      100,
      42,
-     2.0
+     2
     ],
     "title": "Know before you run out",
     "text": "Low-stock alerts list what to reorder, and flag anything already out of stock."
@@ -234,7 +234,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "The school today",
     "text": "Students, attendance, collections and dues are on the first screen."
@@ -254,7 +254,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Every student, one list",
     "text": "Search by name, ID or admission number, and filter by class, section and status."
@@ -350,7 +350,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "The farm at a glance",
     "text": "Animals, birds, alerts, income and today’s tasks on one screen."
@@ -400,7 +400,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "A real vet desk",
     "text": "Clinical notes follow the standard S-O-A-P steps. The app never makes a diagnosis itself."
@@ -430,7 +430,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Easy on the eyes at night",
     "text": "The same dashboard in the dark theme."
@@ -497,7 +497,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Your vault at a glance",
     "text": "Passwords, notes, IDs, recovery codes, Wi-Fi and licences, all in one place."
@@ -507,7 +507,7 @@
     "focus": [
      100,
      28,
-     2.0
+     2
     ],
     "title": "Vault health",
     "text": "A score points out weak, reused and old passwords."
@@ -527,7 +527,7 @@
     "focus": [
      100,
      34,
-     2.0
+     2
     ],
     "title": "You set the rules",
     "text": "Choose the length and characters, and leave out ones that are easy to confuse."
@@ -604,7 +604,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Your money today",
     "text": "Balance, income, spending and savings on one screen."
@@ -624,7 +624,7 @@
     "focus": [
      100,
      62,
-     2.0
+     2
     ],
     "title": "Budgets and goals",
     "text": "Each bar shows how close you are to a limit or a goal."
@@ -698,7 +698,7 @@
  "readora": {
   "name": "Readora",
   "tagline": "A PDF and book reader that gets out of your way.",
-  "kind": "Design preview",
+  "kind": "App screens with sample documents",
   "app": "UtilitiesApplication",
   "os": "Windows, Android",
   "problem": "PDF readers are often heavy, full of prompts to pay, and slow with long documents.",
@@ -709,78 +709,311 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
-    "title": "Just the page",
-    "text": "The toolbar and bookmarks float over the page and stay out of the way."
+    "title": "Just your page",
+    "text": "Tabs at the bottom, tools at the top, and your PDF between them. Even a 1 GB PDF shows its first page in about half a second on a PC."
    },
    {
     "image": "readora-1",
     "focus": [
-     20,
-     46,
-     2.0
-    ],
-    "title": "Bookmarks you can organise",
-    "text": "Drag, nest and rename them. They save by themselves inside the PDF, so other readers show them too."
-   },
-   {
-    "image": "readora-2",
-    "focus": [
-     38,
-     10,
-     1.9
-    ],
-    "title": "Mark up as you read",
-    "text": "Highlight, underline, add notes, and draw shapes or freehand, all saved as standard PDF notes."
-   },
-   {
-    "image": "readora-2",
-    "focus": [
-     100,
      0,
-     2.0
+     35,
+     2
     ],
-    "title": "Find anything",
-    "text": "Search lists every match with the words around it, also in very large files."
+    "title": "Bookmarks inside the PDF",
+    "text": "Add, nest, drag, rename, color and sort them. They save by themselves into the same file, so other readers show them too."
+   },
+   {
+    "image": "readora-2",
+    "focus": [
+     62,
+     0,
+     1.7
+    ],
+    "title": "Draw on the page",
+    "text": "Pen, shapes and lines with your own colors and widths, an eraser, and undo. The drawings can go into the PDF itself."
    },
    {
     "image": "readora-3",
     "focus": [
      50,
      50,
-     1.0
+     1.5
     ],
-    "title": "From tools to calm",
-    "text": "The toolbar folds into small bubbles, then disappears for clean reading."
+    "title": "Highlights and notes in one list",
+    "text": "Mark text in six colors, underline it or leave a note. Search the list, sort it, or export it as text."
    },
    {
     "image": "readora-4",
     "focus": [
      50,
-     50,
-     1.0
+     0,
+     1.5
     ],
-    "title": "On your phone too",
-    "text": "Light and dark modes on Android, with the same bookmarks panel."
+    "title": "Find anything",
+    "text": "Results show while it searches, with marks beside the page. Choose whole words, or let accents not matter."
+   },
+   {
+    "image": "readora-5",
+    "focus": [
+     50,
+     50,
+     1.5
+    ],
+    "title": "Search all your PDFs at once",
+    "text": "One search goes through every PDF in your library and opens the right page."
+   },
+   {
+    "image": "readora-6",
+    "focus": [
+     50,
+     50,
+     1.5
+    ],
+    "title": "18 reading modes",
+    "text": "Sepia, cream paper, e-ink, midnight and more, each shown on your own page first. Make your own from two colors."
+   },
+   {
+    "image": "readora-1",
+    "focus": [
+     75,
+     0,
+     2.4
+    ],
+    "title": "Brightness in the toolbar",
+    "text": "Make the screen itself brighter or darker while you read, with the buttons, the keys or a slide along the edge."
+   },
+   {
+    "image": "readora-8",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "Calm at night",
+    "text": "Dark pages come on by the clock, with the app theme or in a dark room. Pictures can keep their colors."
+   },
+   {
+    "image": "readora-9",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "Ten color themes",
+    "text": "Each one works in light and dark, with true black for OLED screens and a strong contrast option."
+   },
+   {
+    "image": "readora-10",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "Two pages side by side",
+    "text": "Or one page at a time, from side to side, turning like paper, or one column after the other."
+   },
+   {
+    "image": "readora-11",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "Text only",
+    "text": "Long lines and small print become text that fits your screen, in the font, size and spacing you like."
+   },
+   {
+    "image": "readora-12",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "One paragraph at a time",
+    "text": "Nothing else on the screen. It can also show one word after the other, at your speed."
+   },
+   {
+    "image": "readora-13",
+    "focus": [
+     50,
+     80,
+     1.6
+    ],
+    "title": "Hands-free reading",
+    "text": "Let the page scroll by itself at your speed, or listen while Readora reads aloud with the voice of your device."
+   },
+   {
+    "image": "readora-14",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "Skim a whole book",
+    "text": "Slide through the pages quickly, then start reading where something catches your eye."
+   },
+   {
+    "image": "readora-15",
+    "focus": [
+     50,
+     50,
+     1.25
+    ],
+    "title": "Put pages in order",
+    "text": "Turn, move and delete pages in the same PDF. Merge, split or shrink into a new one, and fill in forms."
+   },
+   {
+    "image": "readora-16",
+    "focus": [
+     50,
+     50,
+     1.5
+    ],
+    "title": "Lock a PDF with a password",
+    "text": "Strong AES-256 encryption that works in every reader. Readora itself can also open only with a PIN, a fingerprint or a face."
+   },
+   {
+    "image": "readora-17",
+    "focus": [
+     50,
+     50,
+     1.5
+    ],
+    "title": "Every tool by its name",
+    "text": "Press Ctrl + K and type what you want to do. No menus to remember."
+   },
+   {
+    "image": "readora-18",
+    "focus": [
+     50,
+     50,
+     1.5
+    ],
+    "title": "Your own shortcuts",
+    "text": "Every important function has a keyboard shortcut or can get one, and you can change them all."
+   },
+   {
+    "image": "readora-19",
+    "focus": [
+     50,
+     50,
+     1.5
+    ],
+    "title": "Your own toolbar",
+    "text": "One set of buttons for reading and one for study, in the order you drag them into."
+   },
+   {
+    "image": "readora-7",
+    "focus": [
+     50,
+     50,
+     1.5
+    ],
+    "title": "Made comfortable for you",
+    "text": "Gestures, a layout for the left hand, help with colors, reminders to look away, and profiles that keep a whole look under a name."
+   },
+   {
+    "image": "readora-21",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "More than PDFs",
+    "text": "EPUB, MOBI, FB2, comics, Word, text and web files open in a clean reading view with contents, bookmarks and highlights."
+   },
+   {
+    "image": "readora-22",
+    "focus": [
+     30,
+     25,
+     1.3
+    ],
+    "title": "A library with covers",
+    "text": "See how far you are in each book. Sort, select several, and go on where you stopped."
+   },
+   {
+    "image": "readora-23",
+    "focus": [
+     30,
+     25,
+     1.3
+    ],
+    "title": "In English and Bangla",
+    "text": "Change the language of the app in Settings at any time."
+   },
+   {
+    "image": "readora-20",
+    "focus": [
+     50,
+     50,
+     1.5
+    ],
+    "title": "Online only if you say so",
+    "text": "Readora makes no connection until you allow it. Then it only asks GitHub for signed updates, and never sends your data."
+   },
+   {
+    "image": "readora-24",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "The same on your phone",
+    "text": "Bookmarks, highlights, notes and every reading mode are on Android too."
+   },
+   {
+    "image": "readora-25",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "Made for small screens",
+    "text": "Text only, dark pages and your library, in one app without ads or an account."
    }
   ],
   "features": [
    "Opens PDFs over 1 GB, with the first page in about half a second on a PC",
    "Saves bookmarks, highlights and notes into the same PDF by itself",
-   "Reads EPUB, MOBI, FB2, comics, Word, text and web files too",
-   "Screen brightness in the toolbar, and reading modes you can make yourself",
-   "Profiles that keep a whole look, and modes that change at night",
-   "Two pages, side to side, column by column, text only or one paragraph at a time",
-   "A scrollbar that hides by itself, auto-scroll and reading aloud",
-   "Turn, delete, reorder, merge, split and shrink pages, and fill in forms",
-   "Passwords for PDFs, and an app lock with PIN, fingerprint or face",
-   "Every shortcut and toolbar button can be changed, and Ctrl+K finds any tool",
-   "Ten colour themes, true black and strong contrast",
+   "Checks every save, and puts the PDF back as it was if anything is wrong",
+   "Bookmarks made from headings or from a printed contents page",
+   "Bookmarks as a text file, in and out, and a check for double or broken ones",
+   "Highlights in six colors, underlines, notes, a pen and shapes",
+   "Forms that you can fill in and save in the PDF",
+   "Search inside one PDF or all of them",
+   "18 reading modes, and your own from two colors",
+   "Brightness for the day, the night and each PDF",
+   "Modes that change at night, in the dark, or for folders, scans and comics",
+   "Paper grain, page edges, shadows and backgrounds",
+   "Two pages, side to side, paper turning and column by column",
+   "Text only, one paragraph or one word at a time",
+   "Auto-scroll, reading aloud and quiet background sounds",
+   "Time left in the chapter, and your place kept in every document",
+   "A scrollbar that hides by itself, page thumbnails and skimming",
+   "Cropping of white margins, rotation, and a lock for zoom",
+   "Turn, delete, reorder, merge, split and shrink pages",
+   "Printing, and repair of a copy of a damaged PDF",
+   "Passwords for PDFs with AES-256",
+   "App lock with a PIN, and with fingerprint or face on Android",
+   "Hidden from screenshots if you want",
+   "Every shortcut and toolbar button can be changed",
+   "Ctrl + K finds every tool by its name",
+   "Gestures, left-handed and one-handed use, and a lock against touches",
+   "Help with colors, thicker letters and reminders to rest your eyes",
+   "Profiles that keep a whole look and start at a time of day",
+   "Ten color themes, true black and strong contrast",
    "A light mode for little memory and a heavy mode for more speed",
+   "EPUB, MOBI, AZW3, FB2, comics, Word, OpenDocument, text, Markdown and web files",
+   "A library with covers, sorting, folders and progress",
    "Tabs on Windows and Android, and separate windows on Windows",
-   "A library with covers, folders and search inside all PDFs",
+   "A built-in file explorer",
+   "Backup of settings, shortcuts, library and reading places",
+   "Changes that were not saved come back after a crash",
    "English and Bangla",
+   "No account, no ads and no cloud",
    "No connection until you allow it, then signed updates by themselves"
   ],
   "flow": [
@@ -791,16 +1024,16 @@
   ],
   "facts": [
    [
-    "2",
-    "platforms"
-   ],
-   [
     "1 GB+",
     "PDFs open fast"
    ],
    [
+    "18",
+    "reading modes"
+   ],
+   [
     "10",
-    "colour themes"
+    "color themes"
    ],
    [
     "0",
@@ -820,7 +1053,7 @@
    "On Android 7 or later, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The Windows build is not code-signed yet."
+  "limits": "The Windows build is not code-signed yet. On Android, PDFs over 1 GB can be read and searched, but their bookmarks and highlights stay in Readora instead of the file. Books protected by a shop can’t be opened."
  },
  "copyleaf": {
   "name": "Copyleaf",
@@ -836,7 +1069,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Everything you copied",
     "text": "Text, formatted text, pictures and files, newest first, with the device each one came from. Pin what you need often."
@@ -846,7 +1079,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "The paste menu",
     "text": "Press Ctrl + Shift + V over the app you're using, then type to search or press a number to paste."
@@ -866,7 +1099,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Folders and lists",
     "text": "Keep saved replies in folders, and put clips in a list to paste them one after another. A folder can have a password."
@@ -906,7 +1139,7 @@
     "focus": [
      50,
      60,
-     1.0
+     1
     ],
     "title": "Screen recorder",
     "text": "Record an area, a window or the full screen to a video. Pause and stop from a small bar that isn't in the video."
@@ -916,7 +1149,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Copy text you can't select",
     "text": "Press Alt + Shift + T and drag over text in a picture, a video or a window. It works offline, without limits."
@@ -926,7 +1159,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Translate what is on your screen",
     "text": "Press Alt + Shift + L and drag over text in a video, a game or a picture. The translation appears in its place and follows when the text changes."
@@ -936,7 +1169,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Translate from anywhere",
     "text": "Select text in any app and press Alt + Shift + D. With nothing selected, it translates what you copied last, also a screenshot."
@@ -946,7 +1179,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Mark up a picture",
     "text": "Crop, draw, add arrows, boxes and text, or hide a part."
@@ -966,7 +1199,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "In step over your Wi-Fi",
     "text": "Copy on one device and paste on another, encrypted and without a cloud. Any number of PCs and phones stay connected."
@@ -976,7 +1209,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Connect once",
     "text": "Devices find each other. Allow it if both show the same number, or scan a QR code."
@@ -986,7 +1219,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "On your phone too",
     "text": "Tap Save to keep what you copied, or share text and pictures to Copyleaf from another app."
@@ -996,7 +1229,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "More on the phone",
     "text": "See a nearby PC, take the text out of a picture, and choose what Copyleaf saves for you."
@@ -1006,7 +1239,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Set it up once",
     "text": "Choose your shortcuts, folders and what happens to a screenshot. Every setting has a tip in plain words."
@@ -1016,7 +1249,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "See what was copied",
     "text": "A small bubble shows each copy and goes away by itself. You can turn it off."
@@ -1026,7 +1259,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "A sound when it saves",
     "text": "Pick one of five short sounds, use your own file, or turn it off."
@@ -1036,7 +1269,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Always up to date",
     "text": "New versions install by themselves, and only when they are signed by this project."
@@ -1046,7 +1279,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Light and dark",
     "text": "Copyleaf follows your system, or stays the way you like it."
@@ -1129,7 +1362,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Everything at once",
     "text": "CPU, memory, GPU, network and storage, with live graphs."
@@ -1139,7 +1372,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Lives on your taskbar",
     "text": "Four looks for the taskbar monitor, for dark and light desktops."
@@ -1254,7 +1487,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "A familiar overview",
     "text": "The same layout as ByteOn, drawn by a new engine."
@@ -1370,7 +1603,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "Colours that follow the load",
     "text": "Readings move from green to red as your PC works harder."
@@ -1448,7 +1681,7 @@
     "focus": [
      50,
      50,
-     1.0
+     1
     ],
     "title": "The live view",
     "text": "Everything about your controller on one screen."
@@ -1478,7 +1711,7 @@
     "focus": [
      100,
      44,
-     2.0
+     2
     ],
     "title": "Measure the delay",
     "text": "Input speed, average delay and jitter, measured live."
