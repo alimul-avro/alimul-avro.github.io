@@ -3,7 +3,7 @@
 Usage: python3 build.py SOURCES_FOLDER
 SOURCES_FOLDER holds a clone of each repository, in a folder with the repository's name.
 """
-import datetime, hashlib, html, json, os, re, shutil, subprocess, sys, urllib.request
+import datetime, hashlib, html, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -132,6 +132,9 @@ GITHUB = f"https://github.com/{CFG['owner']}"
 KINDS = {"app": "Windows and Android app", "windows": "Windows tool", "website": "Website"}
 
 
+FOLDER = ".github/website/"
+
+
 def read(name):
     return (HOME / name).read_text(encoding="utf-8")
 
@@ -241,10 +244,10 @@ def match_release(tour, item):
     return tour
 
 
-def new_repos():
+def new_repos(told):
     """Public repositories that the home page does not list yet, newest first.
     One without a description appears once it has a release."""
-    known = {r.lower() for r in CFG["featured_repos"]} | {s["repo"].lower() for s in CFG["sites"]}
+    known = told | {r.lower() for r in CFG["featured_repos"]} | {s["repo"].lower() for s in CFG["sites"]}
     found = []
     for name, r in REPOS.items():
         if name in known or r["fork"] or r["archived"] or r["private"]:
@@ -282,25 +285,37 @@ def asset(item, path):
     return path if path.startswith(("/", "https://")) else f"https://raw.githubusercontent.com/{CFG['owner']}/{item['repo']}/HEAD/{path}"
 
 
-OWN = ("description", "tags", "tagline", "logo", "colors", "pc", "phone")
-PLAIN = {"description": str, "tagline": str, "logo": str, "pc": str, "phone": str, "tags": list, "colors": list}
+def own(repo, name):
+    """A file from the project's .github/website folder, where it describes itself. None when it has none.
+    PROJECTS can name a folder with copies of the projects, to try a change before it is on GitHub."""
+    path = f"{repo}/.github/website/{name}"
+    if os.environ.get("PROJECTS"):
+        file = Path(os.environ["PROJECTS"]) / path
+        return json.loads(file.read_text(encoding="utf-8")) if file.exists() else None
+    for left in (2, 1, 0):
+        try:
+            with urllib.request.urlopen(f"https://raw.githubusercontent.com/{CFG['owner']}/{repo}/HEAD/.github/website/{name}", timeout=20) as answer:
+                return json.load(answer)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return None
+            if not left:
+                raise
+        except OSError:
+            if not left:
+                raise
+        time.sleep(3)
 
 
-def own_card(item):
-    """What the project says about itself in .github/website/card.json. It wins over projects.json, so a project is described in one place."""
-    if not item.get("repo") or not REPOS:
-        return item
-    try:
-        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{CFG['owner']}/{item['repo']}/HEAD/.github/website/card.json", timeout=20) as answer:
-            said = json.load(answer)
-    except (OSError, ValueError) as error:
-        if os.environ.get("GITHUB_ACTIONS") and isinstance(error, OSError) and getattr(error, "code", None) != 404:
-            raise
-        return item
-    said = {k: v for k, v in said.items() if k in OWN and v and isinstance(v, PLAIN[k])}
-    if not all(re.fullmatch(r"#[0-9a-fA-F]{6}", str(c)) for c in said.get("colors", [])) or len(said.get("colors", "12")) != 2:
-        said.pop("colors", None)
-    return {**item, **said, "own": True}
+def project(repo):
+    """One project as it describes itself, with its newest release. None when it has no card or tour."""
+    card, story = own(repo, "card.json"), own(repo, "tour.json")
+    if not card or not story:
+        return None
+    got, page = release(repo), f"{GITHUB}/{repo}"
+    links = [["Live Site", card["links"][0][1], "external"]] if card["category"] == "website" and card.get("links") else [["Download", f"{page}/releases/latest", "download"]] if got else []
+    return {**card, "repo": repo, "tour": repo.lower(), "release": got, "updated": REPOS.get(repo.lower(), {}).get("pushed_at", ""), "links": links + [["Code", page, "github"]],
+            "code": "\n\n".join(dict.fromkeys(s["code"] for s in story["steps"] if "code" in s)), "story": {**story, "name": card["name"], "tagline": card["tagline"]}}
 
 
 def preview(item):
@@ -336,21 +351,22 @@ def card(item):
         links = [["Take the tour", f"/projects/{item['tour']}/", "route"]] + links
     buttons = "".join(link_button(label, url, symbol, esc(item["name"]), line=n > 0, square=symbol == "github" and len(links) > 1 and label == "Code") for n, (label, url, symbol) in enumerate(links))
     version = f'<p class="ver">Version {esc(item["release"]["version"].lstrip("v"))}, {item["release"]["date"]}</p>' if item.get("release") else ""
-    return (f'<li class="project glass tilt" data-category="{item["category"]}" data-updated="{item.get("updated", "")}"{live(item)}{f' data-own="{esc(item["repo"])}"' if item.get("own") else ""}>{picture}<div class="body"><h3 data-keep>{name}</h3>'
+    return (f'<li class="project glass tilt" data-category="{item["category"]}" data-updated="{item.get("updated", "")}"{live(item)}{f' data-own="{esc(item["repo"])}"' if item.get("tour") else ""}>{picture}<div class="body"><h3 data-keep>{name}</h3>'
             f'<p>{esc(item["description"])}</p><ul class="tags">{tags}</ul>{version}<div class="links">{buttons}</div></div></li>')
 
 
 def projects():
-    items = json.loads(read("projects.json"))
-    tours = json.loads(read("walkthroughs.json"))
-    for n, item in enumerate(items):
-        tour = tours.get(item.get("tour"), {})
-        item = items[n] = own_card({"tagline": tour.get("tagline", ""), "code": "\n\n".join(dict.fromkeys(s["code"] for s in tour.get("steps", []) if "code" in s)), **item})
-        item["image"] = [item["image"] + "-s.webp", item["image"] + ".webp"] if item["image"] else None
-        item["release"] = release(item["repo"])
-        item["updated"] = REPOS.get(item["repo"].lower(), {}).get("pushed_at", "")
+    """The projects in the order of projects.json, then any other repository that describes itself, then the web tools."""
+    listed = json.loads(read("projects.json"))
+    known = {(i if isinstance(i, str) else i.get("repo", "")).lower() for i in listed} | {s["repo"].lower() for s in CFG["sites"]}
+    more = [r["name"] for n, r in REPOS.items() if n not in known and not r["fork"] and not r["archived"] and not r["private"]]
+    items = [project(i) if isinstance(i, str) else {**i, "release": None, "updated": ""} for i in listed]
+    items += [i for i in map(project, more) if i]
+    if None in items:
+        sys.exit(f"{listed[items.index(None)]} has no .github/website/card.json or tour.json")
+    told = {(i.get("repo") or "").lower() for i in items}
     fresh = [{"name": r["name"], "category": "new", "description": r["description"], "tags": [r["language"] or "New"], "release": r["release"], "repo": r["name"],
-              "updated": r["pushed_at"], "links": [["Code", r["html_url"], "github"]]} for r in new_repos()]
+              "updated": r["pushed_at"], "links": [["Code", r["html_url"], "github"]]} for r in new_repos(told)]
     for s in CFG["sites"]:
         picture = f"tool-{s['slug']}.webp"
         items.append({"name": s["name"], "category": "tool", "description": s["short"], "tags": s.get("tags", [s["group"], "Free"]),
@@ -369,7 +385,7 @@ def me():
 def write_page(path, title, desc, graph, body, share="share.png", index=True):
     url = ORIGIN + path
     head = head_tags(title, desc, url, {"@context": "https://schema.org", "@graph": graph}).replace('content="summary"', 'content="summary_large_image"')
-    head += (f'<meta property="og:image" content="{ORIGIN}/home/img/{share}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')
+    head += (f'<meta property="og:image" content="{share if share.startswith("https://") else f"{ORIGIN}/home/img/{share}"}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')
     if path == "/" and CFG.get("google_site_verification"):
         head += f'<meta name="google-site-verification" content="{esc(CFG["google_site_verification"])}">\n'
     page = read("top.html") + body + read("bottom.html")
@@ -394,11 +410,10 @@ def crumbs(*parts):
 
 
 def build_tours(items):
-    tours = json.loads(read("walkthroughs.json"))
     by = {i["tour"]: i for i in items if i.get("tour")}
     order = list(by)
     for n, slug in enumerate(order):
-        t, item = match_release(tours[slug], by[slug]), by[slug]
+        t, item = match_release(by[slug]["story"], by[slug]), by[slug]
         name, got = esc(t["name"]), item["release"]
         path = f"/projects/{slug}/"
         trail, trail_data = crumbs(("Home", "/"), ("Projects", "/projects/"), (t["name"], ""))
@@ -412,47 +427,41 @@ def build_tours(items):
             action, about = (link_button(main[0], main[1], main[2], name) if main else ""), ""
         steps, first_image = "", next((s["image"] for s in t["steps"] if "image" in s), None)
         for s in t["steps"]:
-            data = (f'data-code="{esc(s["code"])}"' if "code" in s else f'data-image="{s["image"]}" data-x="{s["focus"][0]}" data-y="{s["focus"][1]}" data-z="{s["focus"][2]}"')
+            data = (f'data-code="{esc(s["code"])}"' if "code" in s else f'data-image="{esc(asset(item, FOLDER + s["image"]))}" data-x="{s["focus"][0]}" data-y="{s["focus"][1]}" data-z="{s["focus"][2]}"')
             steps += f'<li><button type="button" {data}><b>{esc(s["title"])}</b><span>{esc(s["text"])}</span></button></li>'
-        picture = (f'<img src="/home/img/tour/{first_image}-s.webp" srcset="/home/img/tour/{first_image}-s.webp 720w, /home/img/tour/{first_image}.webp 1440w" sizes="(max-width:820px) 94vw, 790px" width="1440" height="900" alt="{name}">'
+        picture = (f'<img src="{esc(asset(item, FOLDER + first_image))}" width="1440" height="900" alt="{name}">'
                    if first_image else '<img src="/home/img/share.png" width="1200" height="630" alt="" hidden>')
         flow = '<li class="to" aria-hidden="true"></li>'.join(f'<li class="glass">{esc(f)}</li>' for f in t["flow"])
         before, after = by[order[n - 1]], by[order[(n + 1) % len(order)]]
-        body = f"""<main id="main"{live(item)}>
+        body = f"""<main id="main"{live(item)} data-own="{esc(item["repo"])}">
 <section class="lead">{trail}
 <h1 data-keep>{logo(item)}{name}</h1><p class="tagline">{esc(t["tagline"])}</p>
 <p class="buttons">{action}{link_button("Source code", f"{GITHUB}/{item['repo']}", "github", name, line=bool(action))}<button type="button" class="btn line share">{icon("share")} Share</button></p>
 <p class="release">{about}</p>
-<ul class="facts">{"".join(f'<li class="glass"><b{" data-n" if a.isdigit() else ""}>{esc(a)}</b><span>{esc(c)}</span></li>' for a, c in t["facts"])}</ul></section>
+<ul class="facts" data-part="facts">{"".join(f'<li class="glass"><b{" data-n" if a.isdigit() else ""}>{esc(a)}</b><span>{esc(c)}</span></li>' for a, c in t["facts"])}</ul></section>
 <section id="tour">{title_html("Guided", "Tour")}
 <div class="tour"><div class="stage">{picture}<pre hidden tabindex="0"></pre><span class="kind">{esc(t["kind"])}</span>
 <div class="play"><button type="button" id="prev" aria-label="Previous step">{icon("prev")}</button><button type="button" id="play" aria-pressed="false" aria-label="Play the tour">{icon("play")}</button><button type="button" id="next" aria-label="Next step">{icon("next")}</button><button type="button" id="big" aria-label="Full screen">{icon("screen")}</button></div>
 <div class="prog" aria-hidden="true"><i></i></div></div>
 <ol class="steps">{steps}</ol><p id="step" class="vh" role="status"></p></div></section>
 <section id="new"{"" if got and got["new"] else " hidden"}>{title_html("What’s", "New")}<ul class="feats" data-keep>{"".join(f'<li class="glass">{icon("check")}<span>{esc(x)}</span></li>' for x in (got or {}).get("new", []))}</ul><p class="release"><a href="{GITHUB}/{item["repo"]}/releases">All release notes</a></p></section>
-<section>{title_html("Why I", "Built It")}<div class="two"><div class="panel glass"><h3>The problem</h3><p>{esc(t["problem"])}</p></div><div class="panel glass"><h3>What {name} does</h3><p>{esc(t["answer"])}</p></div></div></section>
-<section>{title_html("How It", "Works")}<ol class="flow">{flow}</ol></section>
-<section>{title_html("What You", "Get")}<ul class="feats">{"".join(f'<li class="glass">{icon("check")}<span>{esc(f)}</span></li>' for f in t["features"])}</ul></section>
-<section>{title_html("Built", "With")}<ul class="stack">{"".join(f'<li class="glass">{esc(x)}</li>' for x in t["stack"])}</ul></section>
-<section>{title_html("Get", "Started")}<ol class="install">{"".join(f'<li class="glass">{esc(x)}</li>' for x in t["install"])}</ol>{f'<p class="limit glass"><strong>Good to know:</strong> {esc(t["limits"])}</p>' if t["limits"] else ""}</section>
+<section>{title_html("Why I", "Built It")}<div class="two"><div class="panel glass"><h3>The problem</h3><p data-part="problem">{esc(t["problem"])}</p></div><div class="panel glass"><h3>What {name} does</h3><p data-part="answer">{esc(t["answer"])}</p></div></div></section>
+<section>{title_html("How It", "Works")}<ol class="flow" data-part="flow">{flow}</ol></section>
+<section>{title_html("What You", "Get")}<ul class="feats" data-part="features">{"".join(f'<li class="glass">{icon("check")}<span>{esc(f)}</span></li>' for f in t["features"])}</ul></section>
+<section>{title_html("Built", "With")}<ul class="stack" data-part="stack">{"".join(f'<li class="glass">{esc(x)}</li>' for x in t["stack"])}</ul></section>
+<section>{title_html("Get", "Started")}<ol class="install" data-part="install">{"".join(f'<li class="glass">{esc(x)}</li>' for x in t["install"])}</ol>{f'<p class="limit glass"><strong>Good to know:</strong> {esc(t["limits"])}</p>' if t["limits"] else ""}</section>
 <section><div class="pager"><a class="glass" href="/projects/{before['tour']}/"><small>Previous project</small><b>{esc(before['name'])}</b></a><a class="glass" href="/projects/{after['tour']}/"><small>Next project</small><b>{esc(after['name'])}</b></a></div></section>
 </main>
 """
         app = {"@type": "SoftwareApplication", "name": t["name"], "description": t["answer"], "url": ORIGIN + path, "applicationCategory": t["app"], "operatingSystem": t["os"],
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": ORIGIN + "/#me"}, **({"softwareVersion": got["version"].lstrip("v")} if got else {})}
-        share = f"share-{slug}.png"
-        write_page(path, f"{t['name']}: {TITLES[slug]}", t["answer"], [app, me(), trail_data], body, share if (HOME / "img" / share).exists() else "share.png")
+        write_page(path, f"{t['name']}: {t["title"]}", t["answer"], [app, me(), trail_data], body, asset(item, FOLDER + "banner.png"))
     trail, trail_data = crumbs(("Home", "/"), ("Projects", ""))
     cards = "\n".join(card(by[s]) for s in order)
     write_page("/projects/", f"Project Tours by {AUTHOR}: Apps, Windows Tools and Websites", f"Guided tours of {len(order)} projects by {AUTHOR}, with pictures, how each one works, and how to get it.",
                [{"@type": "CollectionPage", "name": "Project tours", "url": ORIGIN + "/projects/"}, me(), trail_data],
                f'<main id="main"><section class="lead">{trail}<h1>Project Tours</h1><p class="tagline">Pick a project to see what it does, step by step.</p></section><section style="padding-top:30px"><ul class="projects">{cards}</ul></section></main>\n')
-    return [tours[s]["name"] for s in order]
-
-
-TITLES = {"printrix": "Compare 199 3D Printers", "arvion": "Offline Shop and Inventory App", "edora": "Offline School Management App", "farmfelo": "Farm and Livestock Management App",
-          "passnest": "Offline Password Manager", "spendly": "Offline Budget and Expense App", "readora": "PDF Reader for Windows and Android", "copyleaf": "Clipboard Manager for Windows and Android", "byteon": "Taskbar Hardware Monitor for Windows",
-          "byteon-rs": "System Monitor in Rust for Windows", "byteon-winrust": "Hardware Monitor Mod for WinRust", "autopad": "Use Any Gamepad as an Xbox 360 Controller", "winrust-ftp": "Simple FTP Server for Windows Explorer"}
+    return [by[s]["name"] for s in order]
 
 
 def build_home():

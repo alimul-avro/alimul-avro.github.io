@@ -28,7 +28,7 @@ class Page(HTMLParser):
             if a.get(key): self.refs.append(a[key])
         for part in (a.get("srcset") or "").split(","):
             if part.strip(): self.refs.append(part.split()[0])
-        if a.get("data-image"): self.refs += [f"/home/img/tour/{a['data-image']}.webp", f"/home/img/tour/{a['data-image']}-s.webp"]
+        if a.get("data-image"): self.refs.append(a["data-image"])
 
     def handle_endtag(self, tag): self.where = ""
 

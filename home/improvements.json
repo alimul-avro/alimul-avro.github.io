@@ -541,9 +541,9 @@
  },
  {
   "group": "Speed and offline",
-  "title": "Smaller pictures for phones",
+  "title": "Tours that follow each project by themselves",
   "file": "projects/arvion/index.html",
-  "proof": "srcset="
+  "proof": "data-own="
  },
  {
   "group": "Speed and offline",
@@ -567,7 +567,7 @@
   "group": "Google and quality",
   "title": "Its own picture when a tour is shared",
   "file": "projects/arvion/index.html",
-  "proof": "share-arvion.png"
+  "proof": "website/banner.png"
  },
  {
   "group": "Google and quality",

@@ -112,7 +112,7 @@ Every item is live at https://alimul-avro.github.io/. `check.py` looks for the p
 88. Slow devices get a lighter background
 89. Animation stops when the tab is hidden
 90. Uses less when data saver is on
-91. Smaller pictures for phones
+91. Tours that follow each project by themselves
 92. Updates reach visitors straight away
 
 ## Google and quality
