@@ -697,12 +697,12 @@
  },
  "readora": {
   "name": "Readora",
-  "tagline": "A PDF reader that gets out of your way.",
+  "tagline": "A PDF and book reader that gets out of your way.",
   "kind": "Design preview",
   "app": "UtilitiesApplication",
   "os": "Windows, Android",
   "problem": "PDF readers are often heavy, full of prompts to pay, and slow with long documents.",
-  "answer": "Readora opens large PDFs quickly, floats its tools above the page and hides them while you read.",
+  "answer": "Readora opens even a 1 GB PDF in moments, floats its tools above the page and hides them while you read.",
   "steps": [
    {
     "image": "readora-1",
@@ -722,7 +722,7 @@
      2.0
     ],
     "title": "Bookmarks you can organise",
-    "text": "Drag, nest and rename them, with up to 50 steps of undo."
+    "text": "Drag, nest and rename them. They save by themselves inside the PDF, so other readers show them too."
    },
    {
     "image": "readora-2",
@@ -732,7 +732,7 @@
      1.9
     ],
     "title": "Mark up as you read",
-    "text": "Rectangles, circles and lines in five quick colours, saved as standard PDF notes."
+    "text": "Highlight, underline, add notes, and draw shapes or freehand, all saved as standard PDF notes."
    },
    {
     "image": "readora-2",
@@ -742,7 +742,7 @@
      2.0
     ],
     "title": "Find anything",
-    "text": "Search shows how many matches there are and jumps between them."
+    "text": "Search lists every match with the words around it, also in very large files."
    },
    {
     "image": "readora-3",
@@ -766,18 +766,28 @@
    }
   ],
   "features": [
+   "Opens PDFs over 1 GB, with the first page in about half a second on a PC",
+   "Saves bookmarks, highlights and notes into the same PDF by itself",
+   "Reads EPUB, MOBI, FB2, comics, Word, text and web files too",
+   "Screen brightness in the toolbar, and reading modes you can make yourself",
+   "Profiles that keep a whole look, and modes that change at night",
+   "Two pages, side to side, column by column, text only or one paragraph at a time",
+   "A scrollbar that hides by itself, auto-scroll and reading aloud",
+   "Turn, delete, reorder, merge, split and shrink pages, and fill in forms",
+   "Passwords for PDFs, and an app lock with PIN, fingerprint or face",
+   "Every shortcut and toolbar button can be changed, and Ctrl+K finds any tool",
+   "Ten colour themes, true black and strong contrast",
+   "A light mode for little memory and a heavy mode for more speed",
    "Tabs on Windows and Android, and separate windows on Windows",
-   "Smart dark, warm, inverted and greyscale reading filters",
-   "Saves back to the PDF with a backup",
-   "A built-in file explorer",
-   "Remembers your place in every document",
-   "Checksums with every release"
+   "A library with covers, folders and search inside all PDFs",
+   "English and Bangla",
+   "No connection until you allow it, then signed updates by themselves"
   ],
   "flow": [
    "Open a PDF",
    "Read and mark up",
-   "Bookmarks saved locally",
-   "Export a copy"
+   "Changes saved in the PDF",
+   "Go on where you stopped"
   ],
   "facts": [
    [
@@ -785,12 +795,12 @@
     "platforms"
    ],
    [
-    "50",
-    "undo steps"
+    "1 GB+",
+    "PDFs open fast"
    ],
    [
-    "5",
-    "quick colours"
+    "10",
+    "colour themes"
    ],
    [
     "0",

@@ -165,7 +165,7 @@
     "name": "Readora",
     "category": "app",
     "image": "readora",
-    "description": "A private PDF reader for Windows and Android, with bookmarks, highlights and floating drawing tools.",
+    "description": "A fast, private PDF and book reader for Windows and Android. It opens PDFs over 1 GB and saves your bookmarks and highlights inside the PDF.",
     "tags": [
       "Flutter",
       "Windows",
