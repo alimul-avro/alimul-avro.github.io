@@ -152,11 +152,11 @@ if('serviceWorker' in navigator)addEventListener('load',function(){navigator.ser
 paint();if(UI.lang==='bn'){var w=language('bn');if(w)w.then(paint)}
 
 /* ---------- releases: shows a new one at once, without waiting for the website to be rebuilt ---------- */
-var ENDS=['setup.exe','portable.zip','.zip','.exe','.apk','.rhai'],FRESH=18e4;
+var ENDS=['setup.exe','portable.zip','.zip','.exe','.apk','.rhai'],FRESH=[9e5,18e4];
 function json(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
-/* Each project keeps its newest release in a small file. A tour page also asks GitHub itself, which is instant but limited to 60 requests an hour. */
-function latest(repo,ask){var k=(ask?'tour-':'card-')+repo,had=read(k);if(had&&Date.now()-had.at<FRESH)return Promise.resolve(had);
-return Promise.all([json('https://raw.githubusercontent.com/alimul-avro/'+repo+'/HEAD/.github/latest-release.json'),ask?json('https://api.github.com/repos/alimul-avro/'+repo+'/releases/latest'):null]).then(function(got){var now=got[0],r=got[1];
+/* Asks GitHub itself, which is instant but limited to 60 requests an hour, so a card asks again after 15 minutes and a tour page after 3. Past the limit, the small file each project keeps is used. */
+function latest(repo,tour){var k='release-'+repo,had=read(k);if(had&&Date.now()-had.at<FRESH[+tour])return Promise.resolve(had);
+return Promise.all([json('https://raw.githubusercontent.com/alimul-avro/'+repo+'/HEAD/.github/latest-release.json'),json('https://api.github.com/repos/alimul-avro/'+repo+'/releases/latest')]).then(function(got){var now=got[0],r=got[1];
 if(r&&r.assets&&(!now||r.published_at>=now.day))now={tag:r.tag_name,day:r.published_at,notes:whatsNew(r.body),files:r.assets.map(function(a){return {name:a.name,url:a.browser_download_url,size:a.size}})};
 if(!now||had&&had.day>now.day)return had;now.at=Date.now();keep(k,now);return now})}
 function whatsNew(body){var got=[],start=0,level=0,want=/^(what.?s (new|changed)|new\b|highlights|changes|changed|added|improve|fix)/i,lines=(body||'').replace(/\r/g,'').replace(/```[\s\S]*?```/g,'').split('\n'),known=lines.some(function(x){return /^#+\s/.test(x)&&want.test(x.replace(/^[# *]+/,''))});
@@ -168,6 +168,8 @@ function renew(box){latest(box.dataset.repo,box.id==='main').then(function(r){if
 var date=new Date(r.day).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),best={},shown={},last;
 files.forEach(function(f){var s=/\.apk$/.test(f.name)?'Android':/\.(zip|exe)$/.test(f.name)?'Windows':'';if(s&&!best[s])best[s]=f.url});
 $$('.links a[href*="/releases/download/"],.buttons a[href*="/releases/download/"]',box).forEach(function(a){var s=/\.apk$/.test(a.href)?'Android':'Windows';if(best[s]){a.href=best[s];shown[s]=1;last=a}});
+/* The first release of a project: its page has no download button to change yet, so one is made from the first button */
+var first=$('.links a,.buttons a',box),sys=best.Windows?'Windows':'Android';if(!last&&first&&best[sys]){last=first.cloneNode(true);var words=(box.id==='main'?'Download for ':'')+sys;last.href=best[sys];last.className='btn line';last.setAttribute('aria-label',words+': '+$('h1,h3',box).textContent);$('use',last).setAttribute('href','#i-'+sys.toLowerCase());last.lastChild.en=null;last.lastChild.nodeValue=' '+words;first.after(last);shown[sys]=1}
 if(last)Object.keys(best).forEach(function(s){if(shown[s])return;var a=last.cloneNode(true),was=s==='Android'?'Windows':'Android';a.href=best[s];a.classList.add('line');a.setAttribute('aria-label',a.getAttribute('aria-label').replace(was,s));$('use',a).setAttribute('href','#i-'+s.toLowerCase());a.lastChild.en=null;a.lastChild.nodeValue=a.lastChild.nodeValue.replace(was,s);last.after(a)});
 var fresh=$('#new',box);if(fresh){fresh.hidden=!(r.notes||[]).length;$('.feats',fresh).replaceChildren.apply($('.feats',fresh),(r.notes||[]).map(function(t){var li=document.createElement('li');li.className='glass';li.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span></span>';li.lastChild.textContent=t;return li}))}
 var limit=$('.limit',box),apk=/\s*The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet\./;if(limit&&best.Android&&apk.test(limit.lastChild.en||limit.lastChild.nodeValue)){var left=(limit.lastChild.en||limit.lastChild.nodeValue).replace(apk,'');limit.lastChild.en=null;limit.lastChild.nodeValue=left;limit.hidden=!left.trim()}

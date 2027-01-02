@@ -3,6 +3,7 @@
     "name": "PRINTRIX",
     "category": "website",
     "image": "printrix",
+    "logo": "assets/brand/printrix-mark-96.png",
     "description": "Find the right 3D printer. Compare 199 printers by specs, price and size, with prices for 16 regions and buying guides.",
     "tags": [
       "React",
@@ -30,6 +31,7 @@
     "name": "ARVION",
     "category": "app",
     "image": "arvion",
+    "logo": "assets/icons/arvion_icon.png",
     "description": "Runs a whole shop on Windows and Android: invoices, purchases, stock, dues, expenses and nine reports. Works offline, and syncs your own devices over Wi-Fi, encrypted.",
     "tags": [
       "Flutter",
@@ -84,6 +86,7 @@
     "name": "FarmFelo",
     "category": "app",
     "image": "farmfelo",
+    "logo": "Branding/Concepts/Concept-06/app-icons/app-icon-96.png",
     "description": "Farm, livestock and poultry records for Windows and Android, with vaccines, a vet desk and a cashbook. Encrypted, and in step on your own devices over Wi-Fi.",
     "tags": [
       "Flutter",
@@ -111,6 +114,7 @@
     "name": "PASSNEST",
     "category": "app",
     "image": "passnest",
+    "logo": "docs/branding/passnest-logo.png",
     "description": "A password vault that stays on your own device, with no account and no cloud. A browser extension fills in logins.",
     "tags": [
       "Flutter",
@@ -138,6 +142,7 @@
     "name": "Spendly",
     "category": "app",
     "image": "spendly",
+    "logo": "assets/logos/spendly_icon_light_surface.svg",
     "description": "Personal finance for Windows and Android: accounts, budgets, savings goals and PDF reports. Taka first, private, and in step on your own devices over Wi-Fi.",
     "tags": [
       "Flutter",
@@ -165,6 +170,7 @@
     "name": "Readora",
     "category": "app",
     "image": "readora",
+    "logo": "Readora-Source/assets/branding/app-icon-128.png",
     "description": "A fast, private PDF and book reader for Windows and Android. It opens PDFs over 1 GB and saves your bookmarks and highlights inside the PDF.",
     "tags": [
       "Flutter",
@@ -192,6 +198,7 @@
     "name": "Copyleaf",
     "category": "app",
     "image": "copyleaf",
+    "logo": "assets/icon.svg",
     "description": "A clipboard manager for Windows and Android that keeps what you copy, with a paste menu, screen capture, live translation on Windows and real-time sync over your own Wi-Fi.",
     "tags": [
       "Flutter",
@@ -220,6 +227,7 @@
     "name": "ByteOn",
     "category": "windows",
     "image": "byteon",
+    "logo": "branding/png/byteon-icon-128.png",
     "description": "Live CPU, memory, GPU, network and power readings on the Windows taskbar, plus a grouped task manager.",
     "tags": [
       "C++20",
@@ -247,6 +255,7 @@
     "name": "AutoPad",
     "category": "windows",
     "image": "autopad",
+    "logo": "docs/images/autopad-logo.png",
     "description": "Makes any gamepad act like an Xbox 360 controller, with remapping, stick tuning, vibration and game profiles.",
     "tags": [
       "C#",
@@ -274,6 +283,7 @@
     "name": "ByteOn-RS",
     "category": "windows",
     "image": "byteon-rs",
+    "logo": "assets/byteon-icon-128.png",
     "description": "The ByteOn system monitor rebuilt in Rust, with a power meter, a process manager and a floating strip.",
     "tags": [
       "Rust",

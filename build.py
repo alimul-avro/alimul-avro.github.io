@@ -265,8 +265,16 @@ def link_button(label, url, symbol, name, line=False, square=False):
 
 
 def live(item):
-    """Names the repository, so the page can ask GitHub for a newer release than the one built in."""
-    return f' data-repo="{esc(item["repo"])}" data-day="{item["release"]["day"]}"' if item.get("repo") and item.get("release") else ""
+    """Names the repository, so the page can ask GitHub for a newer release than the one built in, or for the first one."""
+    day = (item.get("release") or {}).get("day", "")
+    return f' data-repo="{esc(item["repo"])}" data-day="{day}"' if item.get("repo") and item["category"] != "website" else ""
+
+
+def logo(item):
+    """The project's logo, straight from its own repository, so a new one shows without rebuilding the website."""
+    if not item.get("logo"):
+        return ""
+    return f'<img class="mark" src="https://raw.githubusercontent.com/{CFG["owner"]}/{item["repo"]}/HEAD/{esc(item["logo"])}" width="96" height="96" alt="" onerror="this.remove()">'
 
 
 def card(item):
@@ -288,7 +296,7 @@ def card(item):
         links = [["Take the tour", f"/projects/{item['tour']}/", "route"]] + links
     buttons = "".join(link_button(label, url, symbol, name, line=n > 0, square=symbol == "github" and len(links) > 1 and label == "Code") for n, (label, url, symbol) in enumerate(links))
     version = f'<p class="ver">Version {esc(item["release"]["version"].lstrip("v"))}, {item["release"]["date"]}</p>' if item.get("release") else ""
-    return (f'<li class="project glass tilt" data-category="{item["category"]}" data-updated="{item.get("updated", "")}"{live(item)}>{picture}<div class="body"><h3 data-keep>{name}</h3>'
+    return (f'<li class="project glass tilt" data-category="{item["category"]}" data-updated="{item.get("updated", "")}"{live(item)}>{picture}<div class="body"><h3 data-keep>{logo(item)}{name}</h3>'
             f'<p>{esc(item["description"])}</p><ul class="tags">{tags}</ul>{version}<div class="links">{buttons}</div></div></li>')
 
 
@@ -369,7 +377,7 @@ def build_tours(items):
         before, after = by[order[n - 1]], by[order[(n + 1) % len(order)]]
         body = f"""<main id="main"{live(item)}>
 <section class="lead">{trail}
-<h1 data-keep>{name}</h1><p class="tagline">{esc(t["tagline"])}</p>
+<h1 data-keep>{logo(item)}{name}</h1><p class="tagline">{esc(t["tagline"])}</p>
 <p class="buttons">{action}{link_button("Source code", f"{GITHUB}/{item['repo']}", "github", name, line=bool(action))}<button type="button" class="btn line share">{icon("share")} Share</button></p>
 <p class="release">{about}</p>
 <ul class="facts">{"".join(f'<li class="glass"><b{" data-n" if a.isdigit() else ""}>{esc(a)}</b><span>{esc(c)}</span></li>' for a, c in t["facts"])}</ul></section>
