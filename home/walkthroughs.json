@@ -595,7 +595,7 @@
   "tagline": "Know where every taka goes.",
   "kind": "Design preview",
   "app": "FinanceApplication",
-  "os": "Windows",
+  "os": "Windows, Android",
   "problem": "Money apps often need an account, show ads or format numbers in a way that feels foreign.",
   "answer": "Spendly is private and offline. It shows taka the way Bangladesh writes it, in lakh and crore.",
   "steps": [
