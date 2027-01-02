@@ -137,7 +137,8 @@ def read(name):
 
 
 def ask(path):
-    """Asks GitHub for live details. The website still builds without them."""
+    """Asks GitHub for live details. On your own computer the website still builds without them.
+    On GitHub an error stops the build, so the published website keeps its versions and downloads."""
     request = urllib.request.Request("https://api.github.com/" + path)
     if os.environ.get("GITHUB_TOKEN"):
         request.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
@@ -145,6 +146,8 @@ def ask(path):
         with urllib.request.urlopen(request, timeout=20) as answer:
             return json.load(answer)
     except (OSError, ValueError) as error:
+        if os.environ.get("GITHUB_ACTIONS") and getattr(error, "code", None) != 404:
+            raise
         print(f"No live details for {path}: {error}")
         return None
 
@@ -179,10 +182,34 @@ def downloads(item):
     return [[system, found[system], system.lower()] for system in ("Windows", "Android") if system in found]
 
 
+def intro(repo):
+    """The first plain sentences of a repository's README, for one without a description."""
+    try:
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{CFG['owner']}/{repo}/HEAD/README.md", timeout=20) as answer:
+            text = answer.read().decode("utf-8", "replace")
+    except OSError:
+        return ""
+    for part in re.split(r"\n\s*\n", re.sub(r"```.*?```|<!--.*?-->", "", text, flags=re.S)):
+        part = part.strip()
+        if part and not re.match(r"[#<>|!*+\-\[=]|\d+\.", part):
+            part = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", part)
+            part = " ".join(re.sub(r"[*`]|<[^>]+>", "", part).split())
+            return part if len(part) <= 180 else part[:180].rsplit(" ", 1)[0] + "..."
+    return ""
+
+
 def new_repos():
-    """Public repositories that the home page does not list yet, newest first."""
+    """Public repositories that the home page does not list yet, newest first.
+    One without a description appears once it has a release."""
     known = {r.lower() for r in CFG["featured_repos"]} | {s["repo"].lower() for s in CFG["sites"]}
-    return [r for n, r in REPOS.items() if n not in known and r.get("description") and not (r["fork"] or r["archived"] or r["private"])]
+    found = []
+    for name, r in REPOS.items():
+        if name in known or r["fork"] or r["archived"] or r["private"]:
+            continue
+        got = release(r["name"])
+        if r.get("description") or got:
+            found.append({**r, "release": got, "description": r.get("description") or intro(r["name"]) or "A new project."})
+    return found
 
 
 def icon(name):
@@ -223,7 +250,7 @@ def projects():
         item["image"] = [item["image"] + "-s.webp", item["image"] + ".webp"] if item["image"] else None
         item["release"] = release(item["repo"])
         item["updated"] = REPOS.get(item["repo"].lower(), {}).get("pushed_at", "")
-    fresh = [{"name": r["name"], "category": "new", "description": r["description"], "tags": [r["language"] or "New"],
+    fresh = [{"name": r["name"], "category": "new", "description": r["description"], "tags": [r["language"] or "New"], "release": r["release"],
               "updated": r["pushed_at"], "links": [["Code", r["html_url"], "github"]]} for r in new_repos()]
     for s in CFG["sites"]:
         picture = f"tool-{s['slug']}.webp"

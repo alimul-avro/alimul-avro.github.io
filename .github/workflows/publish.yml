@@ -1,5 +1,6 @@
 # Builds the website from the project repositories in sites.json and publishes it.
-# It runs once a day to pick up new code. To publish at once, open Actions and choose "Run workflow".
+# Every 15 minutes it looks for new releases, projects and code, and publishes only if something changed.
+# To publish at once, open Actions and choose "Run workflow".
 name: Publish website
 
 on:
@@ -7,7 +8,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "23 3 * * *"
+    - cron: "8,23,38,53 * * * *"
 
 permissions:
   contents: read
@@ -18,7 +19,23 @@ concurrency:
   group: publish
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.look.outputs.changed }}
+      code: ${{ steps.look.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: look
+        run: python3 changes.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
   publish:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -37,6 +54,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: python3 check.py
+      - run: echo "${{ needs.check.outputs.code }}" > dist/published.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
