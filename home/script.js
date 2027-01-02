@@ -153,14 +153,18 @@ paint();if(UI.lang==='bn'){var w=language('bn');if(w)w.then(paint)}
 
 /* ---------- releases: shows a new one at once, without waiting for the website to be rebuilt ---------- */
 var ENDS=['setup.exe','portable.zip','.zip','.exe','.apk','.rhai'],FRESH=18e4;
-function latest(repo){var k='rel2-'+repo,had=read(k);if(had&&Date.now()-had.at<FRESH)return Promise.resolve(had);
-return fetch('https://api.github.com/repos/alimul-avro/'+repo+'/releases/latest').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){var now={at:Date.now(),tag:r.tag_name,day:r.published_at,notes:whatsNew(r.body),files:r.assets.map(function(a){return {name:a.name,url:a.browser_download_url,size:a.size}})};keep(k,now);return now}).catch(function(){return had})}
+function json(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+/* Each project keeps its newest release in a small file. A tour page also asks GitHub itself, which is instant but limited to 60 requests an hour. */
+function latest(repo,ask){var k=(ask?'tour-':'card-')+repo,had=read(k);if(had&&Date.now()-had.at<FRESH)return Promise.resolve(had);
+return Promise.all([json('https://raw.githubusercontent.com/alimul-avro/'+repo+'/HEAD/.github/latest-release.json'),ask?json('https://api.github.com/repos/alimul-avro/'+repo+'/releases/latest'):null]).then(function(got){var now=got[0],r=got[1];
+if(r&&r.assets&&(!now||r.published_at>=now.day))now={tag:r.tag_name,day:r.published_at,notes:whatsNew(r.body),files:r.assets.map(function(a){return {name:a.name,url:a.browser_download_url,size:a.size}})};
+if(!now||had&&had.day>now.day)return had;now.at=Date.now();keep(k,now);return now})}
 function whatsNew(body){var got=[],start=0,level=0,want=/^(what.?s (new|changed)|new\b|highlights|changes|changed|added|improve|fix)/i,lines=(body||'').replace(/\r/g,'').replace(/```[\s\S]*?```/g,'').split('\n'),known=lines.some(function(x){return /^#+\s/.test(x)&&want.test(x.replace(/^[# *]+/,''))});
 for(var i=0;i<lines.length;i++){var h=/^(#+)\s+(.*)/.exec(lines[i]);if(h){if(start&&h[1].length<=level&&got.length)break;if(!start&&want.test(h[2].replace(/^[* ]+/,''))){start=1;level=h[1].length}else if(!known&&/^(download|install)/i.test(h[2]))break}
 else if((start||!known)&&/^[-*]\s/.test(lines[i])){var t=lines[i].slice(2).replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').trim().replace(/ by @\S+ in https?:\/\/\S+$/,'').replace(/\*\*|`/g,'').trim().replace(/:$/,'');if(t)got.push(t)}}return got.slice(0,8)}
 function rank(f){for(var i=0;i<ENDS.length;i++)if(f.name.slice(-ENDS[i].length)===ENDS[i])return i;return -1}
 function size(n){return n>1e6?(n/1048576).toFixed(1)+' MB':Math.floor(n/1024)+' KB'}
-function renew(box){latest(box.dataset.repo).then(function(r){if(!r)return;var files=r.files.filter(function(f){return rank(f)>-1}).sort(function(a,b){return rank(a)-rank(b)});if(!files.length)return;
+function renew(box){latest(box.dataset.repo,box.id==='main').then(function(r){if(!r||r.day<box.dataset.day)return;var files=r.files.filter(function(f){return rank(f)>-1}).sort(function(a,b){return rank(a)-rank(b)});if(!files.length)return;
 var date=new Date(r.day).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),best={},shown={},last;
 files.forEach(function(f){var s=/\.apk$/.test(f.name)?'Android':/\.(zip|exe)$/.test(f.name)?'Windows':'';if(s&&!best[s])best[s]=f.url});
 $$('.links a[href*="/releases/download/"],.buttons a[href*="/releases/download/"]',box).forEach(function(a){var s=/\.apk$/.test(a.href)?'Android':'Windows';if(best[s]){a.href=best[s];shown[s]=1;last=a}});

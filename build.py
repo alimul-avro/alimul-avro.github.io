@@ -190,7 +190,7 @@ def release(repo):
     ends = ("setup.exe", "portable.zip", ".zip", ".exe", ".apk", ".rhai")
     files = sorted((f for f in found["assets"] if f["name"].endswith(ends)),
                    key=lambda f: next(i for i, e in enumerate(ends) if f["name"].endswith(e)))
-    return {"version": found["tag_name"], "date": day(found["published_at"]), "page": found["html_url"], "new": whats_new(found.get("body")),
+    return {"version": found["tag_name"], "day": found["published_at"], "date": day(found["published_at"]), "page": found["html_url"], "new": whats_new(found.get("body")),
             "files": [{"name": f["name"], "url": f["browser_download_url"], "size": f"{f['size'] / 1048576:.1f} MB" if f["size"] > 1e6 else f"{f['size'] // 1024} KB"} for f in files]}
 
 
@@ -266,7 +266,7 @@ def link_button(label, url, symbol, name, line=False, square=False):
 
 def live(item):
     """Names the repository, so the page can ask GitHub for a newer release than the one built in."""
-    return f' data-repo="{esc(item["repo"])}"' if item.get("repo") and item.get("release") else ""
+    return f' data-repo="{esc(item["repo"])}" data-day="{item["release"]["day"]}"' if item.get("repo") and item.get("release") else ""
 
 
 def card(item):
