@@ -160,6 +160,28 @@ def day(text):
 REPOS = {r["name"].lower(): r for r in ask(f"users/{CFG['owner']}/repos?per_page=100&sort=created") or []}
 
 
+def whats_new(body):
+    """The points under "What's new" (or a similar heading) in the release notes, as plain text. script.js does the same."""
+    points, start, level = [], False, 0
+    lines = re.sub(r"```.*?```", "", (body or "").replace("\r", ""), flags=re.S).split("\n")
+    wanted = re.compile(r"(what.?s (new|changed)|new\b|highlights|changes|changed|added|improve|fix)", re.I)
+    any_heading = any(re.match(r"#+\s", x) and wanted.match(x.lstrip("# *")) for x in lines)
+    for line in lines:
+        head = re.match(r"(#+)\s+(.*)", line)
+        if head:
+            if start and len(head[1]) <= level and points:
+                break
+            if not start and wanted.match(head[2].lstrip("* ")):
+                start, level = True, len(head[1])
+            elif not any_heading and re.match(r"(download|install)", head[2], re.I):
+                break
+        elif (start or not any_heading) and re.match(r"[-*]\s", line):
+            text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", line[2:])
+            text = re.sub(r" by @\S+ in https?://\S+$", "", text.strip())
+            points.append(re.sub(r"\*\*|`", "", text).strip())
+    return [p for p in points if p][:8]
+
+
 def release(repo):
     """The newest release, with the best file to download."""
     found = ask(f"repos/{CFG['owner']}/{repo}/releases/latest") if repo and REPOS else None
@@ -168,7 +190,7 @@ def release(repo):
     ends = ("setup.exe", "portable.zip", ".zip", ".exe", ".apk", ".rhai")
     files = sorted((f for f in found["assets"] if f["name"].endswith(ends)),
                    key=lambda f: next(i for i, e in enumerate(ends) if f["name"].endswith(e)))
-    return {"version": found["tag_name"], "date": day(found["published_at"]), "page": found["html_url"],
+    return {"version": found["tag_name"], "date": day(found["published_at"]), "page": found["html_url"], "new": whats_new(found.get("body")),
             "files": [{"name": f["name"], "url": f["browser_download_url"], "size": f"{f['size'] / 1048576:.1f} MB" if f["size"] > 1e6 else f"{f['size'] // 1024} KB"} for f in files]}
 
 
@@ -196,6 +218,27 @@ def intro(repo):
             part = " ".join(re.sub(r"[*`]|<[^>]+>", "", part).split())
             return part if len(part) <= 180 else part[:180].rsplit(" ", 1)[0] + "..."
     return ""
+
+
+NO_APK = "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+
+
+def match_release(tour, item):
+    """Keeps the wording of a tour true when a release adds a file or a version."""
+    files, systems = (item.get("release") or {}).get("files", []), [s for s, *_ in downloads(item)]
+    if "Android" in systems and NO_APK in tour["limits"]:
+        tour["limits"] = tour["limits"].replace(NO_APK, "").strip()
+    if "Android" in systems and "Android" not in tour["os"]:
+        tour["os"] = "Windows, Android"
+        if tour["install"][0].startswith("Download the portable zip"):
+            tour["install"][0] = "Download the Windows zip or the Android APK from GitHub Releases."
+            tour["install"].append("On Android, open the APK and allow the install if Android asks.")
+    if files:
+        tour["limits"] = re.sub(r"(The current release is )v[\d.]*\d", lambda m: m[1] + item["release"]["version"], tour["limits"])
+        if tour["install"][0].startswith("There is no ready download yet"):
+            tour["install"][:2] = [f"Download {files[0]['name']} from GitHub Releases."]
+            tour["install"][1:] = [x.replace("target\\release\\", "") for x in tour["install"][1:]]
+    return tour
 
 
 def new_repos():
@@ -304,7 +347,7 @@ def build_tours(items):
     by = {i["tour"]: i for i in items if i.get("tour")}
     order = list(by)
     for n, slug in enumerate(order):
-        t, item = tours[slug], by[slug]
+        t, item = match_release(tours[slug], by[slug]), by[slug]
         name, got = esc(t["name"]), item["release"]
         path = f"/projects/{slug}/"
         trail, trail_data = crumbs(("Home", "/"), ("Projects", "/projects/"), (t["name"], ""))
@@ -335,11 +378,12 @@ def build_tours(items):
 <div class="play"><button type="button" id="prev" aria-label="Previous step">{icon("prev")}</button><button type="button" id="play" aria-pressed="false" aria-label="Play the tour">{icon("play")}</button><button type="button" id="next" aria-label="Next step">{icon("next")}</button><button type="button" id="big" aria-label="Full screen">{icon("screen")}</button></div>
 <div class="prog" aria-hidden="true"><i></i></div></div>
 <ol class="steps">{steps}</ol><p id="step" class="vh" role="status"></p></div></section>
+<section id="new"{"" if got and got["new"] else " hidden"}>{title_html("What’s", "New")}<ul class="feats" data-keep>{"".join(f'<li class="glass">{icon("check")}<span>{esc(x)}</span></li>' for x in (got or {}).get("new", []))}</ul><p class="release"><a href="{GITHUB}/{item["repo"]}/releases">All release notes</a></p></section>
 <section>{title_html("Why I", "Built It")}<div class="two"><div class="panel glass"><h3>The problem</h3><p>{esc(t["problem"])}</p></div><div class="panel glass"><h3>What {name} does</h3><p>{esc(t["answer"])}</p></div></div></section>
 <section>{title_html("How It", "Works")}<ol class="flow">{flow}</ol></section>
 <section>{title_html("What You", "Get")}<ul class="feats">{"".join(f'<li class="glass">{icon("check")}<span>{esc(f)}</span></li>' for f in t["features"])}</ul></section>
 <section>{title_html("Built", "With")}<ul class="stack">{"".join(f'<li class="glass">{esc(x)}</li>' for x in t["stack"])}</ul></section>
-<section>{title_html("Get", "Started")}<ol class="install">{"".join(f'<li class="glass">{esc(x)}</li>' for x in t["install"])}</ol><p class="limit glass"><strong>Good to know:</strong> {esc(t["limits"])}</p></section>
+<section>{title_html("Get", "Started")}<ol class="install">{"".join(f'<li class="glass">{esc(x)}</li>' for x in t["install"])}</ol>{f'<p class="limit glass"><strong>Good to know:</strong> {esc(t["limits"])}</p>' if t["limits"] else ""}</section>
 <section><div class="pager"><a class="glass" href="/projects/{before['tour']}/"><small>Previous project</small><b>{esc(before['name'])}</b></a><a class="glass" href="/projects/{after['tour']}/"><small>Next project</small><b>{esc(after['name'])}</b></a></div></section>
 </main>
 """

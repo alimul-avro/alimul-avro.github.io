@@ -100,7 +100,8 @@ def bangla():
     seen = "".join(html.unescape(f.read_text(encoding="utf-8")) for f in [*OUT.glob("projects/**/*.html"), OUT / "index.html", OUT / "home" / "script.js", OUT / "home" / "index.json"])
     words = json.loads((OUT / "home" / "bn.json").read_text(encoding="utf-8"))
     for text in words:
-        if text not in seen: fail(f"bn.json: this English text is not on the site any more: {text}")
+        # Only a note: a new release can retire a text, and that must not stop the website from updating
+        if text not in seen: print(f"Note: bn.json has a text that is not on the site any more: {text}")
     return len(words)
 
 
