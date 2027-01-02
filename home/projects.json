@@ -30,7 +30,7 @@
     "name": "ARVION",
     "category": "app",
     "image": "arvion",
-    "description": "Runs a whole shop from one app: invoices, purchases, stock, customers, expenses and nine reports. Works offline.",
+    "description": "Runs a whole shop on Windows and Android: invoices, purchases, stock, dues, expenses and nine reports. Works offline, and syncs your own devices over Wi-Fi, encrypted.",
     "tags": [
       "Flutter",
       "Dart",
@@ -57,7 +57,7 @@
     "name": "EDORA",
     "category": "app",
     "image": "edora",
-    "description": "School management for students, attendance, exams, report cards, fees and payroll. Works offline.",
+    "description": "School management for Windows and Android: students, attendance, exams, report cards, fees and payroll. Works offline, and syncs your own devices over Wi-Fi, encrypted.",
     "tags": [
       "Flutter",
       "Dart",
@@ -138,7 +138,7 @@
     "name": "Spendly",
     "category": "app",
     "image": "spendly",
-    "description": "Personal finance with accounts, budgets, savings goals and PDF reports. Taka first, and fully offline.",
+    "description": "Personal finance for Windows and Android: accounts, budgets, savings goals and PDF reports. Taka first, private, and in step on your own devices over Wi-Fi.",
     "tags": [
       "Flutter",
       "Dart",

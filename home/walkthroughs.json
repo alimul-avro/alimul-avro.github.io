@@ -109,7 +109,7 @@
   "tagline": "Run a whole shop from one app, even with no internet.",
   "kind": "Design preview",
   "app": "BusinessApplication",
-  "os": "Windows",
+  "os": "Windows, Android",
   "problem": "Small shops often keep sales, stock and dues in separate notebooks, so nobody knows the real numbers.",
   "answer": "ARVION keeps purchases, sales, stock, dues and profit in one local database on the shop’s own computer.",
   "steps": [
@@ -180,7 +180,9 @@
    "Customer and supplier statements",
    "Cash, bank and mobile banking accounts",
    "Nine reports exported to PDF, CSV or XLSX",
-   "Backups with checksums and a safe restore"
+   "Backups with checksums and a safe restore",
+   "Encrypted sync between your own PCs and phones over your Wi-Fi, if you turn it on",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Purchase",
@@ -191,7 +193,7 @@
   ],
   "facts": [
    [
-    "47 / 47",
+    "62 / 62",
     "tests passing"
    ],
    [
@@ -213,19 +215,20 @@
    "SQLite"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
-   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip to a folder you like, for example on your D drive.",
    "Run arvion.exe. No installer or administrator rights are needed.",
+   "On Android, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "Versions before 1.2.0 need one last update by hand. The Windows build is not code-signed yet."
  },
  "edora": {
   "name": "EDORA",
   "tagline": "A whole school office in one offline app.",
   "kind": "Design preview",
   "app": "EducationalApplication",
-  "os": "Windows",
+  "os": "Windows, Android",
   "problem": "Schools juggle registers, fee books and spreadsheets that never quite agree.",
   "answer": "EDORA keeps students, attendance, exams, fees and payroll in one local school database that stays in step.",
   "steps": [
@@ -296,7 +299,9 @@
    "Fees, discounts, partial payments and receipts",
    "Payroll with payslips",
    "Timetables that check for clashes",
-   "Role-based permissions and an audit log"
+   "Role-based permissions and an audit log",
+   "Encrypted sync between your own PCs and phones over your Wi-Fi, if you turn it on",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Admission",
@@ -307,7 +312,7 @@
   ],
   "facts": [
    [
-    "60 / 60",
+    "75 / 75",
     "tests passing"
    ],
    [
@@ -329,12 +334,13 @@
    "SQLite"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
-   "Extract the whole zip to a folder you like, for example on your D drive.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip to a folder you like, for example on your D drive.",
    "Run edora.exe. No installer or administrator rights are needed.",
+   "On Android, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "Versions before 1.2.0 need one last update by hand. The Windows build is not code-signed yet."
  },
  "farmfelo": {
   "name": "FarmFelo",
@@ -656,7 +662,9 @@
    "Taka first, plus four other currencies",
    "PDF reports for any period",
    "Import and export with CSV and XLSX",
-   "Optional encrypted backups"
+   "Optional encrypted backups",
+   "Encrypted sync between your own PCs and phones over your Wi-Fi, if you turn it on",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Add income or expense",
@@ -694,7 +702,7 @@
    "On Android, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "Made for Windows 11. The Windows build is not code-signed yet."
+  "limits": "Made for Windows 11 and Android 15 or newer. The Windows build is not code-signed yet."
  },
  "readora": {
   "name": "Readora",
@@ -1744,7 +1752,8 @@
    "Deadzones, curves and sensitivity for each stick",
    "Turns game bass into rumble",
    "Switches profile when a game opens",
-   "Guided driver setup"
+   "Guided driver setup",
+   "Internet on or off with one switch, and signed updates that install by themselves if you allow it"
   ],
   "flow": [
    "Your gamepad",
@@ -1782,7 +1791,7 @@
    "Let it install ViGEmBus and HidHide. Windows will ask for permission.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The screenshot shows an in-app version label of v5.0. The current release is v1.0.1."
+  "limits": "The screenshot shows an older in-app version label, v5.0."
  },
  "winrust-ftp": {
   "name": "WinRust-FTP",
