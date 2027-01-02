@@ -274,14 +274,54 @@ def logo(item):
     """The project's logo, straight from its own repository, so a new one shows without rebuilding the website."""
     if not item.get("logo"):
         return ""
-    return f'<img class="mark" src="https://raw.githubusercontent.com/{CFG["owner"]}/{item["repo"]}/HEAD/{esc(item["logo"])}" width="96" height="96" alt="" onerror="this.remove()">'
+    return f'<img class="mark" src="{esc(asset(item, item["logo"]))}" width="96" height="96" alt="" onerror="this.remove()">'
+
+
+def asset(item, path):
+    """The address of a picture: on this website, or a file in the project's own repository."""
+    return path if path.startswith(("/", "https://")) else f"https://raw.githubusercontent.com/{CFG['owner']}/{item['repo']}/HEAD/{path}"
+
+
+OWN = ("description", "tags", "tagline", "logo", "colors", "pc", "phone")
+PLAIN = {"description": str, "tagline": str, "logo": str, "pc": str, "phone": str, "tags": list, "colors": list}
+
+
+def own_card(item):
+    """What the project says about itself in .github/website/card.json. It wins over projects.json, so a project is described in one place."""
+    if not item.get("repo") or not REPOS:
+        return item
+    try:
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{CFG['owner']}/{item['repo']}/HEAD/.github/website/card.json", timeout=20) as answer:
+            said = json.load(answer)
+    except (OSError, ValueError) as error:
+        if os.environ.get("GITHUB_ACTIONS") and isinstance(error, OSError) and getattr(error, "code", None) != 404:
+            raise
+        return item
+    said = {k: v for k, v in said.items() if k in OWN and v and isinstance(v, PLAIN[k])}
+    if not all(re.fullmatch(r"#[0-9a-fA-F]{6}", str(c)) for c in said.get("colors", [])) or len(said.get("colors", "12")) != 2:
+        said.pop("colors", None)
+    return {**item, **said, "own": True}
+
+
+def preview(item):
+    """A banner in the project's own colours: logo, name, and the PC and phone versions together."""
+    name, (one, two) = esc(item["name"]), item["colors"]
+    systems = [s for s, *_ in downloads(item)]
+    icons = "".join(icon(s.lower()) for s in systems) or icon("external" if item["category"] == "website" else "windows")
+    pc = f'<img src="{esc(asset(item, item["pc"]))}" width="1100" height="688" alt="{name} on a PC" loading="lazy">' if item.get("pc") else f'<code>{esc(item.get("code", ""))}</code>'
+    phone = f'<span class="phone"><img src="{esc(asset(item, item["phone"]))}" width="400" height="866" alt="{name} on a phone" loading="lazy"></span>' if item.get("phone") else ""
+    return (f'<a class="shot brand{"" if phone else " wide"}" style="--one:{one};--two:{two}" href="/projects/{item["tour"]}/" tabindex="-1" aria-hidden="true">'
+            f'<span class="who">{logo(item) or icon(item.get("icon") or "github")}<b data-keep>{name}</b><small>{esc(item.get("tagline", ""))}</small></span><span class="on">{icons}</span>'
+            f'<span class="pc"><i></i>{pc}</span>{phone}</a>')
 
 
 def card(item):
     """One project card. An item without a picture gets a large icon."""
     name = esc(item["name"])
     kind = f'<span class="kind">{esc(item["kind"])}</span>' if item.get("kind") else ""
-    if item.get("image"):
+    if item.get("tour") and item.get("colors"):
+        picture, name = preview(item), f'<a href="/projects/{item["tour"]}/">{name}</a>'
+    elif item.get("image"):
         small, full = item["image"]
         caption = esc(item["name"] + (f" ({item['kind'].lower()})" if item.get("kind") else ""))
         picture = (f'<button type="button" class="shot" data-full="/home/img/{full}" data-caption="{caption}" aria-label="Enlarge the picture of {name}">'
@@ -294,15 +334,18 @@ def card(item):
         links = files + [link for link in links if link[2] != "download"]
     if item.get("tour"):
         links = [["Take the tour", f"/projects/{item['tour']}/", "route"]] + links
-    buttons = "".join(link_button(label, url, symbol, name, line=n > 0, square=symbol == "github" and len(links) > 1 and label == "Code") for n, (label, url, symbol) in enumerate(links))
+    buttons = "".join(link_button(label, url, symbol, esc(item["name"]), line=n > 0, square=symbol == "github" and len(links) > 1 and label == "Code") for n, (label, url, symbol) in enumerate(links))
     version = f'<p class="ver">Version {esc(item["release"]["version"].lstrip("v"))}, {item["release"]["date"]}</p>' if item.get("release") else ""
-    return (f'<li class="project glass tilt" data-category="{item["category"]}" data-updated="{item.get("updated", "")}"{live(item)}>{picture}<div class="body"><h3 data-keep>{logo(item)}{name}</h3>'
+    return (f'<li class="project glass tilt" data-category="{item["category"]}" data-updated="{item.get("updated", "")}"{live(item)}{f' data-own="{esc(item["repo"])}"' if item.get("own") else ""}>{picture}<div class="body"><h3 data-keep>{name}</h3>'
             f'<p>{esc(item["description"])}</p><ul class="tags">{tags}</ul>{version}<div class="links">{buttons}</div></div></li>')
 
 
 def projects():
     items = json.loads(read("projects.json"))
-    for item in items:
+    tours = json.loads(read("walkthroughs.json"))
+    for n, item in enumerate(items):
+        tour = tours.get(item.get("tour"), {})
+        item = items[n] = own_card({"tagline": tour.get("tagline", ""), "code": "\n\n".join(dict.fromkeys(s["code"] for s in tour.get("steps", []) if "code" in s)), **item})
         item["image"] = [item["image"] + "-s.webp", item["image"] + ".webp"] if item["image"] else None
         item["release"] = release(item["repo"])
         item["updated"] = REPOS.get(item["repo"].lower(), {}).get("pushed_at", "")

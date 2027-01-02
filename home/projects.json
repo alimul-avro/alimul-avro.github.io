@@ -1,6 +1,7 @@
 [
   {
     "name": "PRINTRIX",
+    "tagline": "Find the right 3D printer in plain words.",
     "category": "website",
     "image": "printrix",
     "logo": "assets/brand/printrix-mark-96.png",
@@ -25,7 +26,13 @@
     "kind": "",
     "icon": "",
     "tour": "printrix",
-    "repo": "printrix"
+    "repo": "printrix",
+    "colors": [
+      "#0b63c9",
+      "#0a1c3c"
+    ],
+    "pc": "/home/img/cards/printrix-pc.webp",
+    "phone": "/home/img/cards/printrix-phone.webp"
   },
   {
     "name": "ARVION",
@@ -50,10 +57,16 @@
         "github"
       ]
     ],
-    "kind": "Design preview",
+    "kind": "",
     "icon": "",
     "tour": "arvion",
-    "repo": "ARVION"
+    "repo": "ARVION",
+    "colors": [
+      "#1473e6",
+      "#0a1d42"
+    ],
+    "pc": "/home/img/cards/arvion-pc.webp",
+    "phone": "/home/img/cards/arvion-phone.webp"
   },
   {
     "name": "EDORA",
@@ -77,10 +90,17 @@
         "github"
       ]
     ],
-    "kind": "Design preview",
+    "kind": "",
     "icon": "",
     "tour": "edora",
-    "repo": "EDORA"
+    "repo": "EDORA",
+    "colors": [
+      "#14a394",
+      "#12264f"
+    ],
+    "pc": "/home/img/cards/edora-pc.webp",
+    "phone": "/home/img/cards/edora-phone.webp",
+    "logo": "/home/img/cards/edora-logo.png"
   },
   {
     "name": "FarmFelo",
@@ -105,10 +125,16 @@
         "github"
       ]
     ],
-    "kind": "Design preview",
+    "kind": "",
     "icon": "",
     "tour": "farmfelo",
-    "repo": "FarmFelo"
+    "repo": "FarmFelo",
+    "colors": [
+      "#2f6b48",
+      "#15211b"
+    ],
+    "pc": "/home/img/cards/farmfelo-pc.webp",
+    "phone": "/home/img/cards/farmfelo-phone.webp"
   },
   {
     "name": "PASSNEST",
@@ -133,10 +159,16 @@
         "github"
       ]
     ],
-    "kind": "Design preview",
+    "kind": "",
     "icon": "",
     "tour": "passnest",
-    "repo": "PASSNEST"
+    "repo": "PASSNEST",
+    "colors": [
+      "#0f8f84",
+      "#0c1722"
+    ],
+    "pc": "/home/img/cards/passnest-pc.webp",
+    "phone": "/home/img/cards/passnest-phone.webp"
   },
   {
     "name": "Spendly",
@@ -161,10 +193,16 @@
         "github"
       ]
     ],
-    "kind": "Design preview",
+    "kind": "",
     "icon": "",
     "tour": "spendly",
-    "repo": "Spendly"
+    "repo": "Spendly",
+    "colors": [
+      "#07845b",
+      "#03261d"
+    ],
+    "pc": "/home/img/cards/spendly-pc.webp",
+    "phone": "/home/img/cards/spendly-phone.webp"
   },
   {
     "name": "Readora",
@@ -189,10 +227,16 @@
         "github"
       ]
     ],
-    "kind": "App screens with sample documents",
+    "kind": "",
     "icon": "",
     "tour": "readora",
-    "repo": "Readora"
+    "repo": "Readora",
+    "colors": [
+      "#3b6fe8",
+      "#16224d"
+    ],
+    "pc": "/home/img/cards/readora-pc.webp",
+    "phone": "/home/img/cards/readora-phone.webp"
   },
   {
     "name": "Copyleaf",
@@ -221,7 +265,13 @@
     "kind": "",
     "icon": "",
     "tour": "copyleaf",
-    "repo": "Copyleaf"
+    "repo": "Copyleaf",
+    "colors": [
+      "#12806d",
+      "#0b2a25"
+    ],
+    "pc": "/home/img/cards/copyleaf-pc.webp",
+    "phone": "/home/img/cards/copyleaf-phone.webp"
   },
   {
     "name": "ByteOn",
@@ -249,7 +299,13 @@
     "kind": "",
     "icon": "",
     "tour": "byteon",
-    "repo": "ByteOn"
+    "repo": "ByteOn",
+    "colors": [
+      "#1187b8",
+      "#0b1326"
+    ],
+    "pc": "/home/img/cards/byteon-pc.webp",
+    "phone": ""
   },
   {
     "name": "AutoPad",
@@ -277,7 +333,13 @@
     "kind": "",
     "icon": "",
     "tour": "autopad",
-    "repo": "AutoPad"
+    "repo": "AutoPad",
+    "colors": [
+      "#3673dd",
+      "#151c2c"
+    ],
+    "pc": "/home/img/cards/autopad-pc.webp",
+    "phone": ""
   },
   {
     "name": "ByteOn-RS",
@@ -305,7 +367,13 @@
     "kind": "",
     "icon": "",
     "tour": "byteon-rs",
-    "repo": "ByteOn-RS"
+    "repo": "ByteOn-RS",
+    "colors": [
+      "#b4501f",
+      "#191420"
+    ],
+    "pc": "/home/img/cards/byteon-rs-pc.webp",
+    "phone": ""
   },
   {
     "name": "ByteOn-WinRust",
@@ -331,10 +399,18 @@
     "kind": "",
     "icon": "",
     "tour": "byteon-winrust",
-    "repo": "ByteOn-WinRust"
+    "repo": "ByteOn-WinRust",
+    "colors": [
+      "#7a3fd0",
+      "#14132b"
+    ],
+    "pc": "/home/img/cards/byteon-winrust-pc.webp",
+    "phone": "",
+    "logo": "https://raw.githubusercontent.com/alimul-avro/ByteOn/HEAD/branding/png/byteon-icon-128.png"
   },
   {
     "name": "WinRust-FTP",
+    "tagline": "Open any folder as an address in Explorer.",
     "category": "windows",
     "image": "",
     "description": "Opens any folder as an address in Windows Explorer, so you can copy, paste and rename files between computers.",
@@ -353,7 +429,13 @@
     "kind": "",
     "icon": "folder",
     "tour": "winrust-ftp",
-    "repo": "WinRust-FTP"
+    "repo": "WinRust-FTP",
+    "colors": [
+      "#a8641a",
+      "#1f1710"
+    ],
+    "pc": "",
+    "phone": ""
   },
   {
     "name": "WinRust Contributions",

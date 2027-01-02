@@ -53,7 +53,7 @@
 "Mod": "মড",
 "Feature": "ফিচার",
 "Code": "কোড",
-"Design preview": "ডিজাইনের নমুনা",
+"App screens with sample data": "নমুনা তথ্যসহ অ্যাপের স্ক্রিন",
 "Find the right 3D printer. Compare 199 printers by specs, price and size, with prices for 16 regions and buying guides.": "নিজের জন্য সঠিক থ্রিডি প্রিন্টার খুঁজে নিন। ১৯৯টি প্রিন্টারের মান, দাম ও আকার তুলনা করুন, সঙ্গে ১৬টি অঞ্চলের দাম ও কেনার গাইড।",
 "Runs a whole shop on Windows and Android: invoices, purchases, stock, dues, expenses and nine reports. Works offline, and syncs your own devices over Wi-Fi, encrypted.": "উইন্ডোজ ও অ্যান্ড্রয়েডে পুরো দোকান: চালান, কেনা, স্টক, বাকি, খরচ ও নয়টি রিপোর্ট। ইন্টারনেট ছাড়াই চলে, আর নিজের ডিভাইসগুলো ওয়াই-ফাইয়ে এনক্রিপ্ট করে সিঙ্ক করে।",
 "School management for Windows and Android: students, attendance, exams, report cards, fees and payroll. Works offline, and syncs your own devices over Wi-Fi, encrypted.": "উইন্ডোজ ও অ্যান্ড্রয়েডে স্কুল পরিচালনা: শিক্ষার্থী, হাজিরা, পরীক্ষা, ফলাফল, ফি ও বেতন। ইন্টারনেট ছাড়াই চলে, আর নিজের ডিভাইসগুলো ওয়াই-ফাইয়ে এনক্রিপ্ট করে সিঙ্ক করে।",
@@ -199,5 +199,5 @@
 "encryption": "এনক্রিপশন",
 "Download the Windows zip or the Android APK from GitHub Releases.": "GitHub Releases থেকে Windows zip বা Android APK ডাউনলোড করুন।",
 "On Android, open the APK and allow the install if Android asks.": "Android এ APK খুলুন এবং চাইলে ইনস্টলের অনুমতি দিন।",
-"The extension is checked in Edge, not in Firefox. Sync was tried on a real phone; phone unlock, Android passkeys and Autofill were not checked there by me. The pictures are design previews. The security review is my own, not an independent audit.": "এক্সটেনশন Edge এ পরীক্ষিত, Firefox এ নয়। সিঙ্ক আসল ফোনে চালানো হয়েছে; ফোন আনলক, Android পাসকি ও Autofill সেখানে আমি যাচাই করিনি। ছবিগুলো ডিজাইন প্রিভিউ। সিকিউরিটি রিভিউ আমার নিজের, স্বাধীন অডিট নয়।"
+"The extension is checked in Edge, not in Firefox. Sync was tried on a real phone; phone unlock, Android passkeys and Autofill were not checked there by me. The security review is my own, not an independent audit.": "এক্সটেনশন Edge এ পরীক্ষিত, Firefox এ নয়। সিঙ্ক আসল ফোনে চালানো হয়েছে; ফোন আনলক, Android পাসকি ও Autofill সেখানে আমি যাচাই করিনি। সিকিউরিটি রিভিউ আমার নিজের, স্বাধীন অডিট নয়।"
 }

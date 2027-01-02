@@ -175,5 +175,12 @@ var fresh=$('#new',box);if(fresh){fresh.hidden=!(r.notes||[]).length;$('.feats',
 var limit=$('.limit',box),apk=/\s*The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet\./;if(limit&&best.Android&&apk.test(limit.lastChild.en||limit.lastChild.nodeValue)){var left=(limit.lastChild.en||limit.lastChild.nodeValue).replace(apk,'');limit.lastChild.en=null;limit.lastChild.nodeValue=left;limit.hidden=!left.trim()}
 var v=$('.ver',box),p=$('.lead .release',box);if(v)v.textContent='Version '+r.tag.replace(/^v/,'')+', '+date;
 if(p){p.textContent='Released on '+date+'. '+files[0].name+', '+size(files[0].size)+'.';files.slice(1,3).forEach(function(f,i){var a=document.createElement('a');a.href=f.url;a.textContent=f.name;p.append(i?' ':' Also: ',a,' ('+size(f.size)+').')})}})}
-if(window.fetch&&window.IntersectionObserver){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);renew(e.target)}})},{rootMargin:'300px'});$$('[data-repo]').forEach(function(b){near.observe(b)})}
+/* ---------- what a project says about itself in its own repository: description, tags, colours, logo and pictures ---------- */
+function own(box){var repo=box.dataset.own,k='own-'+repo,had=read(k),root='https://raw.githubusercontent.com/alimul-avro/'+repo+'/HEAD/';
+(had&&Date.now()-had.at<9e5?Promise.resolve(had):json(root+'.github/website/card.json').then(function(c){if(c){c.at=Date.now();keep(k,c)}return c||had})).then(function(c){if(!c)return;
+function text(e,t){if(e&&typeof t==='string'&&t&&(e.firstChild&&(e.firstChild.en||e.firstChild.nodeValue))!==t)e.textContent=t}
+function picture(e,p){if(!e||typeof p!=='string'||!p)return;var u=/^(\/|https:\/\/)/.test(p)?p:root+p;if(e.getAttribute('src')!==u)e.src=u}
+text($('.body>p',box),c.description);text($('.who small',box),c.tagline);picture($('.who .mark',box),c.logo);picture($('.pc img',box),c.pc);picture($('.phone img',box),c.phone);
+var s=$('.brand',box);if(s&&Array.isArray(c.colors)&&c.colors.length===2&&c.colors.every(function(x){return /^#[0-9a-f]{6}$/i.test(x)})){s.style.setProperty('--one',c.colors[0]);s.style.setProperty('--two',c.colors[1])}})}
+if(window.fetch&&window.IntersectionObserver){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);if(e.target.dataset.repo)renew(e.target);if(e.target.dataset.own)own(e.target)}})},{rootMargin:'300px'});$$('[data-repo],[data-own]').forEach(function(b){near.observe(b)})}
 })();

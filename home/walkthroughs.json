@@ -107,7 +107,7 @@
  "arvion": {
   "name": "ARVION",
   "tagline": "Run a whole shop from one app, even with no internet.",
-  "kind": "Design preview",
+  "kind": "App screens with sample data",
   "app": "BusinessApplication",
   "os": "Windows, Android",
   "problem": "Small shops often keep sales, stock and dues in separate notebooks, so nobody knows the real numbers.",
@@ -126,39 +126,39 @@
    {
     "image": "arvion-1",
     "focus": [
-     60,
-     16,
-     1.9
+     55,
+     25,
+     1.7
     ],
     "title": "Four numbers that matter",
-    "text": "Each card shows the total and how it changed, and dues show how much is overdue."
+    "text": "See sales, purchases, profit and dues for this month, the last 30 days or the whole year."
    },
    {
     "image": "arvion-1",
     "focus": [
-     100,
-     42,
-     2
+     20,
+     88,
+     1.8
     ],
     "title": "Know before you run out",
-    "text": "Low-stock alerts list what to reorder, and flag anything already out of stock."
+    "text": "Low-stock alerts list what to reorder, and how much of it is left."
    },
    {
     "image": "arvion-2",
     "focus": [
-     44,
-     60,
-     1.6
+     55,
+     32,
+     1.5
     ],
-    "title": "Every product in one table",
-    "text": "Search by name, filter low stock and see price and status together. This is the dark theme."
+    "title": "Your stock and its value",
+    "text": "The value of everything in stock, with the items that are running low. This is the dark theme."
    },
    {
     "image": "arvion-2",
     "focus": [
-     100,
-     66,
-     2.1
+     55,
+     85,
+     1.6
     ],
     "title": "Stock works like a ledger",
     "text": "Every sale and purchase adds a movement, so you can always see why a number changed."
@@ -168,10 +168,10 @@
     "focus": [
      50,
      50,
-     1.1
+     1
     ],
-    "title": "The same design on a phone",
-    "text": "The Android version comes from the same project."
+    "title": "The same app on a phone",
+    "text": "The dashboard and the inventory on Android."
    }
   ],
   "features": [
@@ -226,7 +226,7 @@
  "edora": {
   "name": "EDORA",
   "tagline": "A whole school office in one offline app.",
-  "kind": "Design preview",
+  "kind": "App screens with sample data",
   "app": "EducationalApplication",
   "os": "Windows, Android",
   "problem": "Schools juggle registers, fee books and spreadsheets that never quite agree.",
@@ -246,31 +246,21 @@
     "image": "edora-1",
     "focus": [
      40,
-     42,
-     1.8
+     46,
+     1.7
     ],
     "title": "Watch the fees come in",
     "text": "The collection trend compares months, so gaps show early."
    },
    {
-    "image": "edora-2",
+    "image": "edora-1",
     "focus": [
-     50,
-     50,
-     1
+     40,
+     88,
+     1.7
     ],
-    "title": "Every student, one list",
-    "text": "Search by name, ID or admission number, and filter by class, section and status."
-   },
-   {
-    "image": "edora-2",
-    "focus": [
-     100,
-     0,
-     2.1
-    ],
-    "title": "Start in minutes",
-    "text": "Import students from a CSV file, or add them one by one."
+    "title": "See what just happened",
+    "text": "New admissions and payments are listed as they come in."
    },
    {
     "image": "edora-2",
@@ -283,14 +273,24 @@
     "text": "Admissions, attendance, exams, results, timetable, fees and payroll sit in one menu."
    },
    {
+    "image": "edora-2",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "A dark theme too",
+    "text": "Switch between light and dark from the top of any page."
+   },
+   {
     "image": "edora-3",
     "focus": [
      50,
      50,
-     1.1
+     1
     ],
-    "title": "The same design on a phone",
-    "text": "Collecting a payment and issuing a receipt, as designed for Android."
+    "title": "The same app on a phone",
+    "text": "The dashboard and the fee invoices on Android."
    }
   ],
   "features": [
@@ -345,7 +345,7 @@
  "farmfelo": {
   "name": "FarmFelo",
   "tagline": "Care for every animal. Clear accounts for the whole farm.",
-  "kind": "Design preview",
+  "kind": "App screens with sample data",
   "app": "BusinessApplication",
   "os": "Windows, Android",
   "problem": "Farm records are spread across paper, memory and phone photos, and most software is only in English.",
@@ -359,17 +359,17 @@
      1
     ],
     "title": "The farm at a glance",
-    "text": "Animals, birds, alerts, income and today’s tasks on one screen."
+    "text": "Animals, birds, milk, profit and today’s tasks on one screen."
    },
    {
     "image": "farmfelo-1",
     "focus": [
-     62,
-     34,
-     1.9
+     60,
+     20,
+     1.6
     ],
     "title": "Health alerts first",
-    "text": "Due vaccines, low feed and medicine that will expire soon are shown before anything else."
+    "text": "While an animal is on medicine, a warning says that its milk must not be sold yet."
    },
    {
     "image": "farmfelo-2",
@@ -384,29 +384,29 @@
    {
     "image": "farmfelo-3",
     "focus": [
-     100,
-     30,
-     1.8
+     70,
+     18,
+     1.5
     ],
-    "title": "One profile for each animal",
-    "text": "Weight, milk, vaccines and history open beside the list."
+    "title": "A card for every animal",
+    "text": "Tag, name, breed, shed and weight, with a warning on animals under treatment."
    },
    {
     "image": "farmfelo-4",
     "focus": [
-     100,
-     40,
-     1.8
+     35,
+     18,
+     1.7
     ],
     "title": "Poultry by the batch",
-    "text": "Growth, deaths, feed and the profit of each batch are worked out for you."
+    "text": "Live birds, deaths, feed and feed conversion are worked out for each batch."
    },
    {
     "image": "farmfelo-5",
     "focus": [
-     50,
-     50,
-     1
+     60,
+     25,
+     1.4
     ],
     "title": "A real vet desk",
     "text": "Clinical notes follow the standard S-O-A-P steps. The app never makes a diagnosis itself."
@@ -414,9 +414,9 @@
    {
     "image": "farmfelo-6",
     "focus": [
-     40,
-     56,
-     1.6
+     55,
+     45,
+     1.4
     ],
     "title": "A vet library that works offline",
     "text": "Search disease guides in Bangla, English or scientific names."
@@ -424,9 +424,9 @@
    {
     "image": "farmfelo-7",
     "focus": [
-     60,
-     50,
-     1.4
+     55,
+     45,
+     1.3
     ],
     "title": "Exact accounts",
     "text": "Income, costs and profit, counted in whole poisha so totals never drift."
@@ -440,6 +440,16 @@
     ],
     "title": "Easy on the eyes at night",
     "text": "The same dashboard in the dark theme."
+   },
+   {
+    "image": "farmfelo-9",
+    "focus": [
+     50,
+     50,
+     1
+    ],
+    "title": "The same app on a phone",
+    "text": "The dashboard and the animals on Android."
    }
   ],
   "features": [
@@ -495,7 +505,7 @@
  "passnest": {
   "name": "PASSNEST",
   "tagline": "Your passwords stay on your device. Nowhere else.",
-  "kind": "Design preview",
+  "kind": "App screens with sample data",
   "app": "SecurityApplication",
   "os": "Windows, Android",
   "problem": "Most password managers want an account, a subscription and a copy of your vault on their servers.",
@@ -514,19 +524,19 @@
    {
     "image": "passnest-1",
     "focus": [
-     100,
-     28,
-     2
+     55,
+     42,
+     1.6
     ],
     "title": "Vault health",
-    "text": "A score points out weak, reused and old passwords."
+    "text": "Weak, reused and duplicate passwords are counted, so you know what to fix first."
    },
    {
     "image": "passnest-2",
     "focus": [
-     34,
-     14,
-     1.9
+     50,
+     25,
+     1.6
     ],
     "title": "A strong password in one click",
     "text": "The generator shows how strong each password is, with alternatives below it."
@@ -534,9 +544,9 @@
    {
     "image": "passnest-2",
     "focus": [
-     100,
-     34,
-     2
+     50,
+     65,
+     1.6
     ],
     "title": "You set the rules",
     "text": "Choose the length and characters, and leave out ones that are easy to confuse."
@@ -546,10 +556,10 @@
     "focus": [
      50,
      50,
-     1.1
+     1
     ],
-    "title": "The same design on a phone",
-    "text": "The vault is built for Android from the same project."
+    "title": "The same app on a phone",
+    "text": "The dashboard and the generator on Android."
    }
   ],
   "features": [
@@ -602,12 +612,12 @@
    "Write your master passphrase down somewhere safe. There is no way to reset it.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "The extension is checked in Edge, not in Firefox. Sync was tried on a real phone; phone unlock, Android passkeys and Autofill were not checked there by me. The pictures are design previews. The security review is my own, not an independent audit."
+  "limits": "The extension is checked in Edge, not in Firefox. Sync was tried on a real phone; phone unlock, Android passkeys and Autofill were not checked there by me. The security review is my own, not an independent audit."
  },
  "spendly": {
   "name": "Spendly",
   "tagline": "Know where every taka goes.",
-  "kind": "Design preview",
+  "kind": "App screens with sample data",
   "app": "FinanceApplication",
   "os": "Windows, Android",
   "problem": "Money apps often need an account, show ads or format numbers in a way that feels foreign.",
@@ -626,9 +636,9 @@
    {
     "image": "spendly-1",
     "focus": [
-     44,
-     42,
-     1.8
+     32,
+     48,
+     1.7
     ],
     "title": "Income against spending",
     "text": "Six months side by side, so you can see the trend."
@@ -636,9 +646,9 @@
    {
     "image": "spendly-1",
     "focus": [
-     100,
-     62,
-     2
+     92,
+     85,
+     1.8
     ],
     "title": "Budgets and goals",
     "text": "Each bar shows how close you are to a limit or a goal."
@@ -646,9 +656,9 @@
    {
     "image": "spendly-2",
     "focus": [
-     56,
-     56,
-     1.5
+     55,
+     50,
+     1.3
     ],
     "title": "Every transaction",
     "text": "Filter by income, expense, transfer or refund, and by account."
@@ -658,10 +668,10 @@
     "focus": [
      50,
      50,
-     1.1
+     1
     ],
-    "title": "The same design on a phone",
-    "text": "Balances and budgets, as designed for Android 15 and later."
+    "title": "The same app on a phone",
+    "text": "The dashboard and the budgets on Android."
    }
   ],
   "features": [
