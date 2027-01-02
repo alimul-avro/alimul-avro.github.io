@@ -178,7 +178,7 @@ def whats_new(body):
         elif (start or not any_heading) and re.match(r"[-*]\s", line):
             text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", line[2:])
             text = re.sub(r" by @\S+ in https?://\S+$", "", text.strip())
-            points.append(re.sub(r"\*\*|`", "", text).strip())
+            points.append(re.sub(r"\*\*|`", "", text).strip().rstrip(":"))
     return [p for p in points if p][:8]
 
 
