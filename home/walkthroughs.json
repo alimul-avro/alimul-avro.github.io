@@ -688,12 +688,13 @@
    "SQLite"
   ],
   "install": [
-   "Download the portable zip from GitHub Releases.",
-   "Extract the whole zip to a folder you like, for example on your D drive.",
-   "Run spendly.exe. No installer or administrator rights are needed.",
+   "Download the Windows zip or the Android APK from GitHub Releases.",
+   "On Windows, extract the whole zip to a folder you like, for example on your D drive.",
+   "Then run spendly.exe. No installer or administrator rights are needed.",
+   "On Android, open the APK and allow the install if Android asks.",
    "If Windows SmartScreen shows a warning, choose More info, then Run anyway, only if you trust the download."
   ],
-  "limits": "Made for Windows 11. The Android version comes from the same Flutter project, but there is no ready APK on GitHub yet."
+  "limits": "Made for Windows 11. The Windows build is not code-signed yet."
  },
  "readora": {
   "name": "Readora",

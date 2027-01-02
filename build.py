@@ -169,6 +169,16 @@ def release(repo):
             "files": [{"name": f["name"], "url": f["browser_download_url"], "size": f"{f['size'] / 1048576:.1f} MB" if f["size"] > 1e6 else f"{f['size'] // 1024} KB"} for f in files]}
 
 
+def downloads(item):
+    """The best published file for each system: its name, address and icon."""
+    found = {}
+    for file in (item.get("release") or {}).get("files", []):
+        system = "Android" if file["name"].endswith(".apk") else "Windows" if file["name"].endswith((".zip", ".exe")) else None
+        if system:
+            found.setdefault(system, file["url"])
+    return [[system, found[system], system.lower()] for system in ("Windows", "Android") if system in found]
+
+
 def new_repos():
     """Public repositories that the home page does not list yet, newest first."""
     known = {r.lower() for r in CFG["featured_repos"]} | {s["repo"].lower() for s in CFG["sites"]}
@@ -197,6 +207,8 @@ def card(item):
         picture = f'<div class="shot icon">{icon(item.get("icon") or "github")}</div>'
     tags = "".join(f'<li><button type="button" data-tag="{esc(t)}">{esc(t)}</button></li>' for t in item["tags"])
     links = item["links"]
+    if files := downloads(item):
+        links = files + [link for link in links if link[2] != "download"]
     if item.get("tour"):
         links = [["Take the tour", f"/projects/{item['tour']}/", "route"]] + links
     buttons = "".join(link_button(label, url, symbol, name, line=n > 0, square=symbol == "github" and len(links) > 1 and label == "Code") for n, (label, url, symbol) in enumerate(links))
@@ -267,7 +279,7 @@ def build_tours(items):
         main = next(l for l in item["links"]) if item["links"][0][0] != "Code" else None
         if got and got["files"]:
             first = got["files"][0]
-            action = link_button(f"Download {got['version']}", first["url"], "download", name)
+            action = "".join(link_button(f"Download for {system}", url, symbol, name) for system, url, symbol in downloads(item)) or link_button(f"Download {got['version']}", first["url"], "download", name)
             others = "".join(f' <a href="{esc(f["url"])}">{esc(f["name"])}</a> ({f["size"]}).' for f in got["files"][1:3])
             about = f'Released on {got["date"]}. {esc(first["name"])}, {first["size"]}.' + (f" Also:{others}" if others else "")
         else:
