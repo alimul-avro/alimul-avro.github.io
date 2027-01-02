@@ -221,6 +221,11 @@ def link_button(label, url, symbol, name, line=False, square=False):
     return f'<a class="btn{" line" if line else ""}{" sq" if square else ""}" href="{esc(url)}" aria-label="{esc(label)}: {name}">{icon(symbol)}{text}</a>'
 
 
+def live(item):
+    """Names the repository, so the page can ask GitHub for a newer release than the one built in."""
+    return f' data-repo="{esc(item["repo"])}"' if item.get("repo") and item.get("release") else ""
+
+
 def card(item):
     """One project card. An item without a picture gets a large icon."""
     name = esc(item["name"])
@@ -240,7 +245,7 @@ def card(item):
         links = [["Take the tour", f"/projects/{item['tour']}/", "route"]] + links
     buttons = "".join(link_button(label, url, symbol, name, line=n > 0, square=symbol == "github" and len(links) > 1 and label == "Code") for n, (label, url, symbol) in enumerate(links))
     version = f'<p class="ver">Version {esc(item["release"]["version"].lstrip("v"))}, {item["release"]["date"]}</p>' if item.get("release") else ""
-    return (f'<li class="project glass tilt" data-category="{item["category"]}" data-updated="{item.get("updated", "")}">{picture}<div class="body"><h3 data-keep>{name}</h3>'
+    return (f'<li class="project glass tilt" data-category="{item["category"]}" data-updated="{item.get("updated", "")}"{live(item)}>{picture}<div class="body"><h3 data-keep>{name}</h3>'
             f'<p>{esc(item["description"])}</p><ul class="tags">{tags}</ul>{version}<div class="links">{buttons}</div></div></li>')
 
 
@@ -250,7 +255,7 @@ def projects():
         item["image"] = [item["image"] + "-s.webp", item["image"] + ".webp"] if item["image"] else None
         item["release"] = release(item["repo"])
         item["updated"] = REPOS.get(item["repo"].lower(), {}).get("pushed_at", "")
-    fresh = [{"name": r["name"], "category": "new", "description": r["description"], "tags": [r["language"] or "New"], "release": r["release"],
+    fresh = [{"name": r["name"], "category": "new", "description": r["description"], "tags": [r["language"] or "New"], "release": r["release"], "repo": r["name"],
               "updated": r["pushed_at"], "links": [["Code", r["html_url"], "github"]]} for r in new_repos()]
     for s in CFG["sites"]:
         picture = f"tool-{s['slug']}.webp"
@@ -319,7 +324,7 @@ def build_tours(items):
                    if first_image else '<img src="/home/img/share.png" width="1200" height="630" alt="" hidden>')
         flow = '<li class="to" aria-hidden="true"></li>'.join(f'<li class="glass">{esc(f)}</li>' for f in t["flow"])
         before, after = by[order[n - 1]], by[order[(n + 1) % len(order)]]
-        body = f"""<main id="main">
+        body = f"""<main id="main"{live(item)}>
 <section class="lead">{trail}
 <h1 data-keep>{name}</h1><p class="tagline">{esc(t["tagline"])}</p>
 <p class="buttons">{action}{link_button("Source code", f"{GITHUB}/{item['repo']}", "github", name, line=bool(action))}<button type="button" class="btn line share">{icon("share")} Share</button></p>

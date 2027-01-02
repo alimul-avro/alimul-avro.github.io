@@ -9,5 +9,5 @@ The code of each tool lives in its own repository. This repository gathers them 
 - **Add a project:** new public repositories with a description appear by themselves under "New on GitHub". After you add one to `home/index.html`, put its name in `featured_repos` in `sites.json`.
 - **Add a tool, or change a title or description:** edit `sites.json`.
 - **Change the portfolio:** edit the files in `home/`. The projects are in `home/projects.json`, the tours in `home/walkthroughs.json` and the Bangla text in `home/bn.json`. The full list of features is in `IMPROVEMENTS.md`. New public repositories appear on it by themselves once they have a description or a release.
-- **Publish a release:** the website shows the new version and its downloads by itself. `changes.py` looks for changes every 15 minutes.
+- **Publish a release:** the website shows the new version and its downloads at once, because each page asks GitHub for the latest release. `changes.py` also looks for changes on a timer, so that search engines get the new version too.
 - **Build it yourself:** clone the project repositories into one folder and run `python3 build.py that-folder`. The website is written to `dist/`. Then run `python3 check.py`; the website is only published when it passes.

@@ -150,4 +150,19 @@ var off=$('.offline');function net(){off.hidden=navigator.onLine!==false}addEven
 var ask;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;$('#install').hidden=false});$('#install').addEventListener('click',function(){if(ask){ask.prompt();ask=null;this.hidden=true}});
 if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
 paint();if(UI.lang==='bn'){var w=language('bn');if(w)w.then(paint)}
+
+/* ---------- releases: shows a new one at once, without waiting for the website to be rebuilt ---------- */
+var ENDS=['setup.exe','portable.zip','.zip','.exe','.apk','.rhai'],FRESH=18e4;
+function latest(repo){var k='rel-'+repo,had=read(k);if(had&&Date.now()-had.at<FRESH)return Promise.resolve(had);
+return fetch('https://api.github.com/repos/alimul-avro/'+repo+'/releases/latest').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){var now={at:Date.now(),tag:r.tag_name,day:r.published_at,files:r.assets.map(function(a){return {name:a.name,url:a.browser_download_url,size:a.size}})};keep(k,now);return now}).catch(function(){return had})}
+function rank(f){for(var i=0;i<ENDS.length;i++)if(f.name.slice(-ENDS[i].length)===ENDS[i])return i;return -1}
+function size(n){return n>1e6?(n/1048576).toFixed(1)+' MB':Math.floor(n/1024)+' KB'}
+function renew(box){latest(box.dataset.repo).then(function(r){if(!r)return;var files=r.files.filter(function(f){return rank(f)>-1}).sort(function(a,b){return rank(a)-rank(b)});if(!files.length)return;
+var date=new Date(r.day).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),best={},shown={},last;
+files.forEach(function(f){var s=/\.apk$/.test(f.name)?'Android':/\.(zip|exe)$/.test(f.name)?'Windows':'';if(s&&!best[s])best[s]=f.url});
+$$('.links a[href*="/releases/download/"],.buttons a[href*="/releases/download/"]',box).forEach(function(a){var s=/\.apk$/.test(a.href)?'Android':'Windows';if(best[s]){a.href=best[s];shown[s]=1;last=a}});
+if(last)Object.keys(best).forEach(function(s){if(shown[s])return;var a=last.cloneNode(true),was=s==='Android'?'Windows':'Android';a.href=best[s];a.classList.add('line');a.setAttribute('aria-label',a.getAttribute('aria-label').replace(was,s));$('use',a).setAttribute('href','#i-'+s.toLowerCase());a.lastChild.en=null;a.lastChild.nodeValue=a.lastChild.nodeValue.replace(was,s);last.after(a)});
+var v=$('.ver',box),p=$('.release',box);if(v)v.textContent='Version '+r.tag.replace(/^v/,'')+', '+date;
+if(p){p.textContent='Released on '+date+'. '+files[0].name+', '+size(files[0].size)+'.';files.slice(1,3).forEach(function(f,i){var a=document.createElement('a');a.href=f.url;a.textContent=f.name;p.append(i?' ':' Also: ',a,' ('+size(f.size)+').')})}})}
+if(window.fetch&&window.IntersectionObserver){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);renew(e.target)}})},{rootMargin:'300px'});$$('[data-repo]').forEach(function(b){near.observe(b)})}
 })();
